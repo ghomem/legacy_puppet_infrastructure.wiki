@@ -89,6 +89,15 @@ systemctl restart puppetserver.service
 
 ## Step 4: Configure
 
+Usually changes to node declarations are done by the deployment user. So at this point it would be useful to do the following:
+
+```bash
+# Change the ownership of the manifests file to deployment
+chown deployment:deployment /etc/puppetlabs/code/environments/production/manifests
+# su to the deployment to make the changes in the node declaration
+su - deployment
+```
+
 ### Node Declaration
 /etc/puppetlabs/code/environments/production/manifests/99_nodes.pp
 ```puppet
