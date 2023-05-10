@@ -74,7 +74,7 @@ The first time a deploy is done we need to move into deployment's home and clone
 ```bash
 
 cd /home/deployment/
-sudo -u deployment git clone git@bitbucket.org:asolidodev/puppet_infrastructure.git
+sudo -u deployment git clone https://salatyell@bitbucket.org/asolidodev/puppet_infrastructure.git
 
 ```
 
