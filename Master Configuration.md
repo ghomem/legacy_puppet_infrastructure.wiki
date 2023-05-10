@@ -82,6 +82,8 @@ And create a link pointing to it:
 
 ```bash
 sudo ln -s /home/deployment/puppet_infrastructure /etc/puppetlabs/code/environments/production/modules/puppet_infrastructure
+# Restart the puppetserver service because a new module was just added
+systemctl restart puppetserver.service
 ```
 
 
