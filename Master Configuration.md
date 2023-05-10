@@ -1,0 +1,352 @@
+# Ubuntu 22.04 Puppet Master Configuration
+
+[TOC]
+
+## Step 0: Requirements
+
+Make sure that on your /etc/hosts file, the "localhost" name is on the line that has 127.0.0.1 on the left and not on the line that has ::1.
+
+## Step 1: Install puppet
+
+```bash
+# we can run this script as root, i.e., "sudo ./master_configuration.sh"
+# or we can use "sudo su -" and run one command at a time
+
+MYDOMAIN=example.com
+MYHOSTNAME=puppet-test
+MYFQDN=$MYHOSTNAME.$MYDOMAIN
+
+hostnamectl set-hostname $MYFQDN
+sed -i "s|^127.0.0.1.*|127.0.0.1 $MYFQDN $MYHOSTNAME |" /etc/hosts
+
+curl -sO 'http://apt.puppetlabs.com/puppet5-release-bionic.deb' && dpkg -i puppet5-release-bionic.deb
+apt-get -qq update && apt-get -qq install puppetserver && rm -f puppet5-release-bionic.deb
+
+# fix sudoers path
+perl -pi -e 's/^(Defaults\s*secure_path\s?=\s?\"?[^\"\n]*)(\"?)$/$1:\/opt\/puppetlabs\/bin$2/' /etc/sudoers
+
+# fix puppet.conf for postfix_smtp_node, appends main config
+grep '\[main\]' /etc/puppetlabs/puppet/puppet.conf || echo -e "[main]\ndns_alt_names = $MYHOSTNAME,$MYFQDN\ncertname = $MYHOSTNAME\nserver = $MYFQDN" | sudo tee -a /etc/puppetlabs/puppet/puppet.conf
+
+# install iptables-persistent
+sudo apt install iptables-persistent    # If a GUI prompt shows up asking to set up some configurations, simply choose <NO>.
+
+# install modules, check current master for modules and versions. The versions provided here are the latest supported by puppet 5
+/opt/puppetlabs/bin/puppet module install puppetlabs-apt --version 7.7.1
+/opt/puppetlabs/bin/puppet module install saz-ssh --version 6.2.0
+/opt/puppetlabs/bin/puppet module install puppetlabs-ntp --version 8.5.0
+/opt/puppetlabs/bin/puppet module install puppetlabs-stdlib --version 6.6.0
+/opt/puppetlabs/bin/puppet module install puppetlabs-concat --version 6.4.0
+/opt/puppetlabs/bin/puppet module install puppet-rabbitmq --version 11.1.0
+/opt/puppetlabs/bin/puppet module install puppet-nginx --version 2.1.1
+/opt/puppetlabs/bin/puppet module install thias-sysctl --version 1.0.7
+/opt/puppetlabs/bin/puppet module install puppet-openvpn --version 8.3.0
+
+# The versions provided here are specific for compatibility with our code
+/opt/puppetlabs/bin/puppet module install puppetlabs-firewall --version 1.9.0
+
+```
+
+If you are running on a small instance review the memory configuration parameters at /etc/default/puppetserver
+```
+JAVA_ARGS="-Xms512m -Xmx512m -Djruby.logger.class=com.puppetlabs.jruby_utils.jruby.Slf4jLogger"
+```
+
+```
+/opt/puppetlabs/bin/puppet resource service puppetserver ensure=running
+/opt/puppetlabs/bin/puppet resource service puppetserver enable=true
+systemctl start puppetserver.service
+systemctl enable puppetserver.service
+/opt/puppetlabs/bin/puppet agent -t
+
+```
+
+## Step 2: Add user deployment
+
+```bash
+sudo adduser deployment
+sudo passwd -d deployment
+```
+## Step 3: Initial deploy setup
+
+The first time a deploy is done we need to move into deployment's home and clone the repository:
+
+```bash
+
+cd /home/deployment/
+sudo -u deployment git clone git@bitbucket.org:asolidodev/puppet_infrastructure.git
+
+```
+
+And create a link pointing to it:
+
+```bash
+sudo ln -s /home/deployment/is_puppet_base /etc/puppetlabs/code/environments/production/modules/is_puppet_base
+```
+
+
+## Step 4: Configure
+
+### Node Declaration
+/etc/puppetlabs/code/environments/production/manifests/99_nodes.pp
+```puppet
+node 'puppet' {
+
+  include is_puppet_base::node_base
+  include is_puppet_base::puppet_reports_cleanup
+  include is_puppet_base::hashman_base
+  include is_puppet_base::mcollective_master
+
+  # uncomment only after SSL cert and key are deployed
+  #include is_puppet_base::hashman_web
+
+  # uncoment only when credentials are set on common.yaml
+  # email sending via external relay
+  # include is_puppet_base::postfix_smtp_node
+
+  # puppet specific firewall rules
+  firewall { '200 accept puppet':      proto  => 'tcp', dport  => 8140,  action => 'accept', }
+  firewall { '201 accept mcollective': proto  => 'tcp', dport  => 61614, action => 'accept', }
+  firewall { '300 hashman HTTPS     ': proto  => 'tcp', dport  => 443,   action => 'accept', }
+  firewall { '301 hashman HTTP redir': proto  => 'tcp', dport  => 80,    action => 'accept', }
+
+  # make sure the class is present at 98_users.pp even if empty
+  include passwd_common
+
+  # ensure our hiera sensitive files are not world-readable
+File {'/etc/puppetlabs/code/environments/production/data/common.yaml':
+    ensure => present,
+    owner  => 'puppet',
+    group  => 'puppet',
+    mode   => 'u=rw,g=r,o=',
+  }
+
+}
+
+```
+/etc/puppetlabs/code/environments/production/manifests/98_users.pp
+```puppet
+class passwd_common {}
+```
+### Main Hiera file
+/etc/puppetlabs/code/environments/production/data/common.yaml
+```yaml
+puppet::basedir:              '/etc/puppetlabs/'
+puppet::manifdir:             "%{hiera('puppet::basedir')}/code/environments/production/manifests"
+puppet::address:              'puppet.DOMAIN.COM'
+puppet::backdir:              "%{hiera('filesystem::backdir')}/puppet"
+puppet::backdays:             '10'
+puppet::reportdir:            '/opt/puppetlabs/server/data/puppetserver/reports'
+puppet::reportdays:           7
+
+mcollective_node::mcolibdir:  '/opt/puppetlabs/mcollective/plugins/mcollective/'
+mcollective_node::mcomaster:  "%{hiera('puppet::address')}"
+mcollective_node::mcoport:    '61614'
+mcollective_node::mcouser:    'mcollective'
+mcollective_node::mcopass:    'ONESECRETPASSWORD'
+
+hashman::bindir:              "%{hiera('filesystem::localdir')}/hashman"
+hashman::logdir:              '/var/log/hashman'
+hashman::sslprefix:           'XXX.DOMAIN.TLD'
+hashman::dbdir:               "%{hiera('puppet::manifdir')}/01_hashman/"
+hashman::company:             'Solid Angle'
+hashman::address:             "%{hiera('puppet::address')}"
+hashman::mailfrom:            'Hashman Solid Angle <hashman@solidangle.eu>'
+hashman::team:                "[ 'gustavo@angulosolido.pt' , 'nuno@angulosolido.pt', 'pessoa@angulosolido.pt' ]"
+hashman::customname:          'Hashman'
+hashman::testenv:             'True'
+
+ntp::servers:
+  - 'ntp.angulosolido.pt'
+
+firewall::whitelist:
+  - '83.240.245.42'
+  - '195.22.4.112'
+  - '195.22.4.143'
+
+postfix_smtp_node::relayhost: 'mailserver.angulosolido.pt'
+postfix_smtp_node::relayport: '25'
+postfix_smtp_node::myorigin:  'angulosolido.pt'
+
+filesystem::localdir:         '/usr/local/AS'
+filesystem::bindir:           "%{hiera('filesystem::localdir')}/bin"
+filesystem::etcdir:           "%{hiera('filesystem::localdir')}/etc"
+filesystem::backdir:          "%{hiera('filesystem::localdir')}/backup"
+filesystem::pkgsdir:          "%{hiera('filesystem::localdir')}/pkgsdir"
+filesystem::restricted_group: 'sudo'
+filesystem::restricted_mode:  '0750'
+filesystem::restricted_cmds:
+  - /bin/nc
+  - /bin/netstat
+  - /usr/bin/wget
+  - /usr/bin/curl
+  - /usr/bin/lynx
+  - /usr/bin/traceroute
+  - /usr/bin/telnet
+  - /usr/bin/ftp
+  - /usr/bin/sftp
+  - /usr/bin/scp
+  - /usr/bin/make
+  - /usr/bin/pip
+  - /usr/bin/ssh
+  - /usr/bin/gcc-4.8
+
+### Required hiera configuration for timezone_syslog ###
+rsyslog::purge_config_files: false
+rsyslog::override_default_config: false
+rsyslog::target_file: '00_rsyslog.conf'
+rsyslog::server::global_config:
+  ActionFileDefaultTemplate:
+    value: 'RSYSLOG_FileFormat'
+    type: legacy
+
+# override stuff per node, credentials are centralized here as these file perms are controlled
+sysmon::filesystem::restricted_group: 'root'
+sysmon::filesystem::restricted_mode:  '0755'
+puppet::postfix_smtp_node::relayuser: 'puppet-staging'
+puppet::postfix_smtp_node::relaypass: 'SOSECRET'
+
+# added to fix issue #75 (i.e. prevent replacement of sudoers and purge of sudoers.d)
+sudo::config_file_replace: false
+sudo::purge: false
+
+```
+
+Apply changes:
+```
+sudo puppet agent -t
+```
+
+### Step 4.1: Add user Hashman CLI Only
+
+```bash
+# step 1 add your own user from a temporary sudoer/root account
+sudo /usr/local/AS/bin/pp_auth.sh useradd "testuser" "testemail@example.com" "Test User" "Test Company" SILENT
+
+# step 2 add user pubkey
+sudo /usr/local/AS/bin/pp_auth.sh setpubkey "testuser" "MIDDLE_PART_OF_THE_PUBLIC_KEY"
+
+# step 3 unlock user
+sudo /usr/local/AS/bin/pp_auth.sh unlock "testuser" "Create Test User"
+
+# step 4 change password
+sudo /usr/local/AS/bin/pp_auth.sh setpwint "testuser"
+```
+
+### Step 4.2: Add local classes
+/etc/puppetlabs/code/environments/production/manifests/98_users.pp
+
+```puppet
+# base user definitions for all machines
+class passwd_base {
+
+  # all fields but username will be dummy if the info is not on the database
+
+  # be sure that default AWS user (not managed via hashman) is not usable - will get an ssh dummy key
+  is_puppet_base::user_sudoer { 'ubuntu': myname => 'Ubuntu user locked' }
+
+}
+
+# the devops team - all machines
+class passwd_devops (
+  Array $unmanaged_users = [],
+  String $homemode = 'u=rwx,g=rx,o=',
+) {
+
+  # all fields but username will be dummy if the info is not on the database
+  $users_sudoers_devops = {
+    'testuser'   => { myname => $::testuser_cname,   myhash => $::testuser_pwd_hash,   mykey => $::testuser_ssh_key,   myhomemode => $homemode, },
+    'gustavo'   => { myname => $::gustavo_cname,   myhash => $::gustavo_pwd_hash,   mykey => $::gustavo_ssh_key,   myhomemode => $homemode, },
+    'ncegonho'  => { myname => $::ncegonho_cname,  myhash => $::ncegonho_pwd_hash,  mykey => $::ncegonho_ssh_key,  myhomemode => $homemode, },
+    'pessoa'    => { myname => $::pessoa_cname,    myhash => $::pessoa_pwd_hash,    mykey => $::pessoa_ssh_key,    myhomemode => $homemode, },
+
+  }
+
+  is_puppet_base::users_sudoers {'devops':
+    configs         => $users_sudoers_devops,
+    unmanaged_users => $unmanaged_users,
+  }
+
+}
+
+# other users we might need
+class passwd_others {
+
+}
+
+# the users we need at every machine
+class passwd_common (
+  Array $unmanaged_users_devops = [],
+  String $homemode_users_devops = 'u=rwx,g=rx,o=',
+) {
+
+  include passwd_base
+  class {'passwd_devops': unmanaged_users => $unmanaged_users_devops, homemode => $homemode_users_devops }
+  include passwd_others
+
+}
+
+```
+
+### Step 4.3: Run puppet and connect by SSH into the master with your user
+
+Apply puppet:  
+`puppet agent -t`  
+Exit, ssh into the master:  
+`ssh user@MYHOSTNAME`  
+
+## Step 5: Configure Puppet file server
+
+Create /etc/puppetlabs/puppet/fileserver.conf with the following contents:
+
+```
+[extra_files]
+    path /etc/puppetlabs/puppet/extra_files
+    allow *`
+```
+
+## Step 5: Configure Strict Variables
+
+This is an optional but recommended step. Strict variable checking forces an error in every place where an uninitialized variable is used. This prevent logical errors in general and in particular security errors.
+
+Edit /etc/puppetlabs/puppet/puppet.conf and add the line:
+
+```
+strict_variables = true
+```
+
+Restart the puppet server:
+
+```
+sudo systemctl restart puppetserver.service
+```
+
+## Further Steps
+
+### Node Configuration
+
+After all the previous steps, you can now do the usual node configurations:  
+https://bitbucket.org/asolidodev/is_puppet_base/wiki/Node%20Configuration
+
+
+### MCollective and rabbitmq Troubleshooting
+
+Because of Issue #182, we changed our exchanges to be durable. That means that on a service restart of rabbitmq, they stay the same. If there is a need to clean the exchanges, this is the suggested procedure:
+
+1.List exchanges:
+
+```bash
+
+rabbitmqadmin list exchanges -u $MCOUSER -p $MCOPASSWORD
+```
+
+2.Delete the exchanges you see fit for deletion:
+
+```bash
+
+rabbitmqadmin delete exchange name='exchange_name' -u $MCOUSER -p $MCOPASSWORD
+```
+
+3.Run `sudo puppet agent -t` to form the new exchanges.
+
+4.Run `sudo systemctl restart rabbitmq-server.service` to have the changes be recognized.
