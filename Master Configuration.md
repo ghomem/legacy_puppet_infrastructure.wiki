@@ -81,7 +81,7 @@ sudo -u deployment git clone https://salatyell@bitbucket.org/asolidodev/puppet_i
 And create a link pointing to it:
 
 ```bash
-sudo ln -s /home/deployment/is_puppet_base /etc/puppetlabs/code/environments/production/modules/is_puppet_base
+sudo ln -s /home/deployment/puppet_infrastructure /etc/puppetlabs/code/environments/production/modules/puppet_infrastructure
 ```
 
 
@@ -92,17 +92,17 @@ sudo ln -s /home/deployment/is_puppet_base /etc/puppetlabs/code/environments/pro
 ```puppet
 node 'puppet' {
 
-  include is_puppet_base::node_base
-  include is_puppet_base::puppet_reports_cleanup
-  include is_puppet_base::hashman_base
-  include is_puppet_base::mcollective_master
+  include puppet_infrastructure::node_base
+  include puppet_infrastructure::puppet_reports_cleanup
+  include puppet_infrastructure::hashman_base
+  include puppet_infrastructure::mcollective_master
 
   # uncomment only after SSL cert and key are deployed
-  #include is_puppet_base::hashman_web
+  #include puppet_infrastructure::hashman_web
 
   # uncoment only when credentials are set on common.yaml
   # email sending via external relay
-  # include is_puppet_base::postfix_smtp_node
+  # include puppet_infrastructure::postfix_smtp_node
 
   # puppet specific firewall rules
   firewall { '200 accept puppet':      proto  => 'tcp', dport  => 8140,  action => 'accept', }
@@ -243,7 +243,7 @@ class passwd_base {
   # all fields but username will be dummy if the info is not on the database
 
   # be sure that default AWS user (not managed via hashman) is not usable - will get an ssh dummy key
-  is_puppet_base::user_sudoer { 'ubuntu': myname => 'Ubuntu user locked' }
+  puppet_infrastructure::user_sudoer { 'ubuntu': myname => 'Ubuntu user locked' }
 
 }
 
@@ -262,7 +262,7 @@ class passwd_devops (
 
   }
 
-  is_puppet_base::users_sudoers {'devops':
+  puppet_infrastructure::users_sudoers {'devops':
     configs         => $users_sudoers_devops,
     unmanaged_users => $unmanaged_users,
   }
@@ -326,7 +326,7 @@ sudo systemctl restart puppetserver.service
 ### Node Configuration
 
 After all the previous steps, you can now do the usual node configurations:  
-https://bitbucket.org/asolidodev/is_puppet_base/wiki/Node%20Configuration
+https://bitbucket.org/asolidodev/puppet_infrastructure/wiki/Node%20Configuration
 
 
 ### MCollective and rabbitmq Troubleshooting
