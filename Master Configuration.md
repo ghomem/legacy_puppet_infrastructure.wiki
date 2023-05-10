@@ -140,6 +140,9 @@ File {'/etc/puppetlabs/code/environments/production/data/common.yaml':
 class passwd_common {}
 ```
 ### Main Hiera file
+
+switch back to root with `exit` or ctrl+D to edit this file
+
 /etc/puppetlabs/code/environments/production/data/common.yaml
 ```yaml
 puppet::basedir:              '/etc/puppetlabs/'
