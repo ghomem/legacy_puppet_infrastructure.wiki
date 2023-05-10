@@ -1,41 +1,46 @@
 # Welcome
 
-Welcome to your wiki! This is the default page we've installed for your convenience. Go ahead and edit it.
+A Puppet module to efficiently apply complex configurations to fleets of Linux systems.
 
-## Wiki features
+Introduction:
 
-This wiki uses the [Markdown](http://daringfireball.net/projects/markdown/) syntax. The [MarkDownDemo tutorial](https://bitbucket.org/tutorials/markdowndemo) shows how various elements are rendered. The [Bitbucket documentation](https://confluence.atlassian.com/x/FA4zDQ) has more information about using a wiki.
+* [Why this module](Why this module)
+* [Feature list](Feature list)
 
-The wiki itself is actually a git repository, which means you can clone it, edit it locally/offline, add images or any other file type, and push it back to us. It will be live immediately.
+Routine operations:
 
-Go ahead and try:
+* [User management with hashman](User management with hashman)
+* [User management with hashman and encrypted homes](User management with hashman and encrypted homes)
+* [Relevant Security Updates](Relevant Security Updates)
+* [Regenerate the Puppet CA](Regenerate the Puppet CA)
 
-```
-$ git clone https://bitbucket.org/asolidodev/puppet_infrastructure.git/wiki
-```
+Use of the module classes:
 
-Wiki pages are normal files, with the .md extension. You can edit them locally, as well as creating new ones.
+* [Basic secure configuration](Basic secure configuration)
+* [Internal Caching Nameserver](Internal Caching Nameserver Declaration)
+* [NGINX Frontend](NGINX Frontend)
+* [NGINX Static Server](NGINX Static server)
+* [NGINX Frontend and Static Server with same SSL](NGINX Frontend and Static Server with same SSL)
+* [NGINX Frontend Mail](NGINX Frontend Mail)
+* [Managing Letsencrypt certificates](Managing Letsencrypt certificates)
+* [Docker container behind nginx frontend]( Docker container behind nginx frontend)
+* [Synchronization of local and remote directories](Synchronization of local and remote directories)
+* [ELK (Server and client)](Class ELK (Server and client))
+* [High Throughput Nodes](High Throughput Nodes)
+* [Backup](Backup)
 
-## Syntax highlighting
+Development information:
 
+* [Onboarding New Contributors](Onboarding New Contributors)
+* [Manifest Headers](Manifest Headers)
+* [Node Configuration](Node Configuration)
+* [Master Configuration](Master Configuration)
+* [MCO command execution](MCO command execution)
+* [Deployment Procedure](Deployment Procedure)
+* [Puppet Forge Modules](Puppet Forge Modules)
 
-You can also highlight snippets of text (we use the excellent [Pygments][] library).
+Misc:
 
-[Pygments]: http://pygments.org/
+* [Adagios notes](Adagios notes)
 
-
-Here's an example of some Python code:
-
-```python
-
-def wiki_rocks(text):
-    formatter = lambda t: "funky"+t
-    return formatter(text)
-```
-
-
-You can check out the source of this page to see how that's done, and make sure to bookmark [the vast library of Pygment lexers][lexers], we accept the 'short name' or the 'mimetype' of anything in there.
-[lexers]: http://pygments.org/docs/lexers/
-
-
-Have fun!
+Click [here](https://bitbucket.org/asolidodev/is_puppet_base/wiki/browse/) to browse this wiki.
