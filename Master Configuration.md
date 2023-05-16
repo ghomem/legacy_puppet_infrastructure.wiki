@@ -100,7 +100,7 @@ su - deployment
 ```
 
 ### Node Declaration
-/etc/puppetlabs/code/environments/production/manifests/99_nodes.pp
+/etc/puppetlabs/code/environments/production/manifests/puppet.pp
 ```puppet
 node 'puppet' {
 
@@ -126,7 +126,7 @@ node 'puppet' {
   include passwd_common
 
   # ensure our hiera sensitive files are not world-readable
-File {'/etc/puppetlabs/code/environments/production/data/common.yaml':
+  File {'/etc/puppetlabs/code/environments/production/data/common.yaml':
     ensure => present,
     owner  => 'puppet',
     group  => 'puppet',
