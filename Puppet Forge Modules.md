@@ -229,3 +229,27 @@ https://github.com/saz/puppet-ssh/commit/33c41c8d78d23b9e7745e2fbd2a5471042ee9b3
 **Needed version:** 5.0.0
 
 On July 2022 it was necessary to install this module to control the nameservers used by a Linux instance while acting as a DNS client.
+
+# puppetlabs-concat
+**Needed version:** 4.2.1
+
+**Justification**
+It's a dependency of `puppet-nginx`, `puppet-openvpn` and `saz-ssh` that it stays at this version:
+
+```
+  'puppet-nginx' (v0.15.0) requires 'puppetlabs-concat' (>= 3.0.0 < 6.0.0)
+  'puppet-openvpn' (v8.1.0) requires 'puppetlabs-concat' (>= 3.0.0 < 6.0.0)
+  'saz-ssh' (v4.0.0) requires 'puppetlabs-concat' (>= 2.2.0 < 5.0.0)
+```
+
+# puppetlabs-stdlib
+**Needed version:** 4.25.1
+
+**Justification**
+It's a dependency of `puppet-nginx`, `puppet-openvpn` and `saz-ssh` that it stays at this version:
+
+```
+  'puppet-nginx' (v0.15.0) requires 'puppetlabs-stdlib' (>= 4.22.0 < 6.0.0)
+  'puppet-openvpn' (v8.1.0) requires 'puppetlabs-stdlib' (>= 4.25.0 < 6.0.0)
+  'saz-ssh' (v4.0.0) requires 'puppetlabs-stdlib' (>= 4.24.0 < 5.0.0)
+```
