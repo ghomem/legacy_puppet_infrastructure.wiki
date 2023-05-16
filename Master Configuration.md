@@ -33,12 +33,12 @@ sudo apt install iptables-persistent    # If a GUI prompt shows up asking to set
 
 # install modules, check current master for modules and versions. The versions provided here are the latest supported by puppet 5
 /opt/puppetlabs/bin/puppet module install puppetlabs-ntp --version 8.5.0
-/opt/puppetlabs/bin/puppet module install puppetlabs-stdlib --version 6.6.0
-/opt/puppetlabs/bin/puppet module install puppetlabs-concat --version 6.4.0
 /opt/puppetlabs/bin/puppet module install puppet-rabbitmq --version 11.1.0
 /opt/puppetlabs/bin/puppet module install thias-sysctl --version 1.0.7
 
 # The versions provided here are specific for compatibility with our code. Refer to https://bitbucket.org/asolidodev/is_puppet_base/wiki/Puppet%20Forge%20Modules
+/opt/puppetlabs/bin/puppet module install puppetlabs-stdlib --version 4.25.1
+/opt/puppetlabs/bin/puppet module install puppetlabs-concat --version 4.2.1
 /opt/puppetlabs/bin/puppet module install puppetlabs-apt --version 7.7.1
 /opt/puppetlabs/bin/puppet module install saz-ssh --version 4.0.0 --ignore-dependencies
 /opt/puppetlabs/bin/puppet module install puppetlabs-firewall --version 1.9.0
