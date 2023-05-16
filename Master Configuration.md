@@ -31,11 +31,6 @@ grep '\[main\]' /etc/puppetlabs/puppet/puppet.conf || echo -e "[main]\ndns_alt_n
 # install iptables-persistent
 sudo apt install iptables-persistent    # If a GUI prompt shows up asking to set up some configurations, simply choose <NO>.
 
-# install modules, check current master for modules and versions. The versions provided here are the latest supported by puppet 5
-/opt/puppetlabs/bin/puppet module install puppetlabs-ntp --version 8.5.0
-/opt/puppetlabs/bin/puppet module install puppet-rabbitmq --version 11.1.0
-/opt/puppetlabs/bin/puppet module install thias-sysctl --version 1.0.7
-
 # The versions provided here are specific for compatibility with our code. Refer to https://bitbucket.org/asolidodev/is_puppet_base/wiki/Puppet%20Forge%20Modules
 /opt/puppetlabs/bin/puppet module install puppetlabs-stdlib --version 4.25.1
 /opt/puppetlabs/bin/puppet module install puppetlabs-concat --version 4.2.1
@@ -44,6 +39,11 @@ sudo apt install iptables-persistent    # If a GUI prompt shows up asking to set
 /opt/puppetlabs/bin/puppet module install puppetlabs-firewall --version 1.9.0
 /opt/puppetlabs/bin/puppet module install puppet-nginx --version 0.15.0 --ignore-dependencies
 /opt/puppetlabs/bin/puppet module install puppet-openvpn --version 8.1.0 --ignore-dependencies
+
+# install modules, check current master for modules and versions. The versions provided here are the latest supported by puppet 5
+/opt/puppetlabs/bin/puppet module install puppetlabs-ntp --version 8.5.0
+/opt/puppetlabs/bin/puppet module install puppet-rabbitmq --version 11.1.0
+/opt/puppetlabs/bin/puppet module install thias-sysctl --version 1.0.7
 ```
 
 If you are running on a small instance review the memory configuration parameters at /etc/default/puppetserver
