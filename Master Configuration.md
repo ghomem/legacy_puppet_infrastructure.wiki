@@ -19,7 +19,7 @@ MYFQDN=$MYHOSTNAME.$MYDOMAIN
 hostnamectl set-hostname $MYFQDN
 sed -i "s|^127.0.0.1.*|127.0.0.1 $MYFQDN $MYHOSTNAME |" /etc/hosts
 
-curl -sO 'http://apt.puppetlabs.com/puppet5-release-bionic.deb' && dpkg -i puppet5-release-bionic.deb
+curl -sO 'https://apt.puppetlabs.com/puppet5-release-bionic.deb' && dpkg -i puppet5-release-bionic.deb
 apt-get -qq update && apt-get -qq install puppetserver && rm -f puppet5-release-bionic.deb
 
 # fix sudoers path
