@@ -51,6 +51,7 @@ If you are running on a small instance review the memory configuration parameter
 JAVA_ARGS="-Xms512m -Xmx512m -Djruby.logger.class=com.puppetlabs.jruby_utils.jruby.Slf4jLogger"
 ```
 
+Enable and run the agent with:
 ```
 /opt/puppetlabs/bin/puppet resource service puppetserver ensure=running
 /opt/puppetlabs/bin/puppet resource service puppetserver enable=true
