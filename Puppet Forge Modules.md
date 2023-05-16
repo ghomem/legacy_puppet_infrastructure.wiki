@@ -64,14 +64,14 @@ Warning: Module 'puppetlabs-stdlib' (v6.4.0) fails to meet some dependencies:
 
 On 2018 July, we decided to install this module so that rsyslog could be used to send logs to an ELK server.
 
-Please note that this module destroys all original rsyslog config files unless some hiera entries are added to avoid loosing existing logging configurations, as described in the **class is_puppet_base::timezone_syslog**.
+Please note that this module destroys all original rsyslog config files unless some hiera entries are added to avoid loosing existing logging configurations, as described in the **class puppet_infrastructure::timezone_syslog**.
 
 # elastic-elastic_stack
 **Needed Version:** 6.3.2
 
 **Justification**
 
-On 2018 July, we decided to install this stack of modules so that ELK server could be installed (class is_puppet_base::elk_server).
+On 2018 July, we decided to install this stack of modules so that ELK server could be installed (class puppet_infrastructure::elk_server).
 
 On 2021 Agust, we needed to update this module so we could update the module `puppetlabs-apt` to a newer version.
 
@@ -80,7 +80,7 @@ On 2021 Agust, we needed to update this module so we could update the module `pu
 
 **Justification**
 
-On 2018 July, we decided to install this stack of modules so that ELK server could be installed (class is_puppet_base::elk_server).
+On 2018 July, we decided to install this stack of modules so that ELK server could be installed (class puppet_infrastructure::elk_server).
 
 On 2021 Agust, we needed to update this module so we could update the module `puppetlabs-apt` to a newer version.
 
@@ -89,7 +89,7 @@ On 2021 Agust, we needed to update this module so we could update the module `pu
 
 **Justification**
 
-On 2018 July, we decided to install this stack of modules so that ELK server could be installed (class is_puppet_base::elk_server).
+On 2018 July, we decided to install this stack of modules so that ELK server could be installed (class puppet_infrastructure::elk_server).
 
 On 2021 Agust, we need to update this module so we could update the module `puppetlabs-apt` to a newer version.
 
@@ -98,7 +98,7 @@ On 2021 Agust, we need to update this module so we could update the module `pupp
 
 **Justification**
 
-On 2018 July, we decided to install this stack of modules so that ELK server could be installed (class is_puppet_base::elk_server).
+On 2018 July, we decided to install this stack of modules so that ELK server could be installed (class puppet_infrastructure::elk_server).
 
 # puppet-openvpn
 **Needed Version:** v8.1.0
