@@ -82,6 +82,7 @@ And create a link pointing to it in the deployment home directory:
 
 ```bash
 sudo ln -s /etc/puppetlabs/code/environments/production/modules/puppet_infrastructure /home/deployment/puppet_infrastructure
+git config --global --add safe.directory /etc/puppetlabs/code/environments/production/modules/puppet_infrastructure
 # Restart the puppetserver service because a new module was just added
 systemctl restart puppetserver.service
 ```
