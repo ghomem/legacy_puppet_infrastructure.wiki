@@ -40,10 +40,10 @@ sudo apt install iptables-persistent    # If a GUI prompt shows up asking to set
 
 # The versions provided here are specific for compatibility with our code. Refer to https://bitbucket.org/asolidodev/is_puppet_base/wiki/Puppet%20Forge%20Modules
 /opt/puppetlabs/bin/puppet module install puppetlabs-apt --version 7.7.1
-/opt/puppetlabs/bin/puppet module install saz-ssh --version 4.0.0
+/opt/puppetlabs/bin/puppet module install saz-ssh --version 4.0.0 --ignore-dependencies
 /opt/puppetlabs/bin/puppet module install puppetlabs-firewall --version 1.9.0
-/opt/puppetlabs/bin/puppet module install puppet-nginx --version 0.15.0
-/opt/puppetlabs/bin/puppet module install puppet-openvpn --version 8.1.0
+/opt/puppetlabs/bin/puppet module install puppet-nginx --version 0.15.0 --ignore-dependencies
+/opt/puppetlabs/bin/puppet module install puppet-openvpn --version 8.1.0 --ignore-dependencies
 ```
 
 If you are running on a small instance review the memory configuration parameters at /etc/default/puppetserver
