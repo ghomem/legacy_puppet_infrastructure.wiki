@@ -64,8 +64,7 @@ systemctl enable puppetserver.service
 ## Step 2: Add user deployment
 
 ```bash
-sudo adduser deployment
-sudo passwd -d deployment
+sudo adduser --disabled-password deployment
 ```
 ## Step 3: Initial deploy setup
 
