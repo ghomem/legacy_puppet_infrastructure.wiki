@@ -32,19 +32,18 @@ grep '\[main\]' /etc/puppetlabs/puppet/puppet.conf || echo -e "[main]\ndns_alt_n
 sudo apt install iptables-persistent    # If a GUI prompt shows up asking to set up some configurations, simply choose <NO>.
 
 # install modules, check current master for modules and versions. The versions provided here are the latest supported by puppet 5
-/opt/puppetlabs/bin/puppet module install puppetlabs-apt --version 7.7.1
-/opt/puppetlabs/bin/puppet module install saz-ssh --version 6.2.0
 /opt/puppetlabs/bin/puppet module install puppetlabs-ntp --version 8.5.0
 /opt/puppetlabs/bin/puppet module install puppetlabs-stdlib --version 6.6.0
 /opt/puppetlabs/bin/puppet module install puppetlabs-concat --version 6.4.0
 /opt/puppetlabs/bin/puppet module install puppet-rabbitmq --version 11.1.0
-/opt/puppetlabs/bin/puppet module install puppet-nginx --version 2.1.1
 /opt/puppetlabs/bin/puppet module install thias-sysctl --version 1.0.7
-/opt/puppetlabs/bin/puppet module install puppet-openvpn --version 8.3.0
 
-# The versions provided here are specific for compatibility with our code
+# The versions provided here are specific for compatibility with our code. Refer to https://bitbucket.org/asolidodev/is_puppet_base/wiki/Puppet%20Forge%20Modules
+/opt/puppetlabs/bin/puppet module install puppetlabs-apt --version 7.7.1
+/opt/puppetlabs/bin/puppet module install saz-ssh --version 4.0.0
 /opt/puppetlabs/bin/puppet module install puppetlabs-firewall --version 1.9.0
-
+/opt/puppetlabs/bin/puppet module install puppet-nginx --version 0.15.0
+/opt/puppetlabs/bin/puppet module install puppet-openvpn --version 8.1.0
 ```
 
 If you are running on a small instance review the memory configuration parameters at /etc/default/puppetserver
@@ -69,19 +68,20 @@ sudo passwd -d deployment
 ```
 ## Step 3: Initial deploy setup
 
-The first time a deploy is done we need to move into deployment's home and clone the repository:
+The first time a deploy is done we need to move into the modules directory and clone the repository:
 
 ```bash
 
-cd /home/deployment/
-sudo -u deployment git clone https://salatyell@bitbucket.org/asolidodev/puppet_infrastructure.git
+cd /etc/puppetlabs/code/environments/production/modules/
+git clone https://salatyell@bitbucket.org/asolidodev/puppet_infrastructure.git
+chown deployment:deployment puppet_infrastructure
 
 ```
 
-And create a link pointing to it:
+And create a link pointing to it in the deployment home directory:
 
 ```bash
-sudo ln -s /home/deployment/puppet_infrastructure /etc/puppetlabs/code/environments/production/modules/puppet_infrastructure
+sudo ln -s /etc/puppetlabs/code/environments/production/modules/puppet_infrastructure /home/deployment/puppet_infrastructure
 # Restart the puppetserver service because a new module was just added
 systemctl restart puppetserver.service
 ```
