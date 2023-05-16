@@ -7,6 +7,11 @@ Introduction:
 * [Why this module](Why this module)
 * [Feature list](Feature list)
 
+Installation:
+
+* [Master Configuration](Master Configuration)
+* [Node Configuration](Node Configuration)
+
 Routine operations:
 
 * [User management with hashman](User management with hashman)
@@ -33,8 +38,6 @@ Development information:
 
 * [Onboarding New Contributors](Onboarding New Contributors)
 * [Manifest Headers](Manifest Headers)
-* [Node Configuration](Node Configuration)
-* [Master Configuration](Master Configuration)
 * [MCO command execution](MCO command execution)
 * [Deployment Procedure](Deployment Procedure)
 * [Puppet Forge Modules](Puppet Forge Modules)
