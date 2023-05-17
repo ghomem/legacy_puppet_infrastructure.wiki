@@ -1,0 +1,106 @@
+# New Node Configuration  
+This procedure configures a new node. It is the same procedure for Ubuntu server and desktop.  
+
+[TOC]
+
+## Pre-Install
+
+In the machine you want to configure:
+
+* Firewall: permit ports 8140, 61614(mcollective) outbound.
+* Run the code bellow, adapted to the instance type / provider:
+
+```bash
+sudo su -
+
+CUSTOMER=****PUT THE HIERA CUSTOMER NAME HERE OR LEAVE EMPTY FOR SINGLE TENANT MASTERS****
+MYHOSTNAME=****PUT THE HOSTNAME/NODENAME HERE****
+MYDOMAIN=****PUT THE DOMAIN NAME HERE****
+MYMASTER=***PUT THE MASTER HOSTNAME (FQDN)**
+SCRIPT=***PATH TO SCRIPT*
+
+cd /tmp
+wget $SCRIPT
+SNAME=`basename $SCRIPT`
+chmod +x $SNAME
+./$SNAME $MYHOSTNAME $MYDOMAIN $MYMASTER $CUSTOMER
+```
+Sign certificate on master:
+```bash
+sudo puppet cert sign NODENAME
+```
+Define an **Hello World** config for the new node on puppet master:
+```puppet
+node 'NODENAME' {
+}
+```
+and apply the catalog on the node:
+```bash
+sudo /opt/puppetlabs/puppet/bin/puppet agent --test
+```
+You should then reboot the node and again apply the catalog to ensure everything is working as expected.
+
+On typical initial configuration for the node would be:
+```puppet
+node 'NODENAME' {
+  include is_puppet_base::node_base
+  include passwd_common
+}
+```
+**If the node is a desktop the puppet daemon must be activated because we don't use nagios on desktop:**
+```bash
+systemctl enable puppet.service
+systemctl start puppet.service
+```
+
+## Node definition on puppet master
+It's necessary to import puppet_infrastructure repository on puppet master to **/etc/puppetlabs/code/environments/production/modules** folder.
+After that, the default manifest 99_nodes.pp should be created on /etc/puppetlabs/code/environments/production/manifests/ and **has** to have a definition for all the nodes registered, even if it's empty. The files created on this folder are read in alphabetic order.
+
+### Config example.
+
+99_nodes.pp
+```puppet
+
+# server node
+node 'ubuntuserver01' {
+
+  include is_puppet_base::node_base
+  include passwd_common
+
+}
+
+# desktop node
+node 'ubuntudesktop01' {
+
+  include is_puppet_base::node_base_desktop
+  include passwd_common
+  # necessary for CUPS broadcast to work
+  firewall { "900 allow CUPS mDNS": proto => 'udp', dport => 5353,  action => 'accept', source => $::printserver }
+
+}
+```
+
+### User Management
+User management is done with the **/usr/local/AS/bin/pp_auth.sh** command.
+
+## MCO
+
+At this point to do `mco ping` from master after installing `is_puppet_base::node_base` we need to restart the MCO service:
+```
+systemctl restart mcollective.service
+```
+
+## Remove node from puppet
+
+Run the following command in the puppet master:
+
+```
+puppet cert clean <node_name>
+```
+
+## Clean up node state
+
+```
+rm -rf /var/lib/puppet
+```
