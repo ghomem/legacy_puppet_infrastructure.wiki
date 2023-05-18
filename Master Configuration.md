@@ -9,11 +9,13 @@ Make sure that on your /etc/hosts file, the "localhost" name is on the line that
 ## Step 1: Install puppet
 
 ```bash
+#!/bin/sh
+
 # we can run this script as root, i.e., "sudo ./master_configuration.sh"
 # or we can use "sudo su -" and run one command at a time
 
-MYDOMAIN=example.com
-MYHOSTNAME=puppet-test
+MYDOMAIN=example.com # FIXME: please edit
+MYHOSTNAME=puppet-test # FIXME: please edit
 MYFQDN=$MYHOSTNAME.$MYDOMAIN
 
 hostnamectl set-hostname $MYFQDN
