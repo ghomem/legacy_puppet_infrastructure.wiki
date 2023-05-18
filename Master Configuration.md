@@ -99,8 +99,18 @@ chown deployment:deployment /etc/puppetlabs/code/environments/production/manifes
 su - deployment
 ```
 
+Create the nodes directory, init git repository:
+```bash
+# Execute this as user 'deployment'
+cd /etc/puppetlabs/code/environments/production/manifests
+mkdir nodes
+cd nodes
+git init .
+mkdir passwd
+```
+
 ### Node Declaration
-/etc/puppetlabs/code/environments/production/manifests/puppet.pp
+/etc/puppetlabs/code/environments/production/manifests/nodes/puppet.pp
 ```puppet
 node 'puppet' {
 
@@ -122,7 +132,7 @@ node 'puppet' {
   firewall { '300 hashman HTTPS     ': proto  => 'tcp', dport  => 443,   action => 'accept', }
   firewall { '301 hashman HTTP redir': proto  => 'tcp', dport  => 80,    action => 'accept', }
 
-  # make sure the class is present at 98_users.pp even if empty
+  # make sure the class is present at nodes/passwd/generic.pp even if empty
   include passwd_common
 
   # ensure our hiera sensitive files are not world-readable
@@ -136,7 +146,7 @@ node 'puppet' {
 }
 
 ```
-/etc/puppetlabs/code/environments/production/manifests/98_users.pp
+/etc/puppetlabs/code/environments/production/manifests/passwd/generic.pp
 ```puppet
 class passwd_common {}
 ```
