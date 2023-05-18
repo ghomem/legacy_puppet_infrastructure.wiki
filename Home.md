@@ -36,6 +36,7 @@ Use of the module classes:
 
 Development information:
 
+* [Tested Puppet Classes](Tested Puppet Classes)
 * [Onboarding New Contributors](Onboarding New Contributors)
 * [Manifest Headers](Manifest Headers)
 * [MCO command execution](MCO command execution)
