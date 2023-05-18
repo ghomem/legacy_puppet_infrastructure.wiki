@@ -31,7 +31,7 @@ perl -pi -e 's/^(Defaults\s*secure_path\s?=\s?\"?[^\"\n]*)(\"?)$/$1:\/opt\/puppe
 grep '\[main\]' /etc/puppetlabs/puppet/puppet.conf || echo -e "[main]\ndns_alt_names = $MYHOSTNAME,$MYFQDN\ncertname = $MYHOSTNAME\nserver = $MYFQDN" | sudo tee -a /etc/puppetlabs/puppet/puppet.conf
 
 # install iptables-persistent
-sudo apt install iptables-persistent    # If a GUI prompt shows up asking to set up some configurations, simply choose <NO>.
+apt-get -qq install iptables-persistent    # If a GUI prompt shows up asking to set up some configurations, simply choose <NO>.
 
 # The versions provided here are specific for compatibility with our code. Refer to https://bitbucket.org/asolidodev/is_puppet_base/wiki/Puppet%20Forge%20Modules
 /opt/puppetlabs/bin/puppet module install puppetlabs-stdlib --version 4.25.1
