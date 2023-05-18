@@ -55,10 +55,8 @@ JAVA_ARGS="-Xms512m -Xmx512m -Djruby.logger.class=com.puppetlabs.jruby_utils.jru
 
 Enable and run the agent with:
 ```
-/opt/puppetlabs/bin/puppet resource service puppetserver ensure=running
-/opt/puppetlabs/bin/puppet resource service puppetserver enable=true
-systemctl start puppetserver.service
-systemctl enable puppetserver.service
+/opt/puppetlabs/bin/puppet resource service puppetserver ensure=running provider=systemd
+/opt/puppetlabs/bin/puppet resource service puppetserver enable=true provider=systemd
 /opt/puppetlabs/bin/puppet agent -t
 
 ```
