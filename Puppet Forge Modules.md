@@ -113,7 +113,7 @@ On 2019 March, we upgraded the module because 2 bugs were fixed:
 
 And this version is now compatible with Ubuntu 18.04 Bionic
 
-On 2020 October was necessary make some tweaks to support Ubuntu 20.40:
+On 2020 October was necessary make some tweaks to support Ubuntu 20.04:
 ```
 /etc/puppetlabs/code/environments/production/modules/openvpn/lib/facter/easyrsa.rb (line:15):
 
