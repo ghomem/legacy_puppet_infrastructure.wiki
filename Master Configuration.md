@@ -146,7 +146,7 @@ node 'puppet' {
 }
 
 ```
-/etc/puppetlabs/code/environments/production/manifests/passwd/generic.pp
+/etc/puppetlabs/code/environments/production/manifests/nodes/passwd/generic.pp
 ```puppet
 class passwd_common {}
 ```
