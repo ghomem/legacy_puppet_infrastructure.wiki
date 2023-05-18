@@ -172,7 +172,7 @@ On 2020 August to was necessary to automate NVM and NPM environment configuratio
 
 **Justification**
 
-On 2020 October was necessary to upgrade this module to support Ubuntu 20.40. So we moved from module mayflower-php (deprecated) to puppet-php. For this to work with EOL php version 5.6 we need to make a tweak:
+On 2020 October was necessary to upgrade this module to support Ubuntu 20.04. So we moved from module mayflower-php (deprecated) to puppet-php. For this to work with EOL php version 5.6 we need to make a tweak:
 ```
 /etc/puppetlabs/code/environments/production/modules/php/manifests/extension/config.pp (line:92):
 
@@ -190,7 +190,7 @@ On 2020 October was necessary to upgrade this module as a dependency of puppet-p
 
 **Justification**
 
-On 2020 October was necessary to upgrade this module as a dependency of puppet-php v7.1.0. For this to work with Ubuntu 18.04/20.40 we need to make a tweak:
+On 2020 October was necessary to upgrade this module as a dependency of puppet-php v7.1.0. For this to work with Ubuntu 18.04/20.04 we need to make a tweak:
 ```
 
 /etc/puppetlabs/code/environments/production/modules/apt/manifests/params.pp (line:113):
