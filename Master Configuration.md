@@ -9,10 +9,10 @@ Make sure that on your /etc/hosts file, the "localhost" name is on the line that
 ## Step 1: Install puppet
 
 ```bash
-#!/bin/sh
+#!/bin/bash
 
-# we can run this script as root, i.e., "sudo ./master_configuration.sh"
-# or we can use "sudo su -" and run one command at a time
+set -e # abort on first error
+set -x # print commands
 
 MYDOMAIN=example.com # FIXME: please edit
 MYHOSTNAME=puppet-test # FIXME: please edit
