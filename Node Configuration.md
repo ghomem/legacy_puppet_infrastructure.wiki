@@ -17,7 +17,7 @@ CUSTOMER=****PUT THE HIERA CUSTOMER NAME HERE OR LEAVE EMPTY FOR SINGLE TENANT M
 MYHOSTNAME=****PUT THE HOSTNAME/NODENAME HERE****
 MYDOMAIN=****PUT THE DOMAIN NAME HERE****
 MYMASTER=***PUT THE MASTER HOSTNAME (FQDN)**
-SCRIPT=***PATH TO SCRIPT*
+SCRIPT=https://bitbucket.org/asolidodev/puppet_infrastructure/src/master/util/install-puppet-node.sh
 
 cd /tmp
 wget $SCRIPT
