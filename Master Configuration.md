@@ -33,7 +33,7 @@ grep '\[main\]' /etc/puppetlabs/puppet/puppet.conf || echo -e "[main]\ndns_alt_n
 # install iptables-persistent
 apt-get -qq install iptables-persistent    # If a GUI prompt shows up asking to set up some configurations, simply choose <NO>.
 
-# The versions provided here are specific for compatibility with our code. Refer to https://bitbucket.org/asolidodev/is_puppet_base/wiki/Puppet%20Forge%20Modules
+# The versions provided here are specific for compatibility with our code. Refer to https://bitbucket.org/asolidodev/puppet_infrastructure/wiki/Puppet%20Forge%20Modules
 /opt/puppetlabs/bin/puppet module install puppetlabs-stdlib --version 4.25.1
 /opt/puppetlabs/bin/puppet module install puppetlabs-concat --version 4.2.1
 /opt/puppetlabs/bin/puppet module install puppetlabs-apt --version 7.7.1
