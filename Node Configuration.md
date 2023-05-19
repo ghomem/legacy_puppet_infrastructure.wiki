@@ -14,7 +14,7 @@ In the machine you want to configure:
 sudo su -
 
 CUSTOMER=****PUT THE HIERA CUSTOMER NAME HERE OR LEAVE EMPTY FOR SINGLE TENANT MASTERS****
-MYHOSTNAME=****PUT THE HOSTNAME/NODENAME HERE****
+MYHOSTNAME=$HOSTNAME
 MYDOMAIN=****PUT THE DOMAIN NAME HERE****
 MYMASTER=***PUT THE MASTER HOSTNAME (FQDN)**
 SCRIPT=https://bitbucket.org/asolidodev/puppet_infrastructure/src/master/util/install-puppet-node.sh
