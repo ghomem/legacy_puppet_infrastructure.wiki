@@ -43,7 +43,7 @@ You should then reboot the node and again apply the catalog to ensure everything
 On typical initial configuration for the node would be:
 ```puppet
 node 'NODENAME' {
-  include is_puppet_base::node_base
+  include puppet_infrastructure::node_base
   include passwd_common
 }
 ```
@@ -65,7 +65,7 @@ After that, it's crucial to properly position the node declaration for the machi
 # server node
 node 'ubuntuserver01' {
 
-  include is_puppet_base::node_base
+  include puppet_infrastructure::node_base
   include passwd_common
 
 }
@@ -76,7 +76,7 @@ node 'ubuntuserver01' {
 # desktop node
 node 'ubuntudesktop01' {
 
-  include is_puppet_base::node_base_desktop
+  include puppet_infrastructure::node_base_desktop
   include passwd_common
   # necessary for CUPS broadcast to work
   firewall { "900 allow CUPS mDNS": proto => 'udp', dport => 5353,  action => 'accept', source => $::printserver }
@@ -89,7 +89,7 @@ User management is done with the **/usr/local/AS/bin/pp_auth.sh** command.
 
 ## MCO
 
-At this point to do `mco ping` from master after installing `is_puppet_base::node_base` we need to restart the MCO service:
+At this point to do `mco ping` from master after installing `puppet_infrastructure::node_base` we need to restart the MCO service:
 ```
 systemctl restart mcollective.service
 ```
