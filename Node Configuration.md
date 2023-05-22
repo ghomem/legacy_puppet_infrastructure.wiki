@@ -17,7 +17,7 @@ CUSTOMER=mycostumer #PUT THE HIERA CUSTOMER NAME HERE OR LEAVE EMPTY FOR SINGLE 
 MYHOSTNAME=$HOSTNAME #IN CASE YOU NEED TO HAVE A HOSTNAME DIFFERENT FROM THE ONE SET ON THE NODE CURRENTLY YOU CAN EDIT THIS
 MYDOMAIN=mydomain.com # EDIT WITH THE DOMAIN NAME HERE
 MYMASTER=puppet-master.mydomain.com #EDIT WITH THE MASTER HOSTNAME (FQDN)
-SCRIPT=https://bitbucket.org/asolidodev/puppet_infrastructure/raw/master/util/install-puppet-node.sh
+SCRIPT=https://bitbucket.org/asolidodev/puppet_infrastructure/raw/master/util/install-puppet-node.sh # FIXME: Replace the 'master' branch in the URL with the latest stable release branch
 
 cd /tmp
 wget $SCRIPT
