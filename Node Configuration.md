@@ -55,7 +55,7 @@ systemctl start puppet.service
 
 ## Node definition on puppet master
 It's necessary to import puppet_infrastructure repository on puppet master to **/etc/puppetlabs/code/environments/production/modules** folder.
-After that, it's crucial to properly position the node declaration for the machine within the /etc/puppetlabs/code/environments/production/manifests/nodes directory. It's mandatory to maintain a puppet file for each registered node that encapsulates its respective definition, even if no specific information is included, meaning the file could be left empty.
+After that, it's crucial to properly position the node declaration for the machine within the /etc/puppetlabs/code/environments/production/manifests/nodes directory. It's strongly recommended to maintain a puppet file for each registered node that encapsulates its respective definition, even if no specific information is included, meaning the file could be left empty.
 
 ### Config example.
 
