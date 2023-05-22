@@ -94,7 +94,7 @@ Usually changes to node declarations are done by the deployment user. So at this
 
 ```bash
 # Change the ownership of the manifests file to deployment
-chown deployment:deployment /etc/puppetlabs/code/environments/production/manifests
+chown -R deployment:deployment /etc/puppetlabs/code/environments/production/manifests
 # su to the deployment to make the changes in the node declaration
 su - deployment
 ```
@@ -107,6 +107,8 @@ mkdir nodes
 cd nodes
 git init .
 mkdir passwd
+# Create a symlink to the nodes directory in deployment's home directory
+ln -s /etc/puppetlabs/code/environments/production/manifests/nodes /home/deployment/nodes
 ```
 
 ### Node Declaration
