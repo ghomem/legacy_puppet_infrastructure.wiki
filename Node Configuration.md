@@ -55,11 +55,11 @@ systemctl start puppet.service
 
 ## Node definition on puppet master
 It's necessary to import puppet_infrastructure repository on puppet master to **/etc/puppetlabs/code/environments/production/modules** folder.
-After that, the default manifest 99_nodes.pp should be created on /etc/puppetlabs/code/environments/production/manifests/ and **has** to have a definition for all the nodes registered, even if it's empty. The files created on this folder are read in alphabetic order.
+After that, it's crucial to properly position the node declaration for the machine within the /etc/puppetlabs/code/environments/production/manifests/nodes directory. It's mandatory to maintain a puppet file for each registered node that encapsulates its respective definition, even if no specific information is included, meaning the file could be left empty.
 
 ### Config example.
 
-99_nodes.pp
+/etc/puppetlabs/code/environments/production/manifests/nodes/server/ubuntuserver01.pp
 ```puppet
 
 # server node
@@ -69,7 +69,10 @@ node 'ubuntuserver01' {
   include passwd_common
 
 }
+```
 
+/etc/puppetlabs/code/environments/production/manifests/nodes/desktop/ubuntudesktop01.pp
+```
 # desktop node
 node 'ubuntudesktop01' {
 
