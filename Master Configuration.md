@@ -337,7 +337,7 @@ Create /etc/puppetlabs/puppet/fileserver.conf with the following contents:
 
 This is an optional but recommended step. Strict variable checking forces an error in every place where an uninitialized variable is used. This prevent logical errors in general and in particular security errors.
 
-Edit /etc/puppetlabs/puppet/puppet.conf and add the line:
+Edit /etc/puppetlabs/puppet/puppet.conf and add this line under the `[main]` section:
 
 ```
 strict_variables = true
