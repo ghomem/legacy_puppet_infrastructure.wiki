@@ -160,7 +160,7 @@ switch back to root with `exit` or ctrl+D to edit this file
 ```yaml
 puppet::basedir:              '/etc/puppetlabs/'
 puppet::manifdir:             "%{hiera('puppet::basedir')}/code/environments/production/manifests"
-puppet::address:              'puppet.DOMAIN.COM'
+puppet::address:              'puppet.DOMAIN.COM' #FIXME: please edit
 puppet::backdir:              "%{hiera('filesystem::backdir')}/puppet"
 puppet::backdays:             '10'
 puppet::reportdir:            '/opt/puppetlabs/server/data/puppetserver/reports'
@@ -170,11 +170,11 @@ mcollective_node::mcolibdir:  '/opt/puppetlabs/mcollective/plugins/mcollective/'
 mcollective_node::mcomaster:  "%{hiera('puppet::address')}"
 mcollective_node::mcoport:    '61614'
 mcollective_node::mcouser:    'mcollective'
-mcollective_node::mcopass:    'ONESECRETPASSWORD'
+mcollective_node::mcopass:    'ONESECRETPASSWORD' #FIXME: please edit
 
 hashman::bindir:              "%{hiera('filesystem::localdir')}/hashman"
 hashman::logdir:              '/var/log/hashman'
-hashman::sslprefix:           'XXX.DOMAIN.TLD'
+hashman::sslprefix:           'XXX.DOMAIN.TLD' #FIXME: please edit
 hashman::dbdir:               "%{hiera('puppet::manifdir')}/01_hashman/"
 hashman::company:             'Solid Angle'
 hashman::address:             "%{hiera('puppet::address')}"
@@ -184,18 +184,19 @@ hashman::customname:          'Hashman'
 hashman::testenv:             'True'
 
 ntp::servers:
-  - 'ntp.angulosolido.pt'
+  - 'ntp.angulosolido.pt' #FIXME: please edit
 
+# edit and uncomment these lines if needed
 firewall::whitelist:
-  - '83.240.245.42'
-  - '195.22.4.112'
-  - '195.22.4.143'
+  - 'x.x.x.x'
+  - 'y.y.y.y'
+  - 'z.z.z.z'
 
-postfix_smtp_node::relayhost: 'mailserver.angulosolido.pt'
+postfix_smtp_node::relayhost: 'mailserver.angulosolido.pt' #FIXME: please edit
 postfix_smtp_node::relayport: '25'
-postfix_smtp_node::myorigin:  'angulosolido.pt'
+postfix_smtp_node::myorigin:  'angulosolido.pt' #FIXME: please edit
 
-filesystem::localdir:         '/usr/local/AS'
+filesystem::localdir:         '/usr/local/AS' #FIXME: please edit
 filesystem::bindir:           "%{hiera('filesystem::localdir')}/bin"
 filesystem::etcdir:           "%{hiera('filesystem::localdir')}/etc"
 filesystem::backdir:          "%{hiera('filesystem::localdir')}/backup"
@@ -216,7 +217,7 @@ filesystem::restricted_cmds:
   - /usr/bin/make
   - /usr/bin/pip
   - /usr/bin/ssh
-  - /usr/bin/gcc-4.8
+  - /usr/bin/gcc-4.8 #FIXME: please edit this to cover the actual versions of gcc
 
 ### Required hiera configuration for timezone_syslog ###
 rsyslog::purge_config_files: false
@@ -228,12 +229,12 @@ rsyslog::server::global_config:
     type: legacy
 
 # override stuff per node, credentials are centralized here as these file perms are controlled
-sysmon::filesystem::restricted_group: 'root'
-sysmon::filesystem::restricted_mode:  '0755'
-puppet::postfix_smtp_node::relayuser: 'puppet-staging'
-puppet::postfix_smtp_node::relaypass: 'SOSECRET'
+#sysmon::filesystem::restricted_group: 'root'
+#sysmon::filesystem::restricted_mode:  '0755'
+#puppet::postfix_smtp_node::relayuser: 'puppet-staging'
+#puppet::postfix_smtp_node::relaypass: 'SOSECRET'
 
-# added to fix issue #75 (i.e. prevent replacement of sudoers and purge of sudoers.d)
+# added to fix is_puppet_base issue #75 (i.e. prevent replacement of sudoers and purge of sudoers.d)
 sudo::config_file_replace: false
 sudo::purge: false
 
