@@ -262,7 +262,7 @@ sudo /usr/local/AS/bin/pp_auth.sh setpwint "testuser"
 ```
 
 ### Step 4.2: Add local classes
-/etc/puppetlabs/code/environments/production/manifests/98_users.pp
+ /etc/puppetlabs/code/environments/production/manifests/nodes/passwd/generic.pp
 
 ```puppet
 # base user definitions for all machines
