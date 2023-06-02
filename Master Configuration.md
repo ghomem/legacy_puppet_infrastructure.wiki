@@ -187,10 +187,10 @@ ntp::servers:
   - 'ntp.angulosolido.pt' #FIXME: please edit
 
 # edit and uncomment these lines if needed
-#firewall::whitelist:
-#  - 'x.x.x.x'
-#  - 'y.y.y.y'
-#  - 'z.z.z.z'
+firewall::whitelist:
+  - 'x.x.x.x'
+  - 'y.y.y.y'
+  - 'z.z.z.z'
 
 postfix_smtp_node::relayhost: 'mailserver.angulosolido.pt' #FIXME: please edit
 postfix_smtp_node::relayport: '25'
