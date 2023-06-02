@@ -319,7 +319,7 @@ class passwd_common (
 ### Step 4.3: Run puppet and connect by SSH into the master with your user
 
 Apply puppet:  
-`puppet agent -t`  
+`sudo puppet agent -t`  
 Exit, ssh into the master:  
 `ssh user@MYHOSTNAME`  
 
