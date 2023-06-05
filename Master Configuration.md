@@ -330,7 +330,7 @@ Create /etc/puppetlabs/puppet/fileserver.conf with the following contents:
 ```
 [extra_files]
     path /etc/puppetlabs/puppet/extra_files
-    allow *`
+    allow *
 ```
 
 ## Step 6: Configure Strict Variables
