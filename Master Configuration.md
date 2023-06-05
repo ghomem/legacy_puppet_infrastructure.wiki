@@ -179,7 +179,7 @@ hashman::dbdir:               "%{hiera('puppet::manifdir')}/01_hashman/"
 hashman::company:             'Solid Angle'
 hashman::address:             "%{hiera('puppet::address')}"
 hashman::mailfrom:            'Hashman Solid Angle <hashman@solidangle.eu>'
-hashman::team:                "[ 'gustavo@angulosolido.pt' , 'nuno@angulosolido.pt', 'pessoa@angulosolido.pt' ]"
+hashman::team:                "[ 'gustavo@angulosolido.pt' , 'salatiel@angulosolido.pt', 'jmsantamaria@angulosolido.pt' ]"
 hashman::customname:          'Hashman'
 hashman::testenv:             'True'
 
