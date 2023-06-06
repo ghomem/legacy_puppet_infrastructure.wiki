@@ -229,10 +229,10 @@ rsyslog::server::global_config:
     type: legacy
 
 # override stuff per node, credentials are centralized here as these file perms are controlled
-#sysmon::filesystem::restricted_group: 'root'
-#sysmon::filesystem::restricted_mode:  '0755'
-#puppet::postfix_smtp_node::relayuser: 'puppet-staging'
-#puppet::postfix_smtp_node::relaypass: 'SOSECRET'
+sysmon::filesystem::restricted_group: 'root'
+sysmon::filesystem::restricted_mode:  '0755'
+master-hostname::postfix_smtp_node::relayuser: 'puppet-staging' # This is necessary for hashman to send mails
+master-hostname::postfix_smtp_node::relaypass: 'SOSECRET' # This is necessary for hashman to send mails
 
 # added to fix is_puppet_base issue #75 (i.e. prevent replacement of sudoers and purge of sudoers.d)
 sudo::config_file_replace: false
