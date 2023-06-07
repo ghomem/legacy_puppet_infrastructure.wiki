@@ -231,6 +231,7 @@ rsyslog::server::global_config:
 # override stuff per node, credentials are centralized here as these file perms are controlled
 sysmon::filesystem::restricted_group: 'root'
 sysmon::filesystem::restricted_mode:  '0755'
+# Note: Please replace <master-hostname> with the hostname of your puppet master
 master-hostname::postfix_smtp_node::relayuser: 'puppet-staging' # This is necessary for hashman to send mails
 master-hostname::postfix_smtp_node::relaypass: 'SOSECRET' # This is necessary for hashman to send mails
 
