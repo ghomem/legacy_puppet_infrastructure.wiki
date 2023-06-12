@@ -64,6 +64,15 @@ Generate the Certificate using the CSR created above:
 openssl x509 -req -in star.${DOMAIN}.csr -CA CARoot.pem -CAkey CARoot.key -CAcreateserial -extfile star.${DOMAIN}.cnf -out star.${DOMAIN}.crt -days 365 -sha256
 ```
 
+## Copy the files to the `extra_files/ssl` directory ##
+
+To get our puppet master with the relevant files we generated above, we would need to copy the following:
+```
+user@puppet:~/self_signed_ssl_cert$ sudo cp star.${DOMAIN}.key /etc/puppetlabs/puppet/extra_files/ssl
+user@puppet:~/self_signed_ssl_cert# sudo cp star.${DOMAIN}.crt /etc/puppetlabs/puppet/extra_files/ssl
+user@puppet:~/self_signed_ssl_cert# sudo cp CARoot.pem /etc/puppetlabs/puppet/extra_files/ssl/star.${DOMAIN}.intermediate.crt
+```
+
 # Configuring the mail notifications #
 
 TODO
