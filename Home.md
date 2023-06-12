@@ -10,6 +10,7 @@ Introduction:
 Installation:
 
 * [Master Configuration](Master Configuration)
+* [Hashman web configuration](Hashman web configuration)
 * [Node Configuration](Node Configuration)
 
 Routine operations:
