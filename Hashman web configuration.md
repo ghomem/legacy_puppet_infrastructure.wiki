@@ -21,7 +21,20 @@ We will see how to perform this steps below. Before starting, you might want to 
 mkdir self_signed_ssl_cert
 cd self_signed_ssl_cert
 ```
+## Creating the root CA (Certificate authority) files ##
 
+Generate the root CA private key with:
+```
+# Please type a passphrase when asked and store it in a secure place
+# This will generate the CARoot.key file in the current directory
+openssl genrsa -des3 -out CARoot.key 2048
+```
+
+With the CA private key generated in the previous step, generate the CA Root certificate with:
+```
+This will generate the CARoot.pem file in the current directory
+openssl req -x509 -new -nodes -key CARoot.key -sha256 -days 3650 -out CARoot.pem
+```
 
 # Configuring the mail notifications #
 
