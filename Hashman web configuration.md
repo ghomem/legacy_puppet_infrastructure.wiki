@@ -1,0 +1,1 @@
+I this article, we are going to see how to configure the hashman web interface with self signed certificates and mail notifications.
