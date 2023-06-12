@@ -35,6 +35,34 @@ With the CA private key generated in the previous step, generate the CA Root cer
 # This will generate the CARoot.pem file in the current directory
 openssl req -x509 -new -nodes -key CARoot.key -sha256 -days 3650 -out CARoot.pem
 ```
+## Creating the certificate and ssl files for the domain ##
+
+Set an environment variable with your domain to be used later in other commands with:
+```
+DOMAIN='mydomain.tld' # please put the actual name of your domain here
+```
+
+Create a private key for your domain:
+```
+openssl genrsa -out star.${DOMAIN}.key 2048
+```
+
+Using the private key created in the previous step, generate the CSR (Certificate Signing Request) with:
+```
+openssl req -new -key star.${DOMAIN}.key -extensions v3_ca -out star.${DOMAIN}.csr
+```
+
+Create extensions file to specify `subjectAltName`; the file should be named `star.${DOMAIN}.cnf` and must have these contents (please replace below `mydomain.tld` with the actual name of your domain):
+```
+basicConstraints=CA:FALSE
+subjectAltName=DNS:*.mydomain.tld
+extendedKeyUsage=serverAuth
+```
+
+Generate the Certificate using the CSR created above:
+```
+openssl x509 -req -in star.${DOMAIN}.csr -CA CARoot.pem -CAkey CARoot.key -CAcreateserial -extfile star.${DOMAIN}.cnf -out star.${DOMAIN}.crt -days 365 -sha256
+```
 
 # Configuring the mail notifications #
 
