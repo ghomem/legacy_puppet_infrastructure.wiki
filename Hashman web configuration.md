@@ -2,11 +2,19 @@ I this article, we are going to see how to configure the hashman web interface w
 
 # Pre-requisites #
 
-Having VM or container with a Puppet master configured as described in [Master Configuration](Master Configuration)
+* Having VM or container with a Puppet master configured as described in [Master Configuration](Master Configuration)
+* This VM or container should be ping'able by fqdn (example: `ping puppet.mydomain.lan`)
 
 # Configuring the hashman web interface with a self-signed certificate #
 
-TODO
+## Overview of the self-signed certificate configuration ##
+
+In order to configure a self-signed certificate to be used with the hashman, we need to:
+
+* Pretend we are a root CA (Certificate Authority), creating a private key and a CA certificate
+* Create certificates for our domain, and sign them as root certificate authority
+* Copy the relevant files to `/etc/puppetlabs/puppet/extra_files/ssl/` so they can be deployed by the puppet master
+* Adjust the node declaration of the puppet master to include the `hashman_web` class, and run the agent
 
 # Configuring the mail notifications #
 
