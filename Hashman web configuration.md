@@ -2,7 +2,7 @@ I this article, we are going to see how to configure the hashman web interface w
 
 # Pre-requisites #
 
-Having a puppet master VM or container configured following the steps described in FIXME
+Having VM or container with a Puppet master configured as described in [Master Configuration](Master Configuration)
 
 # Configuring the hashman web interface with a self-signed certificate #
 
