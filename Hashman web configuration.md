@@ -16,6 +16,13 @@ In order to configure a self-signed certificate to be used with the hashman, we 
 * Copy the relevant files to `/etc/puppetlabs/puppet/extra_files/ssl/` so they can be deployed by the puppet master
 * Adjust the node declaration of the puppet master to include the `hashman_web` class, and run the agent
 
+We will see how to perform this steps below. Before starting, you might want to create an specific directory to hold all the files we are going to create with:
+```
+mkdir self_signed_ssl_cert
+cd self_signed_ssl_cert
+```
+
+
 # Configuring the mail notifications #
 
 TODO
