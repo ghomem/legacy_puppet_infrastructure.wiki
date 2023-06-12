@@ -32,7 +32,7 @@ openssl genrsa -des3 -out CARoot.key 2048
 
 With the CA private key generated in the previous step, generate the CA Root certificate with:
 ```
-This will generate the CARoot.pem file in the current directory
+# This will generate the CARoot.pem file in the current directory
 openssl req -x509 -new -nodes -key CARoot.key -sha256 -days 3650 -out CARoot.pem
 ```
 
