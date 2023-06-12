@@ -73,6 +73,11 @@ user@puppet:~/self_signed_ssl_cert# sudo cp star.${DOMAIN}.crt /etc/puppetlabs/p
 user@puppet:~/self_signed_ssl_cert# sudo cp CARoot.pem /etc/puppetlabs/puppet/extra_files/ssl/star.${DOMAIN}.intermediate.crt
 ```
 
+Also these files should be owned by the user `puppet`, so we can set the ownership like this:
+```
+user@puppet:~/self_signed_ssl_cert$ sudo chown -R puppet:puppet /etc/puppetlabs/puppet/extra_files/
+```
+
 # Configuring the mail notifications #
 
 TODO
