@@ -85,7 +85,7 @@ node 'ubuntudesktop01' {
 ```
 
 ### User Management
-User management is done with the **/usr/local/AS/bin/pp_auth.sh** command.
+User management is done with the **/usr/local/<PREFIX>/bin/pp_auth.sh** command.
 
 ## MCO
 
