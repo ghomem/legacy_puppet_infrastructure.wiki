@@ -246,7 +246,7 @@ Apply changes:
 sudo puppet agent -t
 ```
 
-### Step 4.1: Add user Hashman CLI Only
+### Step 4.1: Add user with Hashman - CLI Only (no mail notifications needed)
 
 ```bash
 # step 1 add your own user from a temporary sudoer/root account
@@ -261,6 +261,12 @@ sudo /usr/local/<LOCALDIR>/bin/pp_auth.sh unlock "testuser" "Create Test User"
 # step 4 change password - please use letters, symbols and numbers
 sudo /usr/local/<LOCALDIR>/bin/pp_auth.sh setpwint "testuser"
 ```
+Please refer to:
+
+* [User management with hashman](User management with hashman)
+* [User management with hashman and encrypted homes](User management with hashman and encrypted homes)
+
+for a complete reference of hashman.
 
 ### Step 4.2: Add local classes
  /etc/puppetlabs/code/environments/production/manifests/nodes/passwd/generic.pp
