@@ -258,7 +258,7 @@ sudo /usr/local/AS/bin/pp_auth.sh setpubkey "testuser" "MIDDLE_PART_OF_THE_PUBLI
 # step 3 unlock user
 sudo /usr/local/AS/bin/pp_auth.sh unlock "testuser" "Create Test User"
 
-# step 4 change password
+# step 4 change password - please use letters, symbols and numbers
 sudo /usr/local/AS/bin/pp_auth.sh setpwint "testuser"
 ```
 
