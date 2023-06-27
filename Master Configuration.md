@@ -250,16 +250,16 @@ sudo puppet agent -t
 
 ```bash
 # step 1 add your own user from a temporary sudoer/root account
-sudo /usr/local/AS/bin/pp_auth.sh useradd "testuser" "testemail@example.com" "Test User" "Test Company" SILENT
+sudo /usr/local/<LOCALDIR>/bin/pp_auth.sh useradd "testuser" "testemail@example.com" "Test User" "Test Company" SILENT
 
 # step 2 add user pubkey
-sudo /usr/local/AS/bin/pp_auth.sh setpubkey "testuser" "MIDDLE_PART_OF_THE_PUBLIC_KEY"
+sudo /usr/local/<LOCALDIR>/bin/pp_auth.sh setpubkey "testuser" "MIDDLE_PART_OF_THE_PUBLIC_KEY"
 
 # step 3 unlock user
-sudo /usr/local/AS/bin/pp_auth.sh unlock "testuser" "Create Test User"
+sudo /usr/local/<LOCALDIR>/bin/pp_auth.sh unlock "testuser" "Create Test User"
 
 # step 4 change password - please use letters, symbols and numbers
-sudo /usr/local/AS/bin/pp_auth.sh setpwint "testuser"
+sudo /usr/local/<LOCALDIR>/bin/pp_auth.sh setpwint "testuser"
 ```
 
 ### Step 4.2: Add local classes
