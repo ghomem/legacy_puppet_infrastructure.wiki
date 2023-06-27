@@ -291,10 +291,7 @@ class passwd_devops (
   # all fields but username will be dummy if the info is not on the database
   $users_sudoers_devops = {
     'testuser'   => { myname => $::testuser_cname,   myhash => $::testuser_pwd_hash,   mykey => $::testuser_ssh_key,   myhomemode => $homemode, },
-    'gustavo'   => { myname => $::gustavo_cname,   myhash => $::gustavo_pwd_hash,   mykey => $::gustavo_ssh_key,   myhomemode => $homemode, },
-    'ncegonho'  => { myname => $::ncegonho_cname,  myhash => $::ncegonho_pwd_hash,  mykey => $::ncegonho_ssh_key,  myhomemode => $homemode, },
-    'pessoa'    => { myname => $::pessoa_cname,    myhash => $::pessoa_pwd_hash,    mykey => $::pessoa_ssh_key,    myhomemode => $homemode, },
-
+    # add more devops users here 
   }
 
   puppet_infrastructure::users_sudoers {'devops':
