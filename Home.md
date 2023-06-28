@@ -18,7 +18,7 @@ Routine operations:
 * [User management with hashman](User management with hashman)
 * [User management with hashman and encrypted homes](User management with hashman and encrypted homes)
 * [MCO command execution](MCO command execution)
-* [Relevant Security Updates](Relevant Security Updates)
+* [Security Updates: surface and relevant](Security Updates)
 * [Regenerate the Puppet CA](Regenerate the Puppet CA)
 
 Use of the module classes:
