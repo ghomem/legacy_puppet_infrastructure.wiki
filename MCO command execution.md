@@ -10,26 +10,6 @@ mco shell run whoami -I 'node01'
 mco shell run whoami -I /node/
 ```
 
-## Surface security updates
-
-Ubuntu
-```bash
-
-MYCMD=/usr/local/AS/bin/apt-update-surface.sh
-mco shell run "$MYCMD" -I 'gw-staging01'
-mco shell run "$MYCMD" -I 'gw-staging02'
-mco shell run "$MYCMD" -I 'issues-staging'
-mco shell run "$MYCMD" -I 'smtp-staging01'
-```
-
-EL7
-```bash
-
-MYCMD=/usr/local/AS/bin/yum-update-surface.sh
-mco shell run "$MYCMD" -I 'mailserver01'
-mco shell run "$MYCMD" -I 'mailserver02'
-```
-
 ## Other examples
 
 ```bash
