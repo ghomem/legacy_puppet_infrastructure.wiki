@@ -1,3 +1,13 @@
+# Security updates: surface vs relevant #
+
+TODO: explain here the difference
+
+# Surface security updates #
+
+TODO explain
+
+# Relevant security updates #
+
 The script that implements this feature searches updates on every package of a system and determines what updates are related to CVEs with High priority.
 
 This feature is packaged inside **filesystem_apt** class and is added by default inside **node_base**.
