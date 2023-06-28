@@ -89,7 +89,7 @@ User management is done with the **/usr/local/<PREFIX>/bin/pp_auth.sh** command.
 
 ## MCO
 
-At this point to do `mco ping` from master after installing `puppet_infrastructure::node_base` we need to restart the MCO service:
+At this point to do `sudo mco ping` from master after installing `puppet_infrastructure::node_base` we need to restart the MCO service:
 ```
 systemctl restart mcollective.service
 ```
