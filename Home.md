@@ -17,6 +17,7 @@ Routine operations:
 
 * [User management with hashman](User management with hashman)
 * [User management with hashman and encrypted homes](User management with hashman and encrypted homes)
+* [MCO command execution](MCO command execution)
 * [Relevant Security Updates](Relevant Security Updates)
 * [Regenerate the Puppet CA](Regenerate the Puppet CA)
 
@@ -40,7 +41,6 @@ Development information:
 * [Tested Puppet Classes](Tested Puppet Classes)
 * [Onboarding New Contributors](Onboarding New Contributors)
 * [Manifest Headers](Manifest Headers)
-* [MCO command execution](MCO command execution)
 * [Deployment Procedure](Deployment Procedure)
 * [Puppet Forge Modules](Puppet Forge Modules)
 
