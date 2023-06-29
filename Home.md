@@ -8,6 +8,7 @@ Introduction:
 * [Feature list](Feature list)
 
 Installation:
+
 * [Demo environment with LXD: local domain setup](Demo environment with LXD: local domain setup)
 * [Master Configuration](Master Configuration)
 * [Hashman web configuration](Hashman web configuration)
