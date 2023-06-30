@@ -42,7 +42,7 @@ This feature is packaged inside **filesystem_apt** class and is added by default
 Although the check is automatically executed via cron you can launch it manually (**this takes a long time**) with: 
 
 ```
-sudo /usr/local/AS/bin/apt-check-updates.sh High | sudo tee /var/lib/apt-check-updates/list
+sudo /usr/local/PI/bin/apt-check-updates.sh High
 ```
 
 To see the packages that need to be updated:
