@@ -196,7 +196,7 @@ postfix_smtp_node::relayhost: 'mailserver.angulosolido.pt' #FIXME: please edit
 postfix_smtp_node::relayport: '25'
 postfix_smtp_node::myorigin:  'angulosolido.pt' #FIXME: please edit
 
-filesystem::localdir:         '/usr/local/AS' #FIXME: please edit
+filesystem::localdir:         '/usr/local/PI' #FIXME: please edit
 filesystem::bindir:           "%{hiera('filesystem::localdir')}/bin"
 filesystem::etcdir:           "%{hiera('filesystem::localdir')}/etc"
 filesystem::backdir:          "%{hiera('filesystem::localdir')}/backup"
