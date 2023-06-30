@@ -57,11 +57,12 @@ To update the packages:
 * Use MCO from the puppet master by executing the following command: 
 
 ```
-MYCMD='DEBIAN_FRONTEND=noninteractive apt-get install `cat /var/lib/apt-check-updates/list`'; mco shell run "$MYCMD" -I "<node_name>"
+MYCMD='/usr/local/PI/bin/apt-update-relevant.sh'
+sudo mco shell run "$MYCMD" -I "<node_name>"
 ```
 
 * or ssh into each machine and execute: 
 
 ```
-sudo apt-get install -y `cat /var/lib/apt-check-updates/list`
+sudo /usr/local/PI/bin/apt-update-relevant.sh
 ```
