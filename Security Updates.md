@@ -1,6 +1,9 @@
 # Security updates: surface vs relevant #
 
-TODO: explain here the difference
+We have support in puppet_infrastructure to help with two kinds of security updates:
+
+* **surface security updates** -> we upgrade a list of selected packages that are specially exposed if there's a security vulnerability, for example openssh-server
+* **relevant security updates** -> we upgrade packages with security issues above certain priority (low, medium, high...)
 
 # Surface security updates #
 
