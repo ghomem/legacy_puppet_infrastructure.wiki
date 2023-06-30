@@ -39,7 +39,7 @@ The script that implements this feature searches updates on every package of a s
 
 This feature is packaged inside **filesystem_apt** class and is added by default inside **node_base**.
 
-Although the check is automatically executed via cron you can launch it manually (**this takes a long time**) with: 
+Although the check is automatically executed via cron you can launch it manually (**this takes a bit of time**) with: 
 
 ```
 sudo /usr/local/PI/bin/apt-check-updates.sh High
