@@ -188,7 +188,7 @@ ntp::servers:
 
 # edit these lines if needed
 firewall::whitelist:
-  - '127.0.0.1' # we nbeed to put at least one IP here
+  - '127.0.0.1' # we need to put at least one IP here
 # - 'x.x.x.x'
 # - 'y.y.y.y'
 # - 'z.z.z.z'
