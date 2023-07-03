@@ -29,7 +29,7 @@ Sign certificate on master:
 ```bash
 sudo puppet cert sign NODENAME
 ```
-Define an **Hello World** config for the new node on puppet master:
+With the `deployment` user, define an **Hello World** config for the new node on puppet master on `/etc/puppetlabs/code/environments/production/manifests/nodes/<NODENAME>.pp"`:
 ```puppet
 node 'NODENAME' {
 }
