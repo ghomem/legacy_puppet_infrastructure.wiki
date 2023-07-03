@@ -47,7 +47,7 @@ node 'NODENAME' {
   include passwd_common
 }
 ```
-**If the node is a desktop the puppet daemon must be activated because we don't use nagios on desktop:**
+**We should activate the puppet agent daemon unless we have a monitoring system such as Adagios configured to automatically execute it and monitor the return code:**
 ```bash
 systemctl enable puppet.service
 systemctl start puppet.service
