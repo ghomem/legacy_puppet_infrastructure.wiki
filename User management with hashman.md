@@ -14,7 +14,7 @@ If *SILENT* is chosen instead no message will be sent to the user.
 
 2.set user SSH public key (if necessary)
 ```
-sudo /usr/local/AS/bin/pp_auth.sh setpubkey USER PUBKEY
+sudo /usr/local/AS/bin/pp_auth.sh setpubkey USER 'PUBKEY'
 ```
 3.once the human that will use it confirms by mail that the message was received send him his login info with this command:
 ```
