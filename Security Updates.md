@@ -7,7 +7,7 @@ We have support in puppet_infrastructure to help with two kinds of security upda
 
 # Surface security updates #
 
-You can execute the security updates by executing as root `/usr/local/PREFIX/bin/apt-update-surface.sh`, example output:
+You can execute the surface security updates by executing as root `/usr/local/PREFIX/bin/apt-update-surface.sh`, example output:
 ```
 user@node01:~$ sudo /usr/local/PI/bin/apt-update-surface.sh
 package openssh-server 1:8.9p1-3ubuntu0.1 has no update available (or was already updated)
@@ -31,6 +31,13 @@ package nginx-extras not installed
 package postfix not installed
 package dovecot-core not installed
 
+```
+
+* You can use MCO from the puppet master by executing the following command: 
+
+```
+MYCMD='/usr/local/PI/bin/apt-update-surface.sh'
+sudo mco shell run "$MYCMD" -I "<node_name>"
 ```
 
 # Relevant security updates #
