@@ -26,8 +26,8 @@ Use of the module classes:
 
 * [Basic secure configuration](Basic secure configuration)
 * [Internal Caching Nameserver](Internal Caching Nameserver Declaration)
-* [NGINX Frontend](NGINX Frontend)
 * [NGINX Static Server](NGINX Static server)
+* [NGINX Frontend](NGINX Frontend)
 * [NGINX Frontend and Static Server with same SSL](NGINX Frontend and Static Server with same SSL)
 * [NGINX Frontend Mail](NGINX Frontend Mail)
 * [Managing Letsencrypt certificates](Managing Letsencrypt certificates)
