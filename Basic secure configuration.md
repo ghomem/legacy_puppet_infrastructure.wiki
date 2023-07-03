@@ -4,7 +4,7 @@ For a default configuration with SSH enabled in the internet with access by the 
 
 
 ```puppet
-node 'mynode' {
+node 'basic-secure01' {
 
     include puppet_infrastructure::node_base
     include passwd_common
@@ -20,7 +20,7 @@ Pass the boolean value of ***ssh_strict*** as true to limit access to the IPs gi
 
 
 ```puppet
-node 'mynode2' {
+node 'basic-secure02' {
 
     class {'puppet_infrastructure::node_base':
         ssh_strict              => true,
@@ -38,7 +38,7 @@ By including the ***firewall_addon_web*** you can enable http access through the
 
 
 ```puppet
-node 'mynode3' {
+node 'basic-secure03' {
 
     class {'puppet_infrastructure::node_base':
         ssh_strict              => true,
@@ -60,7 +60,7 @@ Alternatively, make http ports available based on a whitelist by adding the IPs 
 
 ```puppet
 # server with SSH available based on a whitelist, and HTTP ports based on a whitelist
-node 'mynode4' {
+node 'basic-secure04' {
 
     class {'puppet_infrastructure::node_base':
         ssh_strict              => true,
@@ -88,7 +88,7 @@ You can also set the value of ***password_authentication*** to true to enable au
 
 
 ```puppet
-node 'mynode5' {
+node 'basic-secure05' {
 
     class {'puppet_infrastructure::node_base':
         ssh_strict              => true,
