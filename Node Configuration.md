@@ -24,19 +24,23 @@ SNAME=`basename $SCRIPT`
 chmod +x $SNAME
 ./$SNAME $MYHOSTNAME $MYDOMAIN $MYMASTER
 ```
+
 Sign certificate on master:
 ```bash
 sudo puppet cert sign NODENAME
 ```
+
 With the `deployment` user, define an **Hello World** config for the new node on puppet master on `/etc/puppetlabs/code/environments/production/manifests/nodes/<NODENAME>.pp"`:
 ```puppet
 node 'NODENAME' {
 }
 ```
+
 and apply the catalog on the node:
 ```bash
 sudo /opt/puppetlabs/puppet/bin/puppet agent --test
 ```
+
 You should then reboot the node and again apply the catalog to ensure everything is working as expected.
 
 On typical initial configuration for the node would be:
@@ -46,6 +50,7 @@ node 'NODENAME' {
   include passwd_common
 }
 ```
+
 **We should activate the puppet agent daemon unless we have a monitoring system such as Adagios configured to automatically execute it and monitor the return code:**
 ```bash
 systemctl enable puppet.service
