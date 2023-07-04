@@ -61,7 +61,7 @@ extendedKeyUsage=serverAuth
 
 Generate the Certificate using the CSR created above:
 ```
-openssl x509 -req -in star.${DOMAIN}.csr -CA CARoot.pem -CAkey CARoot.key -CAcreateserial -extfile star.${DOMAIN}.cnf -out star.${DOMAIN}.crt -days 365 -sha256
+openssl x509 -req -in star.${DOMAIN}.csr -CA CARoot.pem -CAkey CARoot.key -CAcreateserial -extfile star.${DOMAIN}.cnf -out star.${DOMAIN}.crt -days 3650 -sha256
 ```
 
 ## Copying the files needed by puppet to the "extra_files/ssl" directory ##
