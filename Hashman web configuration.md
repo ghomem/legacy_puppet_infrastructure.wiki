@@ -91,12 +91,16 @@ TODO
 
 # Finishing the setup #
 
-Once you have configured everything above you can uncomment the following line in the puppet master node declaration:
+Once you have configured everything above you can uncomment the following lines in the puppet master node declaration:
 ```
 node 'puppet' {
   [...]
   # uncomment only after SSL cert and key are deployed
   #include puppet_infrastructure::hashman_web
+
+  # uncoment only when credentials are set on common.yaml
+  # email sending via external relay
+  # include puppet_infrastructure::postfix_smtp_node
   [...]
 }
 ```
