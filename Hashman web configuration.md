@@ -2,7 +2,7 @@ I this article, we are going to see how to configure the hashman web interface w
 
 # Pre-requisites #
 
-* Having VM or container with a Puppet master configured as described in [Master Configuration](Master Configuration)
+* Having a VM or container with a Puppet master configured as described in [Master Configuration](Master Configuration)
 * This VM or container should be ping'able by fqdn (example: `ping puppet.mydomain.lan`)
 
 # Configuring the hashman web interface with a self-signed certificate #
