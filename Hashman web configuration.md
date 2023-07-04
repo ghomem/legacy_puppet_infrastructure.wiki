@@ -83,6 +83,7 @@ Once everything is done, we can edit the `hasman::` variables in `/etc/puppetlab
 hashman::sslprefix:           'star.puppetdemo.lan'
 hashman::team:                "[ 'yourmail@example.com' , ]"
 hashman::testenv:             'False'
+hashman::companywebsite:      'https://example.com
 ```
 
 # Configuring the mail notifications #
