@@ -339,6 +339,13 @@ Create /etc/puppetlabs/puppet/fileserver.conf with the following contents:
     allow *
 ```
 
+Then create the following directories:
+```
+sudo mkdir /etc/puppetlabs/puppet/extra_files
+sudo mkdir /etc/puppetlabs/puppet/extra_files/ssl
+sudo chown -R puppet:puppet /etc/puppetlabs/puppet/extra_files
+```
+
 ## Step 6: Configure Strict Variables
 
 This is an optional but recommended step. Strict variable checking forces an error in every place where an uninitialized variable is used. This prevent logical errors in general and in particular security errors.
