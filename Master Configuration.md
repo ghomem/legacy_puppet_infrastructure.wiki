@@ -182,6 +182,7 @@ hashman::mailfrom:            'Hashman Solid Angle <hashman@solidangle.eu>'
 hashman::team:                "[ 'gustavo@angulosolido.pt' , 'salatiel@angulosolido.pt', 'jmsantamaria@angulosolido.pt' ]"
 hashman::customname:          'Hashman'
 hashman::testenv:             'True'
+hashman::companywebsite:      'https://example.com' 
 
 ntp::servers:
   - 'ntp.angulosolido.pt' #FIXME: please edit
