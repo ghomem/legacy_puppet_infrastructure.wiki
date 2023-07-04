@@ -78,6 +78,30 @@ Also these files should be owned by the user `puppet`, so we can set the ownersh
 user@puppet:~/self_signed_ssl_cert$ sudo chown -R puppet:puppet /etc/puppetlabs/puppet/extra_files/
 ```
 
+Once everything is done, we can edit the `hasman::` variables in `/etc/puppetlabs/code/environments/production/data/common.yaml`, specially this ones (example for `*.puppetdemo.lan`):
+```
+hashman::sslprefix:           'star.puppetdemo.lan'
+hashman::team:                "[ 'yourmail@example.com' , ]"
+hashman::testenv:             'False'
+```
+
 # Configuring the mail notifications #
 
 TODO
+
+# Finishing the setup #
+
+Once you have configured everything above you can uncomment the following line in the puppet master node declaration:
+```
+node 'puppet' {
+  [...]
+  # uncomment only after SSL cert and key are deployed
+  #include puppet_infrastructure::hashman_web
+  [...]
+}
+```
+
+And run the agent on the puppet master:
+```
+sudo puppet agent -t
+```
