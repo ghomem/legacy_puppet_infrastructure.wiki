@@ -69,7 +69,13 @@ user@laptop:~$ host node01.puppetdemo.lan
 Host node01.puppetdemo.lan not found: 3(NXDOMAIN)
 ```
 
-In order to fix that we can just edit the /etc/hosts of the LXD server, so we can access the containers by name, example:
+We will see how to fix this in the next section.
+
+# Fixing DNS resolution in the LXD host #
+
+## Option 1: edit /etc/hosts ##
+
+We can just edit the /etc/hosts of the LXD server, so we can access the containers by name, example:
 ```
 user@laptop:~$ sudo lxc list
 +--------------------+---------+----------------------+------+-----------+-----------+
@@ -114,3 +120,37 @@ PING puppet.puppetdemo.lan (10.103.21.215) 56(84) bytes of data.
 4 packets transmitted, 4 received, 0% packet loss, time 3062ms
 rtt min/avg/max/mdev = 0.116/0.133/0.150/0.012 ms
 ```
+
+## Option 2: if you are using Network Manager, configure dnsmasq ##
+
+Editing `/etc/hosts` might be a bit inconvenient, so if you are using your laptop and it's configured to use Network Manager, there is a better alternative.
+
+LXD comes with a DNS server; this server listens on the IP address of the `lxdbr0` interface, sop first of all we have to find out the IP of the lxbbr0 interface:
+```
+$ ip a show dev lxdbr0
+7: lxdbr0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
+    link/ether 00:16:3e:b9:36:d1 brd ff:ff:ff:ff:ff:ff
+    inet 10.103.21.1/24 scope global lxdbr0
+       valid_lft forever preferred_lft forever
+```
+
+As we can see, in this case it's `10.103.21.1`. Now, if we don't have it already, we have to add the `dns=dnsmasq` in the `[main]` section of `/etc/NetworkManager/NetworkManager.conf`, example:
+```
+$ cat /etc/NetworkManager/NetworkManager.conf
+[main]
+dns=dnsmasq
+plugins=ifupdown,keyfile
+
+[ifupdown]
+managed=false
+
+[device]
+wifi.scan-rand-mac-address=no
+```
+
+Once that's done, we have to alter the way dnsmasq is executed by Network Manager, to use as DNS server the `lxdbr0` IP address to resolve the *.puppetdemo.lan host names. We can do this by creating a new file in `/etc/NetworkManager/dnsmasq.d/`, example:
+```
+$ cat /etc/NetworkManager/dnsmasq.d/00-puppetdemo.conf
+server=/puppetdemo.lan/10.103.21.1
+```
+Replace above `10.103.21.1` with the actual IP of your `lxdbr0` interface.
