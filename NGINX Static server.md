@@ -60,11 +60,12 @@ Alternatively you can use the defined type:
 
 ```puppet
 is_puppet_base::nginx_static_domain { 'files.example.com':
-  domain           => 'files.example.com',
-  www_root         => '/var/www/html',
-  ssl              => true,
-  static_sslprefix => 'files.example.com',
-  manage_ssl       => true,
+  domain                 => 'files.example.com',
+  www_root               => '/var/www/html',
+  ssl                    => true,
+  static_sslprefix       => 'files.example.com',
+  manage_ssl             => true,
+  server_default_create  => true,
 }
 ```
 This does not create the default server - see the remarks of the first section of this document.  
@@ -90,12 +91,13 @@ Alternatively, use the defined type:
 
 ```puppet
 is_puppet_base::nginx_static_domain { 'files.example.com':
-  domain            => 'files.example.com',
-  www_root          => '/var/www/html',
-  ssl               => true,
-  static_sslprefix  => 'files.example.com',
-  redirect_to_https => true,
-  manage_ssl        => true,
+  domain                 => 'files.example.com',
+  www_root               => '/var/www/html',
+  ssl                    => true,
+  static_sslprefix       => 'files.example.com',
+  redirect_to_https      => true,
+  manage_ssl             => true,
+  server_default_create  => true,
 }
 ```
 
