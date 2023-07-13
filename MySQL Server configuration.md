@@ -27,7 +27,7 @@ node 'data' {
   $client_02_ip = 'A.C.X.D'
   $metabase_ip  = 'L.E.R.D'
 
-  # strict SSH acces
+  # strict SSH access
   class { 'puppet_infrastructure::node_base' : ssh_strict => true, ssh_acl => [], }
   include passwd_common
 
@@ -66,8 +66,7 @@ node 'data' {
   $client_02_ip = 'A.C.X.D'
   $metabase_ip  = 'L.E.R.D'
 
-
-  # strict SSH acces
+  # strict SSH access
   class { 'puppet_infrastructure::node_base' : ssh_strict => true, ssh_acl => [], }
   include passwd_common
 
