@@ -48,9 +48,9 @@ node 'data' {
   }
 
   # add firewall rule for specific IPs to be allowed
-  firewall { '200 accept test1.example.com'    : proto  => 'tcp', dport  => 3306,  action => 'accept', source => client_01_ip         }
-  firewall { '200 accept test2.example.com'      : proto  => 'tcp', dport  => 3306,  action => 'accept', source => $client_02_ip           }
-  firewall { '203 accept test3.example.com'  : proto  => 'tcp', dport  => 3306,  action => 'accept', source => $metabase_ip     }
+  firewall { '200 accept test1.example.com' : proto  => 'tcp', dport  => 3306,  action => 'accept', source => client_01_ip         }
+  firewall { '200 accept test2.example.com' : proto  => 'tcp', dport  => 3306,  action => 'accept', source => $client_02_ip           }
+  firewall { '203 accept test3.example.com' : proto  => 'tcp', dport  => 3306,  action => 'accept', source => $metabase_ip     }
 
 
 }
@@ -99,9 +99,9 @@ node 'data' {
   }
 
   # add firewall rule for specific IPs to be allowed
-  firewall { '200 accept test1.example.com'    : proto  => 'tcp', dport  => 3306,  action => 'accept', source => $client_01_ip         }
-  firewall { '200 accept test2.example.com'      : proto  => 'tcp', dport  => 3306,  action => 'accept', source => $client_02_ip           }
-  firewall { '203 accept test3.example.com'  : proto  => 'tcp', dport  => 3306,  action => 'accept', source => $metabase_ip     }
+  firewall { '200 accept test1.example.com' : proto  => 'tcp', dport  => 3306,  action => 'accept', source => $client_01_ip         }
+  firewall { '200 accept test2.example.com' : proto  => 'tcp', dport  => 3306,  action => 'accept', source => $client_02_ip           }
+  firewall { '203 accept test3.example.com' : proto  => 'tcp', dport  => 3306,  action => 'accept', source => $metabase_ip     }
 
 }
 ```
@@ -136,6 +136,9 @@ Also, the SSL files inside the db directory must have the correct permissions, w
 
 If the `$generate_certificates` variable is not specified or set to true, the `puppet_infrastructure::mysql_server` class will generate and self-sign the SSL certificates automatically.
 
+### Client configuration ###
+
+Configuring an SSL client (ex: python application, metabase, etc) is out of the scope of this document but we not the the client will need the ca.pem file appart from the rw_user or the ro_user password, depending on wether the client will write or only read.
 
 ### Useful references ###
 
