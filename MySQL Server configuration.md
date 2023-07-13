@@ -117,9 +117,11 @@ If you have your own SSL certificates, you can set the `$generate_certificates` 
 
 The certificates should be placed in the `/etc/puppetlabs/puppet/extra_files/ssl/db` directory. This directory should have the following structure:
 
-`/etc/puppetlabs/puppet/extra_files/ssl/db/server-cert.pem`
-`/etc/puppetlabs/puppet/extra_files/ssl/db/server-key.pem`
-`/etc/puppetlabs/puppet/extra_files/ssl/db/ca.pem`
+```
+/etc/puppetlabs/puppet/extra_files/ssl/db/server-cert.pem
+/etc/puppetlabs/puppet/extra_files/ssl/db/server-key.pem
+/etc/puppetlabs/puppet/extra_files/ssl/db/ca.pem
+```
 
 Ensure that the db directory has `puppet:puppet` ownership:
 
