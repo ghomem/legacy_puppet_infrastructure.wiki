@@ -8,9 +8,9 @@ The class offers a high degree of customization by allowing the user to specify 
 
   * `$root_pw`: The password for the MySQL root user. Required.
   * `$rw_user`: The username for the read-write user. Required.
-  * `$rw_hash`: The ed25519 password hash for the read-write user. Required.
+  * `$rw_hash`: The `ed25519` password hash for the read-write user. Required.
   * `$ro_user`: The username for the read-only user. Required.
-  * `$ro_hash`: The ed25519 password hash for the read-only user. Required.
+  * `$ro_hash`: The `ed25519` password hash for the read-only user. Required.
   * `$custom_mysqld_configs`: A hash of additional MySQL server configuration settings. Optional.
   * `$custom_mariadb_configs`: A hash of additional MariaDB server configuration settings. Optional.
   * `$generate_certificates`: A boolean flag to indicate whether SSL certificates should be generated. If false, it will use existing certificates. Default: `true`.
