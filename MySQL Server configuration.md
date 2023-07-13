@@ -99,9 +99,9 @@ node 'data' {
   }
 
   # add firewall rule for specific IPs to be allowed
-  firewall { '200 accept test1.example.com' : proto  => 'tcp', dport  => 3306,  action => 'accept', source => $client_01_ip  }
-  firewall { '200 accept test2.example.com' : proto  => 'tcp', dport  => 3306,  action => 'accept', source => $client_02_ip  }
-  firewall { '203 accept test3.example.com' : proto  => 'tcp', dport  => 3306,  action => 'accept', source => $metabase_ip   }
+  firewall { '200 accept test1.example.com' : proto  => 'tcp', dport  => 3306,  action => 'accept', source => $client_01_ip }
+  firewall { '200 accept test2.example.com' : proto  => 'tcp', dport  => 3306,  action => 'accept', source => $client_02_ip }
+  firewall { '203 accept test3.example.com' : proto  => 'tcp', dport  => 3306,  action => 'accept', source => $metabase_ip  }
 
 }
 ```
@@ -138,7 +138,7 @@ If the `$generate_certificates` variable is not specified or set to true, the `p
 
 ### Client configuration ###
 
-Configuring an SSL client (ex: python application, metabase, etc) is out of the scope of this document but we not the the client will need the ca.pem file appart from the ```rw_user``` or ```ro_user``` password, depending on wether the client will write to the database or only read.
+Configuring an SSL client (ex: python application, metabase, etc) is out of the scope of this document but we not the the client will need the ca.pem file appart from the ```rw_user``` or ```ro_user``` password, depending on wether the client will write to the database or only read from the database.
 
 ### Useful references ###
 
