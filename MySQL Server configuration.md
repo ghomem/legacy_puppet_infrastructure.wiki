@@ -23,11 +23,11 @@ A simple node declaration with this class would look like this:
 node 'data' {
 
   # IPs for client instances
-  $safe_ip     = 'X.Y.Z.W'
-  $gw_ip       = 'A.C.X.D'
-  $metabase_ip = 'L.E.R.D'
+  $client_01_ip = 'X.Y.Z.W'
+  $client_02_ip = 'A.C.X.D'
+  $metabase_ip  = 'L.E.R.D'
 
-  # strict SSH acces - apart from the ACL our office IPs can always connect
+  # strict SSH acces
   class { 'puppet_infrastructure::node_base' : ssh_strict => true, ssh_acl => [], }
   include passwd_common
 
@@ -48,8 +48,8 @@ node 'data' {
   }
 
   # add firewall rule for specific IPs to be allowed
-  firewall { '200 accept test1.example.com'    : proto  => 'tcp', dport  => 3306,  action => 'accept', source => $safe_ip         }
-  firewall { '200 accept test2.example.com'      : proto  => 'tcp', dport  => 3306,  action => 'accept', source => $gw_ip           }
+  firewall { '200 accept test1.example.com'    : proto  => 'tcp', dport  => 3306,  action => 'accept', source => client_01_ip         }
+  firewall { '200 accept test2.example.com'      : proto  => 'tcp', dport  => 3306,  action => 'accept', source => $client_02_ip           }
   firewall { '203 accept test3.example.com'  : proto  => 'tcp', dport  => 3306,  action => 'accept', source => $metabase_ip     }
 
 
@@ -63,11 +63,12 @@ And this would be a node declaration with this class specifying custom configura
 node 'data' {
 
   # IPs for client instances
-  $safe_ip     = 'X.Y.Z.W'
-  $gw_ip       = 'A.C.X.D'
-  $metabase_ip = 'L.E.R.D'
+  $client_01_ip = 'X.Y.Z.W'
+  $client_02_ip = 'A.C.X.D'
+  $metabase_ip  = 'L.E.R.D'
 
-  # strict SSH acces - apart from the ACL our office IPs can always connect
+
+  # strict SSH acces
   class { 'puppet_infrastructure::node_base' : ssh_strict => true, ssh_acl => [], }
   include passwd_common
 
@@ -98,18 +99,41 @@ node 'data' {
   }
 
   # add firewall rule for specific IPs to be allowed
-  firewall { '200 accept test1.example.com'    : proto  => 'tcp', dport  => 3306,  action => 'accept', source => $safe_ip         }
-  firewall { '200 accept test2.example.com'      : proto  => 'tcp', dport  => 3306,  action => 'accept', source => $gw_ip           }
+  firewall { '200 accept test1.example.com'    : proto  => 'tcp', dport  => 3306,  action => 'accept', source => $client_01_ip         }
+  firewall { '200 accept test2.example.com'      : proto  => 'tcp', dport  => 3306,  action => 'accept', source => $client_02_ip           }
   firewall { '203 accept test3.example.com'  : proto  => 'tcp', dport  => 3306,  action => 'accept', source => $metabase_ip     }
 
 }
 ```
 
-## Notes ##
+## SSL Certificates ##
 
-  * If you set the `$generate_certificates` variable to `false`, make sure that you have your own ssl certificates in the master under /etc/puppetlabs/puppet/extra_files/ssl/db. the db/ directory must have puppet:puppet ownership and the ssl files inside it must have the right permission `0644`. If the `$generate_certificates` variable is not specifies, it defaults to true, in which case ssl certificates will be generated and self-signed.
+The `puppet_infrastructure::mysql_server` class supports both the generation of new SSL certificates and the use of pre-existing ones. This is controlled by the `$generate_certificates` parameter.
 
-  * When Configuring the clients, please remember that a copy of the ca.pem file needs to be present in the respective machine under /opt/puppet-infrastructure/etc
+
+### Using Pre-existing SSL Certificates ### 
+
+If you have your own SSL certificates, you can set the `$generate_certificates` variable to `false`. However, you must ensure that the certificates are correctly located and named on your Puppet master server.
+
+The certificates should be placed in the `/etc/puppetlabs/puppet/extra_files/ssl/db` directory. This directory should have the following structure:
+
+`/etc/puppetlabs/puppet/extra_files/ssl/db/server-cert.pem`
+`/etc/puppetlabs/puppet/extra_files/ssl/db/server-key.pem`
+`/etc/puppetlabs/puppet/extra_files/ssl/db/ca.pem`
+
+Ensure that the db directory has `puppet:puppet` ownership:
+
+`chown puppet:puppet /etc/puppetlabs/puppet/extra_files/ssl/db`
+
+Also, the SSL files inside the db directory must have the correct permissions, which is 0644. You can set the permissions using:
+
+`chmod 0644 /etc/puppetlabs/puppet/extra_files/ssl/db/*`
+
+
+### Generating SSL Certificates ###
+
+If the `$generate_certificates` variable is not specified or set to true, the `puppet_infrastructure::mysql_server` class will generate and self-sign the SSL certificates automatically.
+
 
 ### Useful references ###
 
