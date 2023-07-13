@@ -2,7 +2,7 @@
 
 This class manages a MySQL server, specifically the MariaDB flavour that is available on a Ubuntu system. The server instance is configured with a root user that can only connect from localhost and two other users that can connect from any host and are forced to use SSL. These other users use the `ed25519` authentication plugin, requiring an `ed25519` password hash, rather than the password, to be used in the configuration.
 
-The class offers a high degree of customization by allowing the user to specify [generic MySQL server configurations and setting specific to MariaDB](https://mariadb.com/kb/en/configuring-mariadb-with-option-files/#server-option-groups), and also by generating or using pre-existing SSL certificates.
+The class offers a high degree of customization by allowing the user to specify [generic MySQL server configurations and configurations that are specific to MariaDB](https://mariadb.com/kb/en/configuring-mariadb-with-option-files/#server-option-groups), and also by generating or using pre-existing SSL certificates.
 
 ## Parameters ##
 
