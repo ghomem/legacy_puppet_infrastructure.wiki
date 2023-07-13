@@ -36,8 +36,8 @@ node 'data' {
   # the ed25519 hashes can be generated with this command
   # mysql -u root -p -e 'SELECT ed25519_password("reallyGoodPassword");'
 
-  $my_ro_hash = 'this is the mariadb ed25519 hash of a read only user'
-  $my_rw_hash = 'this is the mariadb ed25519 hash of a read write user'
+  $my_ro_hash = 'this is the mariadb ed25519 hash of a read only operations user'
+  $my_rw_hash = 'this is the mariadb ed25519 hash of a read write operations user'
 
   class { 'puppet_infrastructure::mysql_server': 
     root_pw => 'this is the password of a user that only works from localhost',
