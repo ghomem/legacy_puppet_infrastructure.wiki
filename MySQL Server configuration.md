@@ -55,6 +55,8 @@ node 'data' {
 
 }
 ```
+
+
 And this would be a node declaration with this class specifying custom configurations:
 
 ```puppet
