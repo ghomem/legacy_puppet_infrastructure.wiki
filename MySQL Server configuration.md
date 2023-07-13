@@ -107,11 +107,6 @@ node 'data' {
 
 ## Notes ##
 
-  * This module supports Ubuntu 18.04 and later. For Ubuntu 18.04, you need to manually update the MySQL root user plugin before you can use the MySQL root user without `sudo`.
-
-  * This class requires the mysql Puppet module, so ensure that it's installed in your master:
-      `sudo puppet module install puppetlabs-mysql --verison 10.5.0`
-
   * If you set the `$generate_certificates` variable to `false`, make sure that you have your own ssl certificates in the master under /etc/puppetlabs/puppet/extra_files/ssl/db. the db/ directory must have puppet:puppet ownership and the ssl files inside it must have the right permission `0644`. If the `$generate_certificates` variable is not specifies, it defaults to true, in which case ssl certificates will be generated and self-signed.
 
   * When Configuring the clients, please remember that a copy of the ca.pem file needs to be present in the respective machine under /opt/puppet-infrastructure/etc
