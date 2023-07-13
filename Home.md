@@ -30,6 +30,7 @@ Use of the module classes:
 * [NGINX Frontend](NGINX Frontend)
 * [NGINX Frontend and Static Server with same SSL](NGINX Frontend and Static Server with same SSL)
 * [NGINX Frontend Mail](NGINX Frontend Mail)
+* [MySQL Server configuration](MySQL Server configuration)
 * [Managing Letsencrypt certificates](Managing Letsencrypt certificates)
 * [Docker container behind nginx frontend]( Docker container behind nginx frontend)
 * [Synchronization of local and remote directories](Synchronization of local and remote directories)
