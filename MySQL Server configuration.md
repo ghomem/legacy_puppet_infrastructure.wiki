@@ -17,7 +17,7 @@ The class offers a high degree of customization by allowing the user to specify 
 
 ## Usage ##
 
-I simple node declaration for this class would look like this:
+A simple node declaration with this class would look like this:
 
 ```puppet
 node 'data' {
@@ -55,6 +55,54 @@ node 'data' {
 
 }
 ```
+And this would be a node declaration with this class specifying custom configurations:
+
+```puppet
+node 'data' {
+
+  # IPs for client instances
+  $safe_ip     = 'X.Y.Z.W'
+  $gw_ip       = 'A.C.X.D'
+  $metabase_ip = 'L.E.R.D'
+
+  # strict SSH acces - apart from the ACL our office IPs can always connect
+  class { 'puppet_infrastructure::node_base' : ssh_strict => true, ssh_acl => [], }
+  include passwd_common
+
+  # lower memory configs because this is a staging machine
+  $custom_mysqld_configs = {
+      'innodb_buffer_pool_size' => '1G',
+      'tmp_table_size'          => '32M',
+      'max_heap_table_size'     => '32M',
+      'query_cache_type'        => '1',
+      'query_cache_size'        => '32M',
+      'datadir'                 => '/storage/mysql',
+      'sql_mode'                => 'ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION',
+  }
+
+  $my_ro_hash = 'this is the mariadb ed25519 hash of a read only user'
+  $my_rw_hash = 'this is the mariadb ed25519 hash of a read write user'
+
+  # the users created here are MySQL server users not pre-assgined to any db
+  # they are for the team to administer the server
+  class { 'puppet_infrastructure::mysql_server':
+    root_pw               => 'this is the password of a user that only works from localhost',
+    rw_user               => 'userrw',
+    rw_hash               => $my_rw_hash,
+    ro_user               => 'userro',
+    ro_hash               => $my_ro_hash,
+    custom_mysqld_configs => $custom_mysqld_configs,
+    generate_certificates => false,
+  }
+
+  # add firewall rule for specific IPs to be allowed
+  firewall { '200 accept test1.example.com'    : proto  => 'tcp', dport  => 3306,  action => 'accept', source => $safe_ip         }
+  firewall { '200 accept test2.example.com'      : proto  => 'tcp', dport  => 3306,  action => 'accept', source => $gw_ip           }
+  firewall { '203 accept test3.example.com'  : proto  => 'tcp', dport  => 3306,  action => 'accept', source => $metabase_ip     }
+
+}
+```
+
 ## Notes ##
 
   * This module supports Ubuntu 18.04 and later. For Ubuntu 18.04, you need to manually update the MySQL root user plugin before you can use the MySQL root user without `sudo`.
@@ -63,6 +111,8 @@ node 'data' {
       `sudo puppet module install puppetlabs-mysql --verison 10.5.0`
 
   * If you set the `$generate_certificates` variable to `false`, make sure that you have your own ssl certificates in the master under /etc/puppetlabs/puppet/extra_files/ssl/db. the db/ directory must have puppet:puppet ownership and the ssl files inside it must have the right permission `0644`. If the `$generate_certificates` variable is not specifies, it defaults to true, in which case ssl certificates will be generated and self-signed.
+
+  * When Configuring the clients, please remember that a copy of the ca.pem file needs to be present in the respective machine under /opt/puppet-infrastructure/etc
 
 ### Useful references ###
 
