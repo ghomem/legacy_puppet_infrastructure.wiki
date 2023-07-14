@@ -39,7 +39,7 @@ redirect_default      => true,
 to the class or defined type declaration. This way, no matter how many servers you add, access by IP will always redirect to the server with `redirect_default=> true,`.  
 If we do `redirect_default => false,`, requests by IP go to server created by the first (alphabetically) configuration inside the directory `/etc/nginx/sites-enabled`.  
 
-Besides the above mentioned deletion of the default nginx configuration, one of the use cases the `is_puppet_base::nginx_static` class was designed to support is single server per machine. Therefore, this class creates the default server by default. On the other hand, the `is_puppet_base::nginx_static_domain` defined type was designed to support multiple server declarations. Therefore the user has to force the default server to be created (and that can only happen in one of the multiple declarations). See examples of these use cases at the last sections of this document.
+Besides the above mentioned deletion of the default nginx configuration, one of the use cases the `puppet_infrastructure::nginx_static` class was designed to support is single server per machine. Therefore, this class creates the default server by default. On the other hand, the `puppet_infrastructure::nginx_static_domain` defined type was designed to support multiple server declarations. Therefore the user has to force the default server to be created (and that can only happen in one of the multiple declarations). See examples of these use cases at the last sections of this document.
 
 
 ## Single HTTPS Server without HTTP Redirection ##
@@ -111,9 +111,9 @@ This is a complete example, including the node declaration, like you would do on
 ```puppet
 node 'virtualmachine'{
   # Basic desirable configuration for a generic Ubuntu node
-  include is_puppet_base::node_base
+  include puppet_infrastructure::node_base
   # Install nginx and perform configurations common to all servers
-  include is_puppet_base::nginx_base
+  include puppet_infrastructure::nginx_base
   # Open ports for http and https
   firewall { '200 nginx http': proto => 'tcp', dport => 80, action => 'accept', }
   firewall { '210 nginx https': proto => 'tcp', dport => 443, action => 'accept', }
