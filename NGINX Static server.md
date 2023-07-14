@@ -11,7 +11,7 @@ If you do intend to do that, you can use the `nginx_static` class combined with 
 This is the simplest use case:
 
 ```puppet
-class { 'is_puppet_base::nginx_static':
+class { 'puppet_infrastructure::nginx_static':
   domain   => 'files.example.com',
   www_root => '/var/www/html',
 }
@@ -22,7 +22,7 @@ This creates an HTTP server and a default server that returns 404 when the websi
 Alternatively, you can use the defined type to achieve the same result:
 
 ```puppet
-is_puppet_base::nginx_static_domain { 'files.example.com':
+puppet_infrastructure::nginx_static_domain { 'files.example.com':
   domain                 => 'files.example.com',
   www_root               => '/var/www/html',
   server_default_create  => true,
@@ -46,7 +46,7 @@ Besides the above mentioned deletion of the default nginx configuration, one of 
 This is the simplest use case, note that since ssl is true, you have to provide a value to static_sslprefix in the class/defined type, usually the same as the domain:
 
 ```puppet
-class { 'is_puppet_base::nginx_static':
+class { 'puppet_infrastructure::nginx_static':
   domain           => 'files.example.com',
   www_root         => '/var/www/html',
   ssl              => true,
@@ -59,7 +59,7 @@ This creates an HTTPS server and a default server. The default server will answe
 Alternatively you can use the defined type:
 
 ```puppet
-is_puppet_base::nginx_static_domain { 'files.example.com':
+puppet_infrastructure::nginx_static_domain { 'files.example.com':
   domain                 => 'files.example.com',
   www_root               => '/var/www/html',
   ssl                    => true,
@@ -76,7 +76,7 @@ Note that for **either server** to manage its ssl, it needs ssl to be true and s
 This is the simplest use case, like above, since ssl is true, you have to provide a value to static_sslprefix in the class/defined type. Also note that redirect_to_https can only be true when ssl is true:
 
 ```puppet
-class { 'is_puppet_base::nginx_static':
+class { 'puppet_infrastructure::nginx_static':
   domain            => 'files.example.com',
   www_root          => '/var/www/html',
   ssl               => true,
@@ -90,7 +90,7 @@ This creates an HTTPS server, an HTTP server for redirecting and a default serve
 Alternatively, use the defined type:
 
 ```puppet
-is_puppet_base::nginx_static_domain { 'files.example.com':
+puppet_infrastructure::nginx_static_domain { 'files.example.com':
   domain                 => 'files.example.com',
   www_root               => '/var/www/html',
   ssl                    => true,
@@ -124,7 +124,7 @@ node 'virtualmachine'{
   # It also controls the deploy of ssl certs and key for its domain using static_sslprefix.
   # This class always removes the default config file from the package
   # Note that server_default_create is set to false.
-  class { 'is_puppet_base::nginx_static':
+  class { 'puppet_infrastructure::nginx_static':
     domain                  => 'files.example.com',
     www_root                => '/var/www/html/files',
     ssl                     => true,
@@ -137,20 +137,20 @@ node 'virtualmachine'{
   }
 
   # This defined type creates one http server
-  is_puppet_base::nginx_static_domain { 'basicfiles.example.com':
+  puppet_infrastructure::nginx_static_domain { 'basicfiles.example.com':
     domain   => 'basicfiles.example.com',
     www_root => "/var/www/html/${domain}/basicfiles",
   }
 
   # This defined type creates one http server that allows directory listing
-  is_puppet_base::nginx_static_domain { 'listedfiles.example.com':
+  puppet_infrastructure::nginx_static_domain { 'listedfiles.example.com':
     domain                  => 'listedfiles.example.com',
     www_root                => "/var/www/html/${domain}/listedfiles",
     allow_directory_listing => true,
   }
 
   # This defined type creates one http server that only allows access by clients with IPs between 192.168.1.1 and 192.168.1.254
-  is_puppet_base::nginx_static_domain { 'internalfiles.example.com':
+  puppet_infrastructure::nginx_static_domain { 'internalfiles.example.com':
     domain       => 'internalfiles.example.com',
     www_root     => "/var/www/html/${domain}/internalfiles",
     ip_whitelist => ['192.168.1.0/24'],
@@ -159,7 +159,7 @@ node 'virtualmachine'{
   # This defined type creates one https server that only allows access by clients with IPs between 192.168.1.10 and 192.168.1.50
   # It does not control the deploy of ssl certs and key for its domain because manage_ssl is set to false.
   # In this case it is dependent on existing a multi-domain certificate called "example.com". That is the reason why static_sslprefix is different from the domain.
-  is_puppet_base::nginx_static_domain { 'specialfiles.example.com':
+  puppet_infrastructure::nginx_static_domain { 'specialfiles.example.com':
     domain            => 'specialfiles.example.com',
     www_root          => "/var/www/html/${domain}/specialfiles",
     ssl               => true,
@@ -184,7 +184,7 @@ node 'virtualmachine'{
   # This defined type also controls the deploy of ssl certs and key for its domain because manage_ssl is set to true.
   # The https_www server would be accessed directly, in this example, by:
   # https://www.example.com
-  is_puppet_base::nginx_static_domain { 'example.com':
+  puppet_infrastructure::nginx_static_domain { 'example.com':
     domain                => 'example.com',
     www_root              => "/var/www/html/${domain}/site",
     ssl                   => true,
