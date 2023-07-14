@@ -103,6 +103,26 @@ node 'data' {
 
 }
 ```
+### Allowing Remote Database Access ###
+
+If you need to configure a database that can be accessed remotely by a client, you can achieve this by including a declaration similar to the following in your node definition:
+
+```puppet
+  $dbuser = 'remote_username' # Specify the remote username
+  $dbpass = 'remote_user_password' # Specify the password for the remote user
+
+  mysql::db { 'database_name': # Specify the name of the database
+    user     => $dbuser, # The username for the database
+    password => $dbpass, # The password for the database user
+    host     => 'y.y.y.y', # The IP address of the host that will be granted access to this database
+    grant    => [ 'SELECT', 'SHOW VIEW' ], # Specify the permissions to grant this user
+    require  => Class['puppet_infrastructure::mysql_server'],
+  }
+
+  # Create a firewall rule for this host to allow incoming connections to the MySQL server
+  firewall { '200 accept mysql client': proto  => 'tcp', dport  => 3306,  action => 'accept', source => 'y.y.y.y', }
+
+```
 
 ## SSL Certificates ##
 
@@ -110,7 +130,7 @@ The `puppet_infrastructure::mysql_server` class supports both the generation of 
 
 ### Auto generating SSL Certificates ###
 
-If the `$generate_certificates` variable is not specified or set to true, the `puppet_infrastructure::mysql_server` class will generate and self-sign the SSL certificates automatically. They will be generated at the first puppet agent execution and stored at /xXX/YYY/ZXXX.
+If the `$generate_certificates` variable is not specified or set to true, the `puppet_infrastructure::mysql_server` class will generate and self-sign the SSL certificates automatically. They will be generated at the first puppet agent execution and stored at `/etc/mysql/certificates/`.
 
 ### Using Pre-existing SSL Certificates ### 
 
