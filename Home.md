@@ -50,4 +50,4 @@ Misc:
 
 * [Adagios notes](Adagios notes)
 
-Click [here](https://bitbucket.org/asolidodev/is_puppet_base/wiki/browse/) to browse this wiki.
+Click [here](https://bitbucket.org/asolidodev/puppet_infrastructure/wiki/browse/) to browse this wiki.
