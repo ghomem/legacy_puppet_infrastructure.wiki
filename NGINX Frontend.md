@@ -7,7 +7,7 @@ If you do intend to do that, you can use the `nginx_frontend` class combined wit
 This is the simplest use case:
 
 ```puppet
-class { 'is_puppet_base::nginx_frontend':
+class { 'puppet_infrastructure::nginx_frontend':
   domain                  => 'example.com',
   frontend_sslprefix      => 'example.com',
   backend_hosts_and_ports => ['127.0.0.1:8000', ],
@@ -30,14 +30,14 @@ In addition, the ssl certificates and private key are installed, because the cla
 This is the simplest use case for a main website with 2 subdomains:
 
 ```puppet
-class { 'is_puppet_base::nginx_frontend':
+class { 'puppet_infrastructure::nginx_frontend':
   domain                  => 'example.com',
   frontend_sslprefix      => 'example.com',
   backend_hosts_and_ports => ['127.0.0.1:8000', ],
   backend_protocol        => 'http',
 }
 
-is_puppet_base::nginx_frontend_domain { 'mail.example.com':
+puppet_infrastructure::nginx_frontend_domain { 'mail.example.com':
   domain                                => 'mail.example.com',
   frontend_sslprefix                    => 'example.com',
   backend_hosts_and_ports               => ['127.0.0.1:8001', ],
@@ -47,7 +47,7 @@ is_puppet_base::nginx_frontend_domain { 'mail.example.com':
   server_https_www_create               => false,
 }
 
-is_puppet_base::nginx_frontend_domain { 'chat.example.com':
+puppet_infrastructure::nginx_frontend_domain { 'chat.example.com':
   domain                                => 'chat.example.com',
   frontend_sslprefix                    => 'chat.example.com',
   backend_hosts_and_ports               => ['127.0.0.1:8002', ],
@@ -75,9 +75,9 @@ This is a complete example, including the node declaration, like you would do on
 ```puppet
 node 'virtualmachine' {
   # Basic desirable configuration for a generic Ubuntu node
-  include is_puppet_base::node_base
+  include puppet_infrastructure::node_base
   # Install nginx and perform configurations common to all servers
-  include is_puppet_base::nginx_base
+  include puppet_infrastructure::nginx_base
   # Open ports for http and https
   firewall { '200 nginx http': proto => 'tcp', dport => 80, action => 'accept', }
   firewall { '210 nginx https': proto => 'tcp', dport => 443, action => 'accept', }
@@ -90,7 +90,7 @@ node 'virtualmachine' {
   # - main https server that serves https requests with and without www
   # This class also prevents redirects to external URLs. Since the nginx_frontend class manages ssl by default, it expects the ssl certificates and private key to be installed.
   # In this example those certificates should be multidomain and include mail.example.com and chat.example.com because the defined types for mail.example.com and chat.example.com (the 2 examples below this one) don't manage ssl.
-  class { 'is_puppet_base::nginx_frontend':
+  class { 'puppet_infrastructure::nginx_frontend':
     domain                       => 'example.com',
     frontend_sslprefix           => 'example.com',
     backend_hosts_and_ports      => ['127.0.0.1:8000', ],
@@ -104,7 +104,7 @@ node 'virtualmachine' {
   # - http server that redirects to https
   # - main https server that serves http requests without www
   # Doesn't manage ssl, should have a multidomain certificate in the class.
-  is_puppet_base::nginx_frontend_domain { 'mail.example.com':
+  puppet_infrastructure::nginx_frontend_domain { 'mail.example.com':
     domain                                => 'mail.example.com',
     frontend_sslprefix                    => 'example.com',
     backend_hosts_and_ports               => ['127.0.0.1:8001', ],
@@ -118,7 +118,7 @@ node 'virtualmachine' {
   # - main https server that serves http requests without www
   # The servers only allow access to clients with IPs between 192.168.1.10 and 192.168.1.50
   # Doesn't manage ssl, should have a multidomain certificate in the class.
-  is_puppet_base::nginx_frontend_domain { 'chat.example.com':
+  puppet_infrastructure::nginx_frontend_domain { 'chat.example.com':
     domain                                => 'chat.example.com',
     frontend_sslprefix                    => 'example.com',
     backend_hosts_and_ports               => ['127.0.0.1:8002', ],
@@ -141,7 +141,7 @@ node 'virtualmachine' {
   # - https server that redirects to https with www
   # - main https server that serves http requests with www
   # It also manages its own ssl certificates and key, they are expected to be found at /etc/puppetlabs/puppet/extra_files/ssl/
-  is_puppet_base::nginx_frontend_domain { 'example.co.uk':
+  puppet_infrastructure::nginx_frontend_domain { 'example.co.uk':
     domain                  => 'example.co.uk',
     frontend_sslprefix      => 'example.co.uk',
     backend_hosts_and_ports => ['127.0.0.1:8010', ],
@@ -155,7 +155,7 @@ node 'virtualmachine' {
   # - http www server that redirects to https www
   # - main https server that serves http requests with and without www
   # It also manages its own ssl certificates and key, they are expected to be found at /etc/puppetlabs/puppet/extra_files/ssl/
-  is_puppet_base::nginx_frontend_domain { 'example.net':
+  puppet_infrastructure::nginx_frontend_domain { 'example.net':
     domain                                => 'example.net',
     frontend_sslprefix                    => 'example.net',
     backend_hosts_and_ports               => ['127.0.0.1:8020', ],
