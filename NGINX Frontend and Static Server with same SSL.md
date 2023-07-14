@@ -1,0 +1,26 @@
+To have both **nginx_frontend** and **nginx_static** working with the same SSL certificates, declare the ssl certificate class in the node and set manage_ssl to false in the nginx resources. An example of these resources working together is as follows:
+
+
+```puppet
+
+is_puppet_base::ssl_nginx_domain { 'example.com':
+    sslprefix => 'example.com',
+}
+
+is_puppet_base::nginx_static_domain { 'example.com':
+    domain            => 'files.example.com',
+    www_root          => '/var/www/html',
+    ssl               => true,
+    static_sslprefix  => 'example.com',
+    manage_ssl        => false,
+}
+
+
+class {'is_puppet_base::nginx_frontend':
+    domain                  => 'example.com',
+    frontend_sslprefix      => 'example.com',
+    backend_hosts_and_ports => ['127.0.0.1:8000', ],
+    backend_protocol        => 'http',
+    manage_ssl              => false,
+}
+```
