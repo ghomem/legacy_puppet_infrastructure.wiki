@@ -88,7 +88,13 @@ hashman::companywebsite:      'https://example.com
 
 # Configuring the mail notifications #
 
-TODO
+To configure mail notifications, you will simply need to edit the `/etc/puppet/code/environments/production/data/common.yaml` file and give the correct values to these variables:
+
+```
+# Note: Please replace <master-hostname> with the hostname of your puppet master
+master-hostname::postfix_smtp_node::relayuser: 'puppet-staging' # This is necessary for hashman to send mails
+master-hostname::postfix_smtp_node::relaypass: 'SOSECRET' # This is necessary for hashman to send mails
+```
 
 # Finishing the setup #
 
