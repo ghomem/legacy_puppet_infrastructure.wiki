@@ -3,11 +3,11 @@ To have both **nginx_frontend** and **nginx_static** working with the same SSL c
 
 ```puppet
 
-is_puppet_base::ssl_nginx_domain { 'example.com':
+puppet_infrastructure::ssl_nginx_domain { 'example.com':
     sslprefix => 'example.com',
 }
 
-is_puppet_base::nginx_static_domain { 'example.com':
+puppet_infrastructure::nginx_static_domain { 'example.com':
     domain            => 'files.example.com',
     www_root          => '/var/www/html',
     ssl               => true,
@@ -16,7 +16,7 @@ is_puppet_base::nginx_static_domain { 'example.com':
 }
 
 
-class {'is_puppet_base::nginx_frontend':
+class {'puppet_infrastructure::nginx_frontend':
     domain                  => 'example.com',
     frontend_sslprefix      => 'example.com',
     backend_hosts_and_ports => ['127.0.0.1:8000', ],
