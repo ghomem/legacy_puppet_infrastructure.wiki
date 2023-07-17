@@ -36,7 +36,7 @@ package dovecot-core not installed
 * You can use MCO from the puppet master by executing the following command: 
 
 ```
-MYCMD='/usr/local/PI/bin/apt-update-surface.sh'
+MYCMD='/opt/puppet-infrastructure/bin/apt-update-surface.sh'
 sudo mco shell run "$MYCMD" -I "<node_name>"
 ```
 
@@ -49,7 +49,7 @@ This feature is packaged inside **filesystem_apt** class and is added by default
 Although the check is automatically executed via cron you can launch it manually (**this takes a bit of time**) with: 
 
 ```
-sudo /usr/local/PI/bin/apt-check-updates.sh High
+sudo /opt/puppet-infrastructure/bin/apt-check-updates.sh High
 ```
 
 To see the packages that need to be updated:
@@ -64,12 +64,12 @@ To update the packages:
 * Use MCO from the puppet master by executing the following command: 
 
 ```
-MYCMD='/usr/local/PI/bin/apt-update-relevant.sh'
+MYCMD='/opt/puppet-infrastructure/bin/apt-update-relevant.sh'
 sudo mco shell run "$MYCMD" -I "<node_name>"
 ```
 
 * or ssh into each machine and execute: 
 
 ```
-sudo /usr/local/PI/bin/apt-update-relevant.sh
+sudo /opt/puppet-infrastructure/bin/apt-update-relevant.sh
 ```
