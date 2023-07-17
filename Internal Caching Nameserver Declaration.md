@@ -1,0 +1,31 @@
+To **only** perform requests from the server itself, just include the class in your node declaration:
+
+```puppet
+
+(...)
+
+include is_puppet_base::caching_nameserver
+
+(...)
+
+```
+
+If the purpose of the server is to provide a **VPN connection** to users from an outside network, you will need to allow these requests from the outside:
+
+```puppet
+
+(...)
+
+lan_iface = 'br0'
+
+include is_puppet_base::caching_nameserver
+class { 'is_puppet_base::firewall_addon_caching_nameserver':
+    lan_iface => $lan_iface
+}
+
+(...)
+
+```
+
+
+In both cases the dns nameserver of the machine should point to **127.0.0.1**.
