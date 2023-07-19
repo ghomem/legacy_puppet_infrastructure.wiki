@@ -35,7 +35,6 @@ node 'data' {
   # they are for the team to administer the server
   # the ed25519 hashes can be generated with this command
   # mysql -u root -p -e 'SELECT ed25519_password("reallyGoodPassword");'
-
   $my_ro_hash = 'this is the mariadb ed25519 hash of a read only operations user'
   $my_rw_hash = 'this is the mariadb ed25519 hash of a read write operations user'
 
@@ -81,6 +80,10 @@ node 'data' {
       'sql_mode'                => 'ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION',
   }
 
+  # the users created here are MySQL server users not pre-assgined to any db
+  # they are for the team to administer the server
+  # the ed25519 hashes can be generated with this command
+  # mysql -u root -p -e 'SELECT ed25519_password("reallyGoodPassword");'
   $my_ro_hash = 'this is the mariadb ed25519 hash of a read only operations user'
   $my_rw_hash = 'this is the mariadb ed25519 hash of a read write operations user'
 
