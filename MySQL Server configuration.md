@@ -108,7 +108,7 @@ node 'data' {
 ```
 ### Allowing Remote Database Access ###
 
-If you need to configure a database that can be accessed remotely by a client, you can achieve this by including a declaration similar to the following in your node definition:
+If you need to configure a database that can be accessed remotely by a client, you can achieve this by including a declaration similar to the following in your server node declaration:
 
 ```puppet
   $dbuser = 'remote_username' # Specify the remote username
