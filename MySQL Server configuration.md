@@ -15,6 +15,32 @@ The class offers a high degree of customization by allowing the user to specify 
   * `$custom_mariadb_configs`: A hash of additional MariaDB server configuration settings. Optional.
   * `$generate_certificates`: A boolean flag to indicate whether SSL certificates should be generated. If false, it will use existing certificates. Default: `true`.
 
+## Getting started ##
+
+The simplest node declaration you can have to just get started with a MySQL server is something like this:
+```
+node 'mysql-server01' {
+
+  # This is an initial node declaration to get started with a MySQL dabase server
+
+  # Basic declarations
+  include puppet_infrastructure::node_base
+  include passwd_common
+
+  # The MySQL database server
+  class { 'puppet_infrastructure::mysql_server':
+    root_pw => 'this is the password of a user that only works from localhost',
+  }
+
+}
+```
+
+After that you will have a MySQL server only accesible in the localhost, from now on if you need it, you could use:
+```
+mysql -u root -p -e 'SELECT ed25519_password("reallyGoodPassword");
+```
+to generate the ed25519 hashes for passwords.
+
 ## Usage ##
 
 A simple node declaration with this class would look like this:
