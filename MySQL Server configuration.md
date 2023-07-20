@@ -53,8 +53,8 @@ node 'data' {
   $client_02_ip = 'A.C.X.D'
   $metabase_ip  = 'L.E.R.D'
 
-  # strict SSH access
-  class { 'puppet_infrastructure::node_base' : ssh_strict => true, ssh_acl => [], }
+  # Basic declarations
+  include puppet_infrastructure::node_base
   include passwd_common
 
   # the users created here are MySQL server users not pre-assgined to any db
@@ -91,8 +91,8 @@ node 'data' {
   $client_02_ip = 'A.C.X.D'
   $metabase_ip  = 'L.E.R.D'
 
-  # strict SSH access
-  class { 'puppet_infrastructure::node_base' : ssh_strict => true, ssh_acl => [], }
+  # Basic declarations
+  include puppet_infrastructure::node_base
   include passwd_common
 
   # lower memory configs because this is a staging machine
