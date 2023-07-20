@@ -37,7 +37,7 @@ node 'mysql-server01' {
 
 After that you will have a MySQL server only accesible in the localhost, from now on if you need it, you could use:
 ```
-mysql -u root -p -e 'SELECT ed25519_password("reallyGoodPassword");
+mysql -u root -p -e 'SELECT ed25519_password("reallyGoodPassword");'
 ```
 to generate the `ed25519` hashes for passwords.
 
