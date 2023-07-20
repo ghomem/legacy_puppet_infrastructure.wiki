@@ -39,7 +39,7 @@ After that you will have a MySQL server only accesible in the localhost, from no
 ```
 mysql -u root -p -e 'SELECT ed25519_password("reallyGoodPassword");
 ```
-to generate the ed25519 hashes for passwords.
+to generate the `ed25519` hashes for passwords.
 
 ## Usage ##
 
