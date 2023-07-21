@@ -27,9 +27,18 @@ node 'mysql-server01' {
   include puppet_infrastructure::node_base
   include passwd_common
 
+  # To make the variable below works, add this line to
+  # /etc/puppetlabs/code/environments/production/data/common.yaml:
+  #
+  # db::mysql::root_pw: 'Insert here a strong password for the root user'
+  #
+  # This will restrict the database access to the given user and password
+
+  $root_pw = lookup('db::mysql::root_pw')
+
   # The MySQL database server
   class { 'puppet_infrastructure::mysql_server':
-    root_pw => 'this is the password of a user that only works from localhost',
+    root_pw => $root_pw,
   }
 
 }
@@ -47,16 +56,20 @@ to generate the `ed25519` hashes for passwords.
 A simple node declaration with this class would look like this:
 
 ```puppet
-node 'data' {
-
-  # IPs for client instances
-  $client_01_ip = 'X.Y.Z.W'
-  $client_02_ip = 'A.C.X.D'
-  $metabase_ip  = 'L.E.R.D'
+node 'mysql-server02' {
 
   # Basic declarations
   include puppet_infrastructure::node_base
   include passwd_common
+
+  # To make the variable below works, add this line to
+  # /etc/puppetlabs/code/environments/production/data/common.yaml:
+  #
+  # db::mysql::root_pw: 'Insert here a strong password for the root user'
+  #
+  # This will restrict the database access to the given user and password
+
+  $root_pw = lookup('db::mysql::root_pw')
 
   # the users created here are MySQL server users not pre-assgined to any db
   # they are for the team to administer the server
@@ -66,17 +79,12 @@ node 'data' {
   $my_rw_hash = 'this is the mariadb ed25519 hash of a read write operations user'
 
   class { 'puppet_infrastructure::mysql_server': 
-    root_pw => 'this is the password of a user that only works from localhost',
+    root_pw => $root_pw,
     rw_user => 'userrw',
     rw_hash => $my_rw_hash,
     ro_user => 'userro',
     ro_hash => $my_ro_hash,
   }
-
-  # add firewall rule for specific IPs to be allowed
-  firewall { '200 accept test1.example.com' : proto  => 'tcp', dport  => 3306,  action => 'accept', source => client_01_ip  }
-  firewall { '200 accept test2.example.com' : proto  => 'tcp', dport  => 3306,  action => 'accept', source => $client_02_ip }
-  firewall { '203 accept test3.example.com' : proto  => 'tcp', dport  => 3306,  action => 'accept', source => $metabase_ip  }
 
 }
 ```
@@ -87,14 +95,18 @@ And this would be a node declaration with this class specifying custom configura
 ```puppet
 node 'data' {
 
-  # IPs for client instances
-  $client_01_ip = 'X.Y.Z.W'
-  $client_02_ip = 'A.C.X.D'
-  $metabase_ip  = 'L.E.R.D'
-
   # Basic declarations
   include puppet_infrastructure::node_base
   include passwd_common
+
+  # To make the variable below works, add this line to
+  # /etc/puppetlabs/code/environments/production/data/common.yaml:
+  #
+  # db::mysql::root_pw: 'Insert here a strong password for the root user'
+  #
+  # This will restrict the database access to the given user and password
+
+  $root_pw = lookup('db::mysql::root_pw')
 
   # lower memory configs because this is a staging machine
   $custom_mysqld_configs = {
@@ -117,7 +129,7 @@ node 'data' {
   # the users created here are MySQL server users not pre-assgined to any db
   # they are for the team to administer the server
   class { 'puppet_infrastructure::mysql_server':
-    root_pw               => 'this is the password of a user that only works from localhost',
+    root_pw               => $rootpw,
     rw_user               => 'userrw',
     rw_hash               => $my_rw_hash,
     ro_user               => 'userro',
@@ -125,11 +137,6 @@ node 'data' {
     custom_mysqld_configs => $custom_mysqld_configs,
     generate_certificates => false,
   }
-
-  # add firewall rule for specific IPs to be allowed
-  firewall { '200 accept test1.example.com' : proto  => 'tcp', dport  => 3306,  action => 'accept', source => $client_01_ip }
-  firewall { '200 accept test2.example.com' : proto  => 'tcp', dport  => 3306,  action => 'accept', source => $client_02_ip }
-  firewall { '203 accept test3.example.com' : proto  => 'tcp', dport  => 3306,  action => 'accept', source => $metabase_ip  }
 
 }
 ```
@@ -140,17 +147,18 @@ If you need to configure a database that can be accessed remotely by a client, y
 ```puppet
   $dbuser = 'remote_username' # Specify the remote username
   $dbpass = 'remote_user_password' # Specify the password for the remote user
+  $host   = 'y.y.y.y' # The IP address of the host that will be granted access to this database
 
   mysql::db { 'database_name': # Specify the name of the database
     user     => $dbuser, # The username for the database
     password => $dbpass, # The password for the database user
-    host     => 'y.y.y.y', # The IP address of the host that will be granted access to this database
+    host     => $host,
     grant    => [ 'SELECT', 'SHOW VIEW' ], # Specify the permissions to grant this user
     require  => Class['puppet_infrastructure::mysql_server'],
   }
 
   # Create a firewall rule for this host to allow incoming connections to the MySQL server
-  firewall { '200 accept mysql client': proto  => 'tcp', dport  => 3306,  action => 'accept', source => 'y.y.y.y', }
+  firewall { '200 accept mysql client': proto  => 'tcp', dport  => 3306, action => 'accept', source => $host, }
 
 ```
 
