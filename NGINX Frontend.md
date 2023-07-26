@@ -70,6 +70,7 @@ In addition, the ssl certificates and private key are installed. It's expected t
 Unlike `mail.example.com`, `chat.example.com` manages its own certificates and keys and they are expected to be found at `/etc/puppetlabs/puppet/extra_files/ssl/` and named `chat.example.com.XXX` where `XXX` can be `key`, `crt` and `intermediate.crt`.  
 `$manage_ssl`is false by default in the defined type, and true by default in the class.
 
+You can find a complete node declaration example for multiple applications, using very similar code than the one we have above here: https://bitbucket.org/asolidodev/puppet_infrastructure/src/stable/node-examples/nginx-frontend/nginx-frontend02.pp
 
 ## Multiple Frontends to Multiple Domains on the same Virtual Machine ##
 This is a complete example, including the node declaration, like you would do on your machine:
