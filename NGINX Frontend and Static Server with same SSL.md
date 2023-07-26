@@ -24,3 +24,5 @@ class {'puppet_infrastructure::nginx_frontend':
     manage_ssl              => false,
 }
 ```
+
+You can find a complete node declaration example for this use case here: https://bitbucket.org/asolidodev/puppet_infrastructure/src/stable/node-examples/nginx-frontend/nginx-frontend04.pp
