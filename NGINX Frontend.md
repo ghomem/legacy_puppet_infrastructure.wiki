@@ -25,6 +25,8 @@ In addition, the ssl certificates and private key are installed, because the cla
 
 **Note**: the server that is created by default by the nginx package is disabled by any `nginx_frontend` configuration.
 
+You can find a complete node declaration example for a single application here: https://bitbucket.org/asolidodev/puppet_infrastructure/src/stable/node-examples/nginx-frontend/nginx-frontend01.pp
+
 
 ## Frontend to Main Website with Secondary Domains ##
 This is the simplest use case for a main website with 2 subdomains:
