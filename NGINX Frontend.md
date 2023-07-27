@@ -171,3 +171,5 @@ node 'virtualmachine' {
 }
 ```
 This example has 1 domain, `example.com` with 2 subdomains, `mail.example.com` and `chat.example.com`, and 2 other domains, `example.co.uk` and `example.net`.
+
+You can find a similar example here: https://bitbucket.org/asolidodev/puppet_infrastructure/src/stable/node-examples/nginx-frontend/nginx-frontend03.pp
