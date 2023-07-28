@@ -155,6 +155,8 @@ puppet_infrastructure::sync { 'test-server01':
 ## puppet_infrastructure::backup_rsnapshot basic usage ##
 
 ```puppet
+  include puppet_infrastructure::backup_base_rsync_pre
+
   $mynode1 = 'y.y.y.y'
   puppet_infrastructure::backup_rsnapshot { "${mynode1}":
     basedir => "/path/to/backups/folder/${mynode1}",
