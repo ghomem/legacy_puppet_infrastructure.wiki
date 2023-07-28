@@ -4,7 +4,7 @@ This module contains the following backup related classes:
 
 **puppet_infrastructure::sync** : It facilitates syncing between a remote directory and a local directory after a successful SSH key exchange.
 
-**puppet_infrastructure::backup** : This class creates backups for a local directory and stores them in N daily compressed tarballs.*
+**puppet_infrastructure::backup** : This class creates backups for a local directory and stores them in N daily compressed tarballs.
 
 **puppet_infrastructure::backup_rsnapshot** : It performs backups of a local directory into N snapshots with rsync and hard links for efficient space usage.
 
