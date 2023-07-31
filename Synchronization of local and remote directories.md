@@ -47,13 +47,13 @@ This defined type is used for creating daily backups of a local directory. The b
 This class is used for creating daily backups of a local directory. The backups are stored as snapshots created with rsnapshot.
 
 ### Parameters ###
-  * basedir: The directory that needs to be backed up.
-  * prefix: A prefix to differentiate between different backups.
-  * backdir: The directory where the backups will be stored.
-  * ndays: The number of days to keep the backups.
-  * bindir: The directory where the backup scripts are stored.
-  * user: The user who will be running the backup. Defaults to 'root'.
-  * hour and minute: The time at which the backup should be performed.
+  * `basedir`: The directory that needs to be backed up.
+  * `prefix`: A prefix to differentiate between different backups.
+  * `backdir`: The directory where the backups will be stored.
+  * `ndays`: The number of days to keep the backups.
+  * `bindir`: The directory where the backup scripts are stored.
+  * `user`: The user who will be running the backup. Defaults to 'root'.
+  * `hour and minute`: The time at which the backup should be performed.
 
 # Configuring backups user #
 
