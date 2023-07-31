@@ -97,7 +97,7 @@ sudo /opt/puppet-infrastructure/bin/pp_auth.sh setpubkey "backups" "MIDDLE_PART_
 sudo puppet agent -t
 ```
 
-5. move the private key file (located at /path/to/backups_key) to the backups machine, specifically into the /home/backups/.ssh/backups_key directory. Choose a secure file transfer method that suits your needs and infrastructure. You can use secure file transfer protocols such as SFTP or SCP. Alternatively, you can also use secure copy-paste methods like 'cat copy and paste', ensuring data integrity and secure transmission. Always verify the safety of the transfer method, considering both the source and destination environments.
+5. move the private key file (located at /path/to/backups_key) to the backups machine, specifically into /home/backups/.ssh/id_rsa. Choose a secure file transfer method that suits your needs and infrastructure. You can use secure file transfer protocols such as SFTP or SCP. Alternatively, you can also use secure copy-paste methods like 'cat copy and paste', ensuring data integrity and secure transmission. Always verify the safety of the transfer method, considering both the source and destination environments.
 
 Upon completing these steps, your dedicated 'Backups' user is fully configured and prepared to perform secure data transfers across your diverse nodes. This setup reinforces the safety of your backups and ensures a uniform, organized method for managing data across your infrastructure.
 
