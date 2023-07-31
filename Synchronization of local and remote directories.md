@@ -170,7 +170,14 @@ node 'backups01' {
   $myuser     = 'backups'
   $snapdir    = '/home/backups/snapshots'
   $tarballdir = '/home/backups/tarballs'
-  $mynode1    = 'hostname'
+  $mynode1    = 'hostname.domain.xxx'
+
+  file { [ $mydir, $snapdir, $tarballdir ]:
+    ensure  => directory,
+    mode    => '0644',
+    owner   => $myuser,
+    group   => $myuser,
+  }
 
   # fetches data from a remote directory
   puppet_infrastructure::sync { "${mynode01}_folders":
@@ -180,22 +187,24 @@ node 'backups01' {
     remoteuser     => 'backups',
     hour           => '15',
     minute         => '00',
-    hostlist       => 'y.y.y.y:22',
+    hostlist       => "${mynode1}:22",
     bwlimit_mbitps => 80,
   }
 
+  # performs backups of a local directory keeping 7 days of tarball copies
   puppet_infrastructure::backup { "${mynode01}_backups" :
-    basedir  => $mydir,
-    prefix   => $mynode01,
-    backdir  => $tarballdir,
+    basedir  => "${mydir}/${mynode01}",
+    prefix   => '',
+    backdir  => "${tarballdir}/${mynode01}",
     ndays    => 7,
     bindir   => $bindir,
   }
 
+  # performs backups of a local directory, keeping 30 days of rsnapshots copies
   puppet_infrastructure::backup_rsnapshot { "${mynode1}":
-    basedir => $mydir,
+    basedir => "${mydir}/${mynode01},
     prefix  => '',
-    backdir => $snapdir,
+    backdir => "${snapdir}/${mynode01},
     user    => backups,
     hour    => '03',
     minute  => '0',
