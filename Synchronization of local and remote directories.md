@@ -175,7 +175,7 @@ By following these steps, you can manually set up an SSH connection for backup p
 # Example #
 
 ```puppet
-node 'backups04' {
+node 'backups01' {
 
   # Basic declarations
   class { 'puppet_infrastructure::node_base':
@@ -183,6 +183,7 @@ node 'backups04' {
   }
   include passwd_common
   include passwd_backups_srv
+  include puppet_infrastructure::backup_rsnapshot_pre
 
   $bindir = lookup('filesystem::bindir')
 
@@ -204,8 +205,6 @@ node 'backups04' {
     hostlist       => 'y.y.y.y:22',
     bwlimit_mbitps => 80,
   }
-
-  include puppet_infrastructure::backup_rsnapshot_pre
 
   $mynode1 = 'hostname'
   puppet_infrastructure::backup_rsnapshot { "${mynode1}":
