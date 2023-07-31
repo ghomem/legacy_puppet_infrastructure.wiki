@@ -6,7 +6,7 @@ This module contains the following backup related defined types:
 
 **puppet_infrastructure::backup** : Implements backups for a local directory and stores them in N daily compressed tarballs.
 
-**puppet_infrastructure::backup_rsnapshot** : Implements backups of a local directory into N snapshots (created with rsnapshot) making use of rsync and hard links for efficient space usage.
+**puppet_infrastructure::backup_rsnapshot** : Implements backups of a local directory into N snapshots - created with [rsnapshot](https://rsnapshot.org/) -  making use of rsync and hard links for efficient space usage.
 
 These defined types are usually instantiated at a backups server that will fetch data from remote machines and preserve N local daily copies.
 
