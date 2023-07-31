@@ -29,7 +29,6 @@ Use of the module classes:
 * [NGINX Static Server](NGINX Static server)
 * [NGINX Frontend](NGINX Frontend)
 * [NGINX Frontend and Static Server with same SSL](NGINX Frontend and Static Server with same SSL)
-* [NGINX Frontend Mail](NGINX Frontend Mail)
 * [MySQL Server configuration](MySQL Server configuration)
 * [Managing Letsencrypt certificates](Managing Letsencrypt certificates)
 * [Docker container behind nginx frontend]( Docker container behind nginx frontend)
@@ -47,6 +46,7 @@ Untested:
 
 * [ELK (Server and client)](Class ELK (Server and client))
 * [High Throughput Nodes](High Throughput Nodes)
+* [NGINX Frontend Mail](NGINX Frontend Mail)
 
 Misc:
 
