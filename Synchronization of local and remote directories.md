@@ -172,11 +172,11 @@ By following these steps, you can manually set up an SSH connection for backup p
 
 
 
-# Examples #
-
-## puppet_infrastructure::sync basic usage ##
+# Example #
 
 ```puppet
+node 'backups04' {
+
   # Basic declarations
   class { 'puppet_infrastructure::node_base':
     filesystem_security => false, # the unprivileged user 'backups' needs to execute the ssh command
@@ -184,46 +184,39 @@ By following these steps, you can manually set up an SSH connection for backup p
   include passwd_common
   include passwd_backups_srv
 
-  puppet_infrastructure::sync { 'test-server01':
-    localdir   => '/path/to/backups/folder',
-    localuser  => 'backups',
-    remotedir  => '/directory/to/backup',
-    remoteuser => 'backups',
-    hour       => '21',
-    minute     => '0',
-    hostlist   => 'y.y.y.y:22 z.z.z.z:22'
-  }
-```
-
-## puppet_infrastructure::backup basic usage ##
-
-```puppet
-
   $bindir = lookup('filesystem::bindir')
 
-  puppet_infrastructure::backup { 'test-server02' :
-    basedir  => '/path/to/backups/folder',
-    prefix   => 'backup_prefix',
-    backdir  => '/directory/to/backup',
+  puppet_infrastructure::backup { 'backup' :
+    basedir  => '/directory/to/backup',
+    prefix   => 'backup-file',
+    backdir  => '/home/backups/localbackups',
     ndays    => 7,
     bindir   => $bindir,
   }
-```
 
-## puppet_infrastructure::backup_rsnapshot basic usage ##
+  puppet_infrastructure::sync { 'remote_machine':
+    localdir       => '/home/backups/rsynctest',
+    localuser      => 'backups',
+    remotedir      => '/directory/to/backup',
+    remoteuser     => 'backups',
+    hour           => '15',
+    minute         => '00',
+    hostlist       => 'y.y.y.y:22',
+    bwlimit_mbitps => 80,
+  }
 
-```puppet
-  
   include puppet_infrastructure::backup_rsnapshot_pre
 
-  $mynode1 = 'y.y.y.y'
+  $mynode1 = 'hostname'
   puppet_infrastructure::backup_rsnapshot { "${mynode1}":
-    basedir => "/path/to/backups/folder/${mynode1}",
-    prefix  => 'backup_prefix',
-    backdir => "/directory/to/backup/${mynode1}",
-    user    => 'backups',
+    basedir => "/directory/to/backup",
+    prefix  => 'testrsnapshot',
+    backdir => "/home/backups/rsnapshottest",
+    user    => backups,
     hour    => '03',
     minute  => '0',
     ndays   => 30,
   }
+
+}
 ```
