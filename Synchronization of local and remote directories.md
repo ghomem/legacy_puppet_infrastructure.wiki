@@ -15,7 +15,7 @@ These defined types are usually instantiated at a backups server that will fetch
 
 ## puppet_infrastructure::sync ##
 
-This defined type is used for syncing between a remote and local directory. The details of the directories, users, and time of syncing can be specified.
+This defined type is used for syncing between a remote and local directory. The details of the directories, users, and time of syncing can be specified. Files deleted on remote directories are deleted during the synchronization - making sure that access to deleted data is possible is the job of the backup and backup_rsnapshot defined types.
 
 ### Parameters ###
   * `localdir`: The local directory that needs to be synchronized with the remote directory.
