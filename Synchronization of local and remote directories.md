@@ -149,29 +149,6 @@ REMOTE_MACHINE02_NODENAME::ssh::othergroups: 'backups'
 
 Upon completing these steps, your dedicated backups user is fully configured and prepared to perform secure data transfers across your diverse nodes.
 
-# Manual SSH key exchange #
-
-In certain scenarios, your infrastructure may include machines not managed by Puppet or ones with a more complex architecture, making the deployment of the backups user infeasible. In these instances, the sync process might have to be done with a user other than backups. You will need to manually establish a secure connection using SSH, implement the key exchange and ensure that the backups server machine is granted firewall access.
-
-## Step-by-Step Procedure ##
-
-1. Copy Public Key to Target Machine
-Copy the public key of the backups user to the target machine(s) that aren't managed by Puppet. You can get it via
-
-```sudo /usr/local/AS/bin/pp_auth.sh printpubkey backups```
-
-This key should be appended to the ~/.ssh/authorized_keys file of the user from which you want to pull backups. This ensures that the backup machine can securely connect to the target machine without requiring a password.
-
-2. Adjust Firewall Settings
-Ensure that your firewall settings on both the backup and target machines allow traffic on the required ports. For an SSH connection, the default port is 22, but it could be different if you have customized it. Update your firewall rules to allow inbound connections on this port.
-
-3. Test the Connection
-Finally, verify the setup by attempting to SSH from the backup machine to the target machine without supplying a password. If everything is set up correctly, this should be successful.
-
-By following these steps, you can manually set up an SSH connection for backup purposes, even on machines not managed by Puppet. Remember to always maintain the security of your keys and update your firewall rules as necessary to protect your data.
-
-
-
 # Example #
 
 ```puppet
@@ -219,3 +196,28 @@ node 'backups01' {
 
 }
 ```
+
+# Manual SSH key exchange #
+
+In certain scenarios, your infrastructure may include machines not managed by Puppet or ones with a more complex architecture, making the deployment of the backups user infeasible. In these instances, the sync process might have to be done with a user other than backups. You will need to manually establish a secure connection using SSH, implement the key exchange and ensure that the backups server machine is granted firewall access.
+
+## Step-by-Step Procedure ##
+
+1. Copy Public Key to Target Machine
+Copy the public key of the backups user to the target machine(s) that aren't managed by Puppet. You can get it via
+
+```sudo /usr/local/AS/bin/pp_auth.sh printpubkey backups```
+
+This key should be appended to the ~/.ssh/authorized_keys file of the user from which you want to pull backups in the form:
+
+```ssh-rsa the-output-of-print-pub-key backups@remote```
+
+This ensures that the backup machine can securely connect to the target machine without requiring a password.
+
+2. Adjust Firewall Settings
+Ensure that your firewall settings on both the backup and target machines allow traffic on the required ports. For an SSH connection, the default port is 22, but it could be different if you have customized it. Update your firewall rules to allow inbound connections on this port.
+
+3. Test the Connection
+Finally, verify the setup by attempting to SSH from the backup machine to the target machine without supplying a password. If everything is set up correctly, this should be successful.
+
+By following these steps, you can manually set up an SSH connection for backup purposes, even on machines not managed by Puppet. Remember to always maintain the security of your keys and update your firewall rules as necessary to protect your data.
