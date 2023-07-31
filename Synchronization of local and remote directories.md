@@ -156,7 +156,11 @@ In certain scenarios, your infrastructure may include machines not managed by Pu
 ## Step-by-Step Procedure ##
 
 1. Copy Public Key to Target Machine
-Copy the public key (/path/to/key.pub) to the target machine(s) that aren't managed by Puppet. This key should be appended to the ~/.ssh/authorized_keys file of the user from which you want to pull backups. This ensures that the backup machine can securely connect to the target machine without requiring a password.
+Copy the public key of the backups user to the target machine(s) that aren't managed by Puppet. You can get it via
+
+```sudo /usr/local/AS/bin/pp_auth.sh printpubkey backups```
+
+This key should be appended to the ~/.ssh/authorized_keys file of the user from which you want to pull backups. This ensures that the backup machine can securely connect to the target machine without requiring a password.
 
 2. Adjust Firewall Settings
 Ensure that your firewall settings on both the backup and target machines allow traffic on the required ports. For an SSH connection, the default port is 22, but it could be different if you have customized it. Update your firewall rules to allow inbound connections on this port.
