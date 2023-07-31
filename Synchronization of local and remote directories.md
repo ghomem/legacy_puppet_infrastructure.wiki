@@ -17,6 +17,8 @@ These defined types are usually instantiated at a backups server that will fetch
 
 This defined type is used for syncing between a remote and local directory. The details of the directories, users, and time of syncing can be specified. Files deleted on remote directories are deleted during the synchronization - making sure that access to deleted data is possible is the job of the backup and backup_rsnapshot defined types.
 
+**Note**: The ssh connection to the remote host is automatically accepted even if the remote fingerprint changes. Make sure you are connecting to the right host and receiving the right data.
+
 ### Parameters ###
   * `localdir`: The local directory that needs to be synchronized with the remote directory.
   * `remotedir`: The directory on the remote server to synchronize with the local directory.
