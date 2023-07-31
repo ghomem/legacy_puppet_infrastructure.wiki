@@ -214,10 +214,10 @@ This key should be appended to the ~/.ssh/authorized_keys file of the user from 
 
 This ensures that the backup machine can securely connect to the target machine without requiring a password.
 
-2. Adjust Firewall Settings
+2. Adjust the firewall settings
 Ensure that your firewall settings on both the backup and target machines allow traffic on the required ports. For an SSH connection, the default port is 22, but it could be different if you have customized it. Update your firewall rules to allow inbound connections on this port.
 
-3. Test the Connection
+3. Test the connection
 Finally, verify the setup by attempting to SSH from the backup machine to the target machine without supplying a password. If everything is set up correctly, this should be successful.
 
 By following these steps, you can manually set up an SSH connection for backup purposes, even on machines not managed by Puppet. Remember to always maintain the security of your keys and update your firewall rules as necessary to protect your data.
