@@ -106,7 +106,7 @@ class passwd_backups_srv {
   # the backups user necessary for remote backups
   is_puppet_base::user { 'backups': myname => $::backups_cname, myhash => $::backups_pwd_hash, mykey => $::backups_ssh_key }
 
-  file { '/home/backups/.ssh/id.rsa'
+  file { '/home/backups/.ssh/id.rsa':
     mode   => '0600',
     owner  => 'backups',
     group  => 'backups',
