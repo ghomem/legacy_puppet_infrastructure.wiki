@@ -36,7 +36,6 @@ Use of the module classes:
 * [Synchronization of local and remote directories](Synchronization of local and remote directories)
 * [ELK (Server and client)](Class ELK (Server and client))
 * [High Throughput Nodes](High Throughput Nodes)
-* [Backup local directories](Backup local directories)
 
 Development information:
 
