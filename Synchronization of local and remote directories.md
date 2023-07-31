@@ -113,6 +113,7 @@ class passwd_backups_srv {
     owner  => 'backups',
     group  => 'backups',
     source => 'puppet:///extra_files/backups/ssh/backups_key',
+    require => User[ 'backups' ]
   }
 
 }
@@ -184,7 +185,7 @@ node 'backups01' {
     localdir       => $mydir,
     localuser      => $myuser,
     remotedir      => '/directory/to/backup',
-    remoteuser     => 'backups',
+    remoteuser     => $myuser,
     hour           => '15',
     minute         => '00',
     hostlist       => "${mynode1}:22",
@@ -202,10 +203,10 @@ node 'backups01' {
 
   # performs backups of a local directory, keeping 30 days of rsnapshots copies
   puppet_infrastructure::backup_rsnapshot { "${mynode1}":
-    basedir => "${mydir}/${mynode01},
+    basedir => "${mydir}/${mynode01}",
     prefix  => '',
-    backdir => "${snapdir}/${mynode01},
-    user    => backups,
+    backdir => "${snapdir}/${mynode01}",
+    user    => $myuser,
     hour    => '03',
     minute  => '0',
     ndays   => 30,
