@@ -141,7 +141,7 @@ include passwd_backups_srv
 
 7. Because the backups user is an unprivileged user, to be able to ssh into the desired machine(s), you will need to edit the `/etc/puppetlabs/code/environments/production/data/common.yaml` file and and the following line(s):
 
-```
+```yaml
 REMOTE_MACHINE01_NODENAME::ssh::othergroups: 'backups'
 REMOTE_MACHINE02_NODENAME::ssh::othergroups: 'backups'
 ...
