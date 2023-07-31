@@ -63,7 +63,7 @@ Here is the step-by-step process:
 1. Generate the ssh key pair for the backups user
 
 ```
-sudo ssh-keygen -f /path/to/backups_key -N ""
+ssh-keygen -f /path/to/backups_key -N ""
 ```
 
 2. Create and manage the Backups user with Hashman on the puppet master
@@ -89,6 +89,7 @@ sudo mkdir -p /etc/puppetlabs/puppet/extra_files/backups/ssh
 
 # move the private key to the correct directory
 sudo mv /path/to/backups_key /etc/puppetlabs/puppet/extra_files/backups/ssh/backups_key
+sudo chown puppet:puppet /etc/puppetlabs/puppet/extra_files/backups/ssh/backups_key
 ```
 
 3. edit the `/etc/puppetlabs/code/environments/production/manifests/nodes/passwd/generic.pp` file and add the following classes at the end of the file:
