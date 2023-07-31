@@ -63,7 +63,7 @@ Here is the step-by-step process:
 1. Generate the ssh key pair for the backups user
 
 ```
-ssh-keygen -f /path/to/backups_key -N ""
+sudo ssh-keygen -f /path/to/backups_key -N ""
 ```
 
 2. Create and manage the Backups user with Hashman on the puppet master
