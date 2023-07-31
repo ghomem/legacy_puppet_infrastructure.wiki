@@ -12,7 +12,7 @@ This module contains the following backup related classes:
 
 # Class Descriptions #
 
-## puppet_infrastructrue::sync ##
+## puppet_infrastructure::sync ##
 
 This class is used for syncing between a remote and local directory. The details of the directories, users, and time of syncing can be specified.
 
