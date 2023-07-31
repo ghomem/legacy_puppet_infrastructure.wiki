@@ -113,7 +113,7 @@ class passwd_backups_srv {
     owner  => 'backups',
     group  => 'backups',
     source => 'puppet:///extra_files/backups/ssh/backups_key',
-    require => User[ 'backups' ]
+    require => Puppet_infrastructure::User[ 'backups' ],
   }
 
 }
