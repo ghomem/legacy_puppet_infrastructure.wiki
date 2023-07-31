@@ -1,12 +1,12 @@
 # Introduction #
 
-This module contains the following backup related classes:
+This module contains the following backup related defined types:
 
-**puppet_infrastructure::sync** : It facilitates syncing between a remote directory and a local directory after a successful SSH key exchange.
+**puppet_infrastructure::sync** : Implements synchronization between a remote directory and a local directory after a successful SSH key exchange.
 
-**puppet_infrastructure::backup** : This class creates backups for a local directory and stores them in N daily compressed tarballs.
+**puppet_infrastructure::backup** : Implements backups for a local directory and stores them in N daily compressed tarballs.
 
-**puppet_infrastructure::backup_rsnapshot** : It performs backups of a local directory into N snapshots with rsync and hard links for efficient space usage.
+**puppet_infrastructure::backup_rsnapshot** : Implements backups of a local directory into N snapshots (created with rsnapshot) making use of rsync and hard links for efficient space usage.
 
 
 
@@ -139,6 +139,14 @@ include passwd_backups_srv
 [...]
 ```
 
+7. Because the backups user is an unprivileged user, to be able to ssh into the desired machine(s), you will need to edit the `/etc/puppetlabs/code/environments/production/data/common.yaml` file and and the following line(s):
+
+```
+REMOTE_MACHINE01_NODENAME::ssh::othergroups: 'backups'
+REMOTE_MACHINE02_NODENAME::ssh::othergroups: 'backups'
+...
+```
+
 Upon completing these steps, your dedicated 'Backups' user is fully configured and prepared to perform secure data transfers across your diverse nodes. This setup reinforces the safety of your backups and ensures a uniform, organized method for managing data across your infrastructure.
 
 # Manual SSH key exchange #
@@ -167,6 +175,11 @@ By following these steps, you can manually set up an SSH connection for backup p
 ## puppet_infrastructure::sync basic usage ##
 
 ```puppet
+  # Basic declarations
+  class { 'puppet_infrastructure::node_base':
+    filesystem_security => false, # the unprivileged user 'backups' needs to execute the ssh command
+  }
+  include passwd_common
   include passwd_backups_srv
 
   puppet_infrastructure::sync { 'test-server01':
@@ -183,7 +196,6 @@ By following these steps, you can manually set up an SSH connection for backup p
 ## puppet_infrastructure::backup basic usage ##
 
 ```puppet
-  include passwd_backups_srv
 
   $bindir = lookup('filesystem::bindir')
 
@@ -199,8 +211,8 @@ By following these steps, you can manually set up an SSH connection for backup p
 ## puppet_infrastructure::backup_rsnapshot basic usage ##
 
 ```puppet
-  include passwd_backups_srv
-  include puppet_infrastructure::backup_base_rsync_pre
+  
+  include puppet_infrastructure::backup_rsnapshot_pre
 
   $mynode1 = 'y.y.y.y'
   puppet_infrastructure::backup_rsnapshot { "${mynode1}":
