@@ -34,8 +34,6 @@ Use of the module classes:
 * [Managing Letsencrypt certificates](Managing Letsencrypt certificates)
 * [Docker container behind nginx frontend]( Docker container behind nginx frontend)
 * [Synchronization of local and remote directories](Synchronization of local and remote directories)
-* [ELK (Server and client)](Class ELK (Server and client))
-* [High Throughput Nodes](High Throughput Nodes)
 
 Development information:
 
@@ -44,6 +42,10 @@ Development information:
 * [Manifest Headers](Manifest Headers)
 * [Deployment Procedure](Deployment Procedure)
 * [Puppet Forge Modules](Puppet Forge Modules)
+
+Untested:
+* [ELK (Server and client)](Class ELK (Server and client))
+* [High Throughput Nodes](High Throughput Nodes)
 
 Misc:
 
