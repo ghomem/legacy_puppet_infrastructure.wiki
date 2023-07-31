@@ -10,11 +10,11 @@ This module contains the following backup related defined types:
 
 
 
-# Class Descriptions #
+# Resource Descriptions #
 
 ## puppet_infrastructure::sync ##
 
-This class is used for syncing between a remote and local directory. The details of the directories, users, and time of syncing can be specified.
+This defined type is used for syncing between a remote and local directory. The details of the directories, users, and time of syncing can be specified.
 
 ### Parameters ###
   * `localdir`: The local directory that needs to be synchronized with the remote directory.
@@ -29,7 +29,7 @@ This class is used for syncing between a remote and local directory. The details
 
 ## puppet_infrastructure::backup ##
 
-This class is used for creating a backup of a local directory. The backup is stored as compressed tarballs.
+This defined type is used for creating daily backups of a local directory. The backups are stored as compressed tarballs.
 
 ### Parameters ###
   * `basedir`: The directory that needs to be backed up.
@@ -43,7 +43,7 @@ This class is used for creating a backup of a local directory. The backup is sto
 
 ## puppet_infrastructure::backup_rsnapshot ##
 
-This class is used for creating a backup of a local directory. The backup is stored as snapshots using rsync.
+This class is used for creating daily backups of a local directory. The backups are stored as snapshots created with rsnapshot.
 
 ### Parameters ###
   * basedir: The directory that needs to be backed up.
@@ -56,30 +56,30 @@ This class is used for creating a backup of a local directory. The backup is sto
 
 # Configuring backups user #
 
-For consistency and organization, it's a common practice to perform backups across your infrastructure using a dedicated backup user. Our puppet_infrastructure::sync class necessitates an SSH key exchange to function, hence, at the puppet master, we'll create this backup user, generate an SSH key for them, and declare the user within Puppet's environment configuration so that this user is provisioned across every node associated with the Puppet master.
+For consistency and organization, it's a common practice to perform backups across your infrastructure using a dedicated backup user. Our puppet_infrastructure::sync class requires an SSH key exchange to function, hence, at the puppet master, we'll create a backups user, generate its SSH key, and declare the user within Puppet's environment configuration. In this way the backups user is provisioned across every node associated with the Puppet master.
 
-Here is the step-by-step process:
+Here is the step-by-step process to be executed at the Puppet master:
 
 1. Generate the ssh key pair for the backups user
 
 ```
-ssh-keygen -f /path/to/backups_key -N ""
+ssh-keygen -f /tmp/backups_key -N ""
 ```
 
-2. Create and manage the Backups user with Hashman on the puppet master
+2. Create and manage the backups user with Hashman
 
 ```bash
 # create the user
 sudo /opt/puppet-infrastructure/bin/pp_auth.sh useradd "backups" "dummyemail@example.com" "Backups User" "Company Name" SILENT
 
 # unlock user
-sudo /opt/puppet-infrastructure/bin/pp_auth.sh unlock "backups" "Create Test User"
+sudo /opt/puppet-infrastructure/bin/pp_auth.sh unlock "backups" "Create Backups User"
 
 # change password - please use letters, symbols and numbers
 sudo /opt/puppet-infrastructure/bin/pp_auth.sh setpwint "backups"
 
 # print the public key you created to the terminal and Copy the middle part of the key
-cat /path/to/backups_key.pub
+cat /tmp/backups_key.pub
 
 # add pubkey
 sudo /opt/puppet-infrastructure/bin/pp_auth.sh setpubkey "backups" "MIDDLE_PART_OF_THE_PUBLIC_KEY"
@@ -88,7 +88,7 @@ sudo /opt/puppet-infrastructure/bin/pp_auth.sh setpubkey "backups" "MIDDLE_PART_
 sudo mkdir -p /etc/puppetlabs/puppet/extra_files/backups/ssh
 
 # move the private key to the correct directory
-sudo mv /path/to/backups_key /etc/puppetlabs/puppet/extra_files/backups/ssh/backups_key
+sudo mv /tmp/backups_key /etc/puppetlabs/puppet/extra_files/backups/ssh/backups_key
 sudo chown puppet:puppet /etc/puppetlabs/puppet/extra_files/backups/ssh/backups_key
 ```
 
@@ -117,7 +117,7 @@ class passwd_backups_srv {
 }
 ```
 
-4. In the node declaration of the node you wish to backup, instantiate the `passwd_backups` class:
+4. In the node declaration of the nodes you wish to backup, instantiate the `passwd_backups` class:
 
 ```puppet
 [...]
@@ -125,13 +125,12 @@ include passwd_backups
 [...]
 ```
 
-5. run the agent at your backups node and all other desired nodes to deploy the backups user.
-
+5. run the agent at every node that you wish to backup
 ```bash
 sudo puppet agent -t
 ```
 
-6. When writing the node declaration for you backups machine, instantiate the `passwd_backups_srv` class:
+6. When writing the node declaration for you backups server machine, instantiate the `passwd_backups_srv` class:
 
 ```puppet
 [...]
@@ -147,11 +146,11 @@ REMOTE_MACHINE02_NODENAME::ssh::othergroups: 'backups'
 ...
 ```
 
-Upon completing these steps, your dedicated 'Backups' user is fully configured and prepared to perform secure data transfers across your diverse nodes. This setup reinforces the safety of your backups and ensures a uniform, organized method for managing data across your infrastructure.
+Upon completing these steps, your dedicated backups user is fully configured and prepared to perform secure data transfers across your diverse nodes.
 
 # Manual SSH key exchange #
 
-In certain scenarios, your infrastructure may include machines not managed by Puppet or ones with a more complex architecture, making the deployment of the backups user infeasible. In these instances, the sync process is done by the root user, so you will need to manually establish a secure connection using SSH and ensure the backups machine is granted firewall access.
+In certain scenarios, your infrastructure may include machines not managed by Puppet or ones with a more complex architecture, making the deployment of the backups user infeasible. In these instances, the sync process might have to be done with a user other than backups. You will need to manually establish a secure connection using SSH, implement the key exchange and ensure that the backups server machine is granted firewall access.
 
 ## Step-by-Step Procedure ##
 1. Generate SSH Key Pair
