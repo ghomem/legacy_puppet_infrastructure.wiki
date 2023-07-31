@@ -81,7 +81,7 @@ sudo /opt/puppet-infrastructure/bin/pp_auth.sh setpwint "backups"
 # print the public key you created to the terminal and Copy the middle part of the key
 cat /path/to/backups_key.pub
 
-add pubkey
+# add pubkey
 sudo /opt/puppet-infrastructure/bin/pp_auth.sh setpubkey "backups" "MIDDLE_PART_OF_THE_PUBLIC_KEY"
 ```
 
