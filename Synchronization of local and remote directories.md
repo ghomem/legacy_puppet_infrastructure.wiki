@@ -164,17 +164,18 @@ node 'backups01' {
 
   $bindir = lookup('filesystem::bindir')
 
-  puppet_infrastructure::backup { 'backup' :
-    basedir  => '/directory/to/backup',
-    prefix   => 'backup-file',
-    backdir  => '/home/backups/localbackups',
-    ndays    => 7,
-    bindir   => $bindir,
-  }
+  # defaults for the classes below
+  # can be overrriden
+  $mydir      = '/home/backups/in'
+  $myuser     = 'backups'
+  $snapdir    = '/home/backups/snapshots'
+  $tarballdir = '/home/backups/tarballs'
+  $mynode1    = 'hostname'
 
-  puppet_infrastructure::sync { 'remote_machine':
-    localdir       => '/home/backups/rsynctest',
-    localuser      => 'backups',
+  # fetches data from a remote directory
+  puppet_infrastructure::sync { "${mynode01}_folders":
+    localdir       => $mydir,
+    localuser      => $myuser,
     remotedir      => '/directory/to/backup',
     remoteuser     => 'backups',
     hour           => '15',
@@ -183,11 +184,18 @@ node 'backups01' {
     bwlimit_mbitps => 80,
   }
 
-  $mynode1 = 'hostname'
+  puppet_infrastructure::backup { "${mynode01}_backups" :
+    basedir  => $mydir,
+    prefix   => $mynode01,
+    backdir  => $tarballdir,
+    ndays    => 7,
+    bindir   => $bindir,
+  }
+
   puppet_infrastructure::backup_rsnapshot { "${mynode1}":
-    basedir => "/directory/to/backup",
-    prefix  => 'testrsnapshot',
-    backdir => "/home/backups/rsnapshottest",
+    basedir => $mydir,
+    prefix  => '',
+    backdir => $snapdir,
     user    => backups,
     hour    => '03',
     minute  => '0',
