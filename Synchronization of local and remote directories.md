@@ -56,7 +56,7 @@ This class is used for creating a backup of a local directory. The backup is sto
 
 # Configuring backups user #
 
-For consistency and organization, it's a common practice to perform backups across your infrastructure using a dedicated backup user. Our puppet_infrastructure::sync class necessitates an SSH key exchange to function, hence we'll create this backup user, generate an SSH key for them, and declare the user within Puppet's environment configuration so that this user is provisioned across every node associated with the Puppet master.
+For consistency and organization, it's a common practice to perform backups across your infrastructure using a dedicated backup user. Our puppet_infrastructure::sync class necessitates an SSH key exchange to function, hence, at the puppet master, we'll create this backup user, generate an SSH key for them, and declare the user within Puppet's environment configuration so that this user is provisioned across every node associated with the Puppet master.
 
 Here is the step-by-step process:
 
@@ -88,7 +88,7 @@ sudo /opt/puppet-infrastructure/bin/pp_auth.sh setpubkey "backups" "MIDDLE_PART_
 sudo mkdir -p /etc/puppetlabs/puppet/extra_files/backups/ssh
 
 # move the private key to the correct directory
-mv /path/to/backups_key /etc/puppetlabs/puppet/extra_files/backups/ssh/backups_key
+sudo mv /path/to/backups_key /etc/puppetlabs/puppet/extra_files/backups/ssh/backups_key
 ```
 
 3. edit the `/etc/puppetlabs/code/environments/production/manifests/nodes/passwd/generic.pp` file and add the following classes at the end of the file:
