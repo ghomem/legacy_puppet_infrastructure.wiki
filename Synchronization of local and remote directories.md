@@ -83,21 +83,60 @@ cat /path/to/backups_key.pub
 
 # add pubkey
 sudo /opt/puppet-infrastructure/bin/pp_auth.sh setpubkey "backups" "MIDDLE_PART_OF_THE_PUBLIC_KEY"
+
+# create directory under extra_files to store the private key
+sudo mkdir -p /etc/puppetlabs/puppet/extra_files/backups/ssh
+
+# move the private key to the correct directory
+mv /path/to/backups_key /etc/puppetlabs/puppet/extra_files/backups/ssh/backups_key
 ```
 
-3. edit the `/etc/puppetlabs/code/environments/production/manifests/nodes/passwd/generic.pp` file and add the following line in the end of the `$users_sudoers_devops` Hash:
+3. edit the `/etc/puppetlabs/code/environments/production/manifests/nodes/passwd/generic.pp` file and add the following classes at the end of the file:
 
 ```puppet
-'backups'    => { myname => $::backups_cname,    myhash => $::backups_pwd_hash,    mykey => $::backups_ssh_key,    myhomemode => $homemode, },
+class passwd_backups {
+
+  # the backups user necessary for remote backups
+  puppet_infrastructure::user { 'backups': myname => $::backups_cname, myhash => $::backups_pwd_hash, mykey => $::backups_ssh_key }
+
+}
+
+class passwd_backups_srv {
+
+  # the backups user necessary for remote backups
+  is_puppet_base::user { 'backups': myname => $::backups_cname, myhash => $::backups_pwd_hash, mykey => $::backups_ssh_key }
+
+  file { '/home/backups/.ssh/id.rsa'
+    mode   => '0600',
+    owner  => 'backups',
+    group  => 'backups',
+    source => 'puppet:///extra_files/backups/ssh/backups_key',
+  }
+
+}
 ```
 
-4. run the agent at your backups node and all other desired nodes to deploy the backups user.
+4. In the node declaration of the node you wish to backup, instantiate the `passwd_backups` class:
+
+```puppet
+[...]
+include passwd_backups
+[...]
+```
+
+5. run the agent at your backups node and all other desired nodes to deploy the backups user.
 
 ```bash
 sudo puppet agent -t
 ```
 
-5. move the private key file (located at /path/to/backups_key) to the backups machine, specifically into /home/backups/.ssh/id_rsa. Choose a secure file transfer method that suits your needs and infrastructure. You can use secure file transfer protocols such as SFTP or SCP. Alternatively, you can also use secure copy-paste methods like 'cat copy and paste', ensuring data integrity and secure transmission. Always verify the safety of the transfer method, considering both the source and destination environments.
+6. When writing the node declaration for you backups machine, instantiate the `passwd_backups_srv` class:
+
+```puppet
+[...]
+include passwd_backups_srv
+[...]
+```
 
 Upon completing these steps, your dedicated 'Backups' user is fully configured and prepared to perform secure data transfers across your diverse nodes. This setup reinforces the safety of your backups and ensures a uniform, organized method for managing data across your infrastructure.
 
@@ -127,20 +166,24 @@ By following these steps, you can manually set up an SSH connection for backup p
 ## puppet_infrastructure::sync basic usage ##
 
 ```puppet
-puppet_infrastructure::sync { 'test-server01':
-  localdir   => '/path/to/backups/folder',
-  localuser  => 'backups',
-  remotedir  => '/directory/to/backup',
-  remoteuser => 'backups',
-  hour       => '21',
-  minute     => '0',
-  hostlist   => 'y.y.y.y:22 z.z.z.z:22'
-}
+  include passwd_backups_srv
+
+  puppet_infrastructure::sync { 'test-server01':
+    localdir   => '/path/to/backups/folder',
+    localuser  => 'backups',
+    remotedir  => '/directory/to/backup',
+    remoteuser => 'backups',
+    hour       => '21',
+    minute     => '0',
+    hostlist   => 'y.y.y.y:22 z.z.z.z:22'
+  }
 ```
 
 ## puppet_infrastructure::backup basic usage ##
 
 ```puppet
+  include passwd_backups_srv
+
   $bindir = lookup('filesystem::bindir')
 
   puppet_infrastructure::backup { 'test-server02' :
@@ -155,6 +198,7 @@ puppet_infrastructure::sync { 'test-server01':
 ## puppet_infrastructure::backup_rsnapshot basic usage ##
 
 ```puppet
+  include passwd_backups_srv
   include puppet_infrastructure::backup_base_rsync_pre
 
   $mynode1 = 'y.y.y.y'
