@@ -8,6 +8,7 @@ This module contains the following backup related defined types:
 
 **puppet_infrastructure::backup_rsnapshot** : Implements backups of a local directory into N snapshots (created with rsnapshot) making use of rsync and hard links for efficient space usage.
 
+These defined types are usually instantiated at a backups server that will fetch data from remote machines and preserve N local daily copies.
 
 
 # Resource Descriptions #
@@ -153,16 +154,14 @@ Upon completing these steps, your dedicated backups user is fully configured and
 In certain scenarios, your infrastructure may include machines not managed by Puppet or ones with a more complex architecture, making the deployment of the backups user infeasible. In these instances, the sync process might have to be done with a user other than backups. You will need to manually establish a secure connection using SSH, implement the key exchange and ensure that the backups server machine is granted firewall access.
 
 ## Step-by-Step Procedure ##
-1. Generate SSH Key Pair
-On the backups machine, generate an SSH key pair. This process creates a private and a public key. Store these in a secure and accessible location.
 
-2. Copy Public Key to Target Machine
+1. Copy Public Key to Target Machine
 Copy the public key (/path/to/key.pub) to the target machine(s) that aren't managed by Puppet. This key should be appended to the ~/.ssh/authorized_keys file of the user from which you want to pull backups. This ensures that the backup machine can securely connect to the target machine without requiring a password.
 
-3. Adjust Firewall Settings
+2. Adjust Firewall Settings
 Ensure that your firewall settings on both the backup and target machines allow traffic on the required ports. For an SSH connection, the default port is 22, but it could be different if you have customized it. Update your firewall rules to allow inbound connections on this port.
 
-4. Test the Connection
+3. Test the Connection
 Finally, verify the setup by attempting to SSH from the backup machine to the target machine without supplying a password. If everything is set up correctly, this should be successful.
 
 By following these steps, you can manually set up an SSH connection for backup purposes, even on machines not managed by Puppet. Remember to always maintain the security of your keys and update your firewall rules as necessary to protect your data.
