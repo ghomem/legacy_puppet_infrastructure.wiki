@@ -32,7 +32,9 @@ node 'puppet' {
   # this installs the Letsencrypt client and required dependencies
   class { 'puppet_infrastructure::letsencrypt_base':
     email               => 'email@angulosolido.pt',
+    do_api_token        => $do_api_token,
     do_creds_file       => $do_creds_file,
+    domains             => ['solidangle.eu']
     renew_cron_monthday => [5,10,15,20,25],
   }
 
