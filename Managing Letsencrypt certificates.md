@@ -36,12 +36,13 @@ node 'puppet' {
     do_creds_file       => $do_creds_file,
     domains             => ['solidangle.eu']
     renew_cron_monthday => [5,10,15,20,25],
+    automate_deployment => true,
   }
 
   # this class will contain all the SSL certificate declarations
   class { 'ssl_certificates':
     do_creds_file => $do_creds_file,
-    require       => Class['puppet_infrastructure::letsencrypt_base'],
+    require       => Class['puppet_infrastructure::letsencrypt_base_do'],
   }
 }
 ```
@@ -67,7 +68,7 @@ class ssl_certificates (
 ){
   # creates a wildcard certificate for '*.solidangle.eu'
   # in the following path: /etc/letsencrypt/live/star.solidangle.eu/
-  puppet_infrastructure::letsencrypt_certificate_do { 'star.solidangle.eu'  : domain => '*.solidangle.eu',      do_credentials_path => $do_creds_file, certificate_path => 'star.solidangle.eu'}
+  puppet_infrastructure::letsencrypt_certificate_do { 'star.solidangle.eu'  : domain => '*.solidangle.eu',      do_credentials_path => $do_creds_file, certificate_path => 'star.solidangle.eu', include_root => true}
 
   # creates a certificate for 'domain.solidangle.eu'
   # in the following path: /etc/letsencrypt/live/domain.solidangle.eu/
