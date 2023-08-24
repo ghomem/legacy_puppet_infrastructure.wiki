@@ -6,7 +6,11 @@ This article documents an example where Let's Encrypt certificates are automatic
 
 # Module installation
 
-Installation of the Letsencrypt Puppet module on the Puppet master can be found [here](https://forge.puppet.com/modules/puppet/letsencrypt)
+In case you didn't install the `puppet-letsencrypt` module in the Puppet master installation, you can just install it with:
+
+```
+/opt/puppetlabs/bin/puppet module install puppet-letsencrypt --version 9.2.0
+```
 
 # Puppet node configuration
 
