@@ -25,7 +25,7 @@ Routine operations:
 Use of the module classes:
 
 * [[Basic secure configuration]]
-* [[Internal Caching Nameserver]]
+* [[Internal Caching Nameserver|Internal Caching Nameserver Declaration]]
 * [[NGINX Static Server]]
 * [[NGINX Frontend]]
 * [[NGINX Frontend and Static Server with same SSL]]
