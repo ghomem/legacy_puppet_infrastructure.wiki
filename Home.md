@@ -4,52 +4,50 @@ A Puppet module to efficiently apply complex configurations to fleets of Linux s
 
 Introduction:
 
-* [Why this module](Why this module)
-* [Feature list](Feature list)
+* [[Why this module]]
+* [[Feature list]]
 
 Installation:
 
-* [Demo environment with LXD - local domain setup](Demo environment with LXD - local domain setup)
-* [Master Configuration](Master Configuration)
-* [Hashman web configuration](Hashman web configuration)
-* [Node Configuration](Node Configuration)
+* [[Demo environment with LXD - local domain setup]]
+* [[Master Configuration]]
+* [[Hashman web configuration]]
+* [[Node Configuration]]
 
 Routine operations:
 
-* [User management with hashman](User management with hashman)
-* [User management with hashman and encrypted homes](User management with hashman and encrypted homes)
-* [MCO command execution](MCO command execution)
-* [Security Updates: surface and relevant](Security Updates)
-* [Regenerate the Puppet CA](Regenerate the Puppet CA)
+* [[User management with hashman]]
+* [[User management with hashman and encrypted homes]]
+* [[MCO command execution]]
+* [[Security Updates: surface and relevant|Security Updates]]
+* [[Regenerate the Puppet CA]]
 
 Use of the module classes:
 
-* [Basic secure configuration](Basic secure configuration)
-* [Internal Caching Nameserver](Internal Caching Nameserver Declaration)
-* [NGINX Static Server](NGINX Static server)
-* [NGINX Frontend](NGINX Frontend)
-* [NGINX Frontend and Static Server with same SSL](NGINX Frontend and Static Server with same SSL)
-* [MySQL Server configuration](MySQL Server configuration)
-* [Managing Letsencrypt certificates](Managing Letsencrypt certificates)
-* [Docker container behind nginx frontend]( Docker container behind nginx frontend)
-* [Synchronization of local and remote directories](Synchronization of local and remote directories)
+* [[Basic secure configuration]]
+* [[Internal Caching Nameserver]]
+* [[NGINX Static Server]]
+* [[NGINX Frontend]]
+* [[NGINX Frontend and Static Server with same SSL]]
+* [[MySQL Server configuration]]
+* [[Managing Letsencrypt certificates]]
+* [[Docker container behind nginx frontend]]
+* [[Synchronization of local and remote directories]]
 
 Development information:
 
-* [Tested Puppet Classes](Tested Puppet Classes)
-* [Onboarding New Contributors](Onboarding New Contributors)
-* [Manifest Headers](Manifest Headers)
-* [Deployment Procedure](Deployment Procedure)
-* [Puppet Forge Modules](Puppet Forge Modules)
+* [[Tested Puppet Classes]]
+* [[Onboarding New Contributors]]
+* [[Manifest Headers]]
+* [[Deployment Procedure]]
+* [[Puppet Forge Modules]]
 
 Untested:
 
-* [ELK (Server and client)](Class ELK (Server and client))
-* [High Throughput Nodes](High Throughput Nodes)
-* [NGINX Frontend Mail](NGINX Frontend Mail)
+* [[ELK (Server and client)|Class ELK (Server and client)]]
+* [[High Throughput Nodes]]
+* [[NGINX Frontend Mail]]
 
 Misc:
 
-* [Adagios notes](Adagios notes)
-
-Click [here](https://bitbucket.org/asolidodev/puppet_infrastructure/wiki/browse/) to browse this wiki.
+* [[Adagios notes]]
