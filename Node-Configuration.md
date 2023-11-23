@@ -20,7 +20,7 @@ MYDOMAIN=mydomain.com
 # EDIT WITH THE MASTER HOSTNAME (FQDN)
 MYMASTER=puppet-master.mydomain.com 
 
-SCRIPT=https://bitbucket.org/asolidodev/puppet_infrastructure/raw/stable/util/install-puppet-node.sh
+SCRIPT=https://raw.githubusercontent.com/ghomem/puppet_infrastructure/main/util/install-puppet-node.sh
 
 cd /tmp
 wget $SCRIPT
