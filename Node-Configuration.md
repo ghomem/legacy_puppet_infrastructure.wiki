@@ -13,9 +13,13 @@ In the machine you want to configure:
 ```bash
 sudo su -
 
-MYHOSTNAME=$HOSTNAME #IN CASE YOU NEED TO HAVE A HOSTNAME DIFFERENT FROM THE ONE SET ON THE NODE CURRENTLY YOU CAN EDIT THIS
-MYDOMAIN=mydomain.com # EDIT WITH THE DOMAIN NAME HERE
-MYMASTER=puppet-master.mydomain.com #EDIT WITH THE MASTER HOSTNAME (FQDN)
+# IN CASE YOU NEED TO HAVE A HOSTNAME DIFFERENT FROM THE ONE SET ON THE NODE CURRENTLY YOU CAN EDIT THIS
+MYHOSTNAME=$HOSTNAME 
+# EDIT WITH THE DOMAIN NAME THE LINE BELOW
+MYDOMAIN=mydomain.com 
+# EDIT WITH THE MASTER HOSTNAME (FQDN)
+MYMASTER=puppet-master.mydomain.com 
+
 SCRIPT=https://bitbucket.org/asolidodev/puppet_infrastructure/raw/stable/util/install-puppet-node.sh
 
 cd /tmp
