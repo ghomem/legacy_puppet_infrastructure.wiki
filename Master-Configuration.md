@@ -75,7 +75,7 @@ The first time a deploy is done we need to move into the modules directory and c
 ```bash
 
 cd /etc/puppetlabs/code/environments/production/modules/
-git clone -b stable https://bitbucket.org/asolidodev/puppet_infrastructure.git
+git clone -b stable https://github.com/ghomem/puppet_infrastructure.git
 chown -R deployment:deployment puppet_infrastructure
 
 ```
