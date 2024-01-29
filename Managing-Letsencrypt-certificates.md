@@ -1,5 +1,3 @@
-[TOC]
-
 # Introduction
 
 This article documents an example where Let's Encrypt certificates are automatically managed via Puppet in an environment where the domain of the certificates is hosted at Digital Ocean.
