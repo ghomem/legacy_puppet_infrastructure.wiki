@@ -1,8 +1,6 @@
 # New Node Configuration  
 This procedure configures a new node. It is the same procedure for Ubuntu server and desktop.  
 
-[TOC]
-
 ## Pre-Install
 
 In the machine you want to configure:
