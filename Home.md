@@ -37,9 +37,6 @@ Use of the module classes:
 Development information:
 
 * [[Tested Puppet Classes]]
-* [[Onboarding New Contributors]]
-* [[Manifest Headers]]
-* [[Deployment Procedure]]
 * [[Puppet Forge Modules]]
 * [[Filesystem Hierarchy Standard (FHS)|https://en.wikipedia.org/wiki/Filesystem_Hierarchy_Standard]]
 
