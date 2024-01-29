@@ -1,7 +1,5 @@
 # Ubuntu 22.04 Puppet Master Configuration
 
-[TOC]
-
 ## Step 0: Requirements
 
 Make sure that on your /etc/hosts file, the "localhost" name is on the line that has 127.0.0.1 on the left and not on the line that has ::1.
