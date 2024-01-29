@@ -39,13 +39,3 @@ Development information:
 * [[Tested Puppet Classes]]
 * [[Puppet Forge Modules]]
 * [[Filesystem Hierarchy Standard (FHS)|https://en.wikipedia.org/wiki/Filesystem_Hierarchy_Standard]]
-
-Untested:
-
-* [[ELK (Server and client)|Class ELK (Server and client)]]
-* [[High Throughput Nodes]]
-* [[NGINX Frontend Mail]]
-
-Misc:
-
-* [[Adagios notes]]
