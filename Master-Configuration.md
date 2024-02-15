@@ -68,7 +68,7 @@ sudo adduser --disabled-password deployment
 ```
 ## Step 3: Initial deploy setup
 
-The first time a deploy is done we need to move into the modules directory and clone the repository:
+The first time a deploy is done we need to move into the modules directory, clone this repository:
 
 ```bash
 
@@ -78,7 +78,7 @@ chown -R deployment:deployment puppet_infrastructure
 
 ```
 
-And create a link pointing to it in the deployment home directory:
+and create a link pointing to it in the deployment home directory:
 
 ```bash
 sudo ln -s /etc/puppetlabs/code/environments/production/modules/puppet_infrastructure /home/deployment/puppet_infrastructure
