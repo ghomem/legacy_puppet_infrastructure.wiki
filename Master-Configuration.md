@@ -374,7 +374,7 @@ After all the previous steps, you can now do the usual [node configurations](htt
 
 ### MCollective and rabbitmq Troubleshooting
 
-Because of Issue #182, we changed our exchanges to be durable. That means that on a service restart of rabbitmq, they stay the same. If there is a need to clean the exchanges, this is the suggested procedure:
+The rabbitmq exchanges are configured as durable. That means that on a service restart of rabbitmq they stay the same. If there is a need to clean the exchanges, this is the suggested procedure:
 
 1.List exchanges:
 
