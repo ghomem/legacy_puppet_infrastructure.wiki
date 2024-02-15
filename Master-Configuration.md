@@ -270,8 +270,7 @@ sudo /opt/puppet-infrastructure/bin/pp_auth.sh setpwint "testuser"
 Please refer to:
 
 * [User management with hashman](https://github.com/ghomem/puppet_infrastructure/wiki/User-management-with-hashman)
-* [User management with hashman](User management with hashman)
-* [User management with hashman and encrypted homes](User management with hashman and encrypted homes)
+* [User management with hashman and encrypted homes](https://github.com/ghomem/puppet_infrastructure/wiki/User-management-with-hashman-and-encrypted-homes)
 
 for a complete reference of hashman.
 
