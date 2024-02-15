@@ -58,7 +58,6 @@ Enable and run the agent with:
 /opt/puppetlabs/bin/puppet resource service puppetserver ensure=running provider=systemd
 /opt/puppetlabs/bin/puppet resource service puppetserver enable=true provider=systemd
 /opt/puppetlabs/bin/puppet agent -t
-
 ```
 
 ## Step 2: Add user deployment
@@ -75,7 +74,6 @@ The first time a deploy is done we need to move into the modules directory, clon
 cd /etc/puppetlabs/code/environments/production/modules/
 git clone -b stable https://github.com/ghomem/puppet_infrastructure.git
 chown -R deployment:deployment puppet_infrastructure
-
 ```
 
 and create a link pointing to it in the deployment home directory:
@@ -329,10 +327,14 @@ class passwd_common (
 ### Step 4.3: Run puppet and connect by SSH into the master with your user
 
 Apply puppet:  
-```sudo puppet agent -t```  
+```
+sudo puppet agent -t
+```  
 
 Ssh into the master with your new user:  
-```ssh user@MYHOSTNAME```  
+```
+ssh user@MYHOSTNAME
+```  
 
 ## Step 5: Configure Puppet file server
 
