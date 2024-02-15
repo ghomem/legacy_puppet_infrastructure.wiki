@@ -370,9 +370,7 @@ sudo systemctl restart puppetserver.service
 
 ### Node Configuration
 
-After all the previous steps, you can now do the usual node configurations:  
-https://bitbucket.org/asolidodev/puppet_infrastructure/wiki/Node%20Configuration
-
+After all the previous steps, you can now do the usual [node configurations](https://bitbucket.org/asolidodev/puppet_infrastructure/wiki/Node%20Configuration) for your node machines.
 
 ### MCollective and rabbitmq Troubleshooting
 
