@@ -329,9 +329,10 @@ class passwd_common (
 ### Step 4.3: Run puppet and connect by SSH into the master with your user
 
 Apply puppet:  
-`sudo puppet agent -t`  
-Exit, ssh into the master:  
-`ssh user@MYHOSTNAME`  
+```sudo puppet agent -t```  
+
+Ssh into the master with your new user:  
+```ssh user@MYHOSTNAME```  
 
 ## Step 5: Configure Puppet file server
 
