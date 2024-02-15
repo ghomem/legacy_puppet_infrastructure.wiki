@@ -176,20 +176,20 @@ hashman::bindir:              "%{hiera('filesystem::localdir')}/hashman"
 hashman::logdir:              '/var/log/hashman'
 hashman::sslprefix:           'XXX.DOMAIN.TLD' #FIXME: please edit
 hashman::dbdir:               "%{hiera('puppet::manifdir')}/01_hashman/"
-hashman::company:             'Solid Angle'
+hashman::company:             'My Company'
 hashman::address:             "%{hiera('puppet::address')}"
-hashman::mailfrom:            'Hashman Solid Angle <hashman@solidangle.eu>'
-hashman::team:                "[ 'gustavo@angulosolido.pt' , 'salatiel@angulosolido.pt', 'jmsantamaria@angulosolido.pt' ]"
+hashman::mailfrom:            'Hashman My Company <hashman@mycompany.com>'
+hashman::team:                "[ 'name01@mycompany.com' , 'name01@mycompany.com' ]"
 hashman::customname:          'Hashman'
-hashman::testenv:             'True'
-hashman::companywebsite:      'https://example.com'
+hashman::testenv:             'False'
+hashman::companywebsite:      'https://mycompany.com'
 
 db::organization:             "%{hiera('hashman::company')}"
 db::cname:                    'example.com'
 db::email:                    'user@example.com'
 
 ntp::servers:
-  - 'ntp.angulosolido.pt' #FIXME: please edit
+  - 'pt.pool.ntp.org' #FIXME: please edit
 
 # edit these lines if needed
 firewall::whitelist:
@@ -198,9 +198,9 @@ firewall::whitelist:
 # - 'y.y.y.y'
 # - 'z.z.z.z'
 
-postfix_smtp_node::relayhost: 'mailserver.angulosolido.pt' #FIXME: please edit
-postfix_smtp_node::relayport: '25'
-postfix_smtp_node::myorigin:  'angulosolido.pt' #FIXME: please edit
+postfix_smtp_node::relayhost: 'mailserver.mycompany.com' #FIXME: please edit
+postfix_smtp_node::relayport: '587'
+postfix_smtp_node::myorigin:  'mycompany.com' #FIXME: please edit
 
 filesystem::localdir:         '/opt/puppet-infrastructure'
 filesystem::bindir:           "%{hiera('filesystem::localdir')}/bin"
@@ -370,7 +370,7 @@ sudo systemctl restart puppetserver.service
 
 ### Node Configuration
 
-After all the previous steps, you can now do the usual [node configurations](https://bitbucket.org/asolidodev/puppet_infrastructure/wiki/Node%20Configuration) for your node machines.
+After all the previous steps, you can now do the usual [node configurations](https://github.com/ghomem/puppet_infrastructure/wiki/Node-Configuration) for your node machines.
 
 ### MCollective and rabbitmq Troubleshooting
 
