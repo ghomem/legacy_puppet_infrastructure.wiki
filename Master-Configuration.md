@@ -31,7 +31,7 @@ grep '\[main\]' /etc/puppetlabs/puppet/puppet.conf || echo -e "[main]\ndns_alt_n
 # install iptables-persistent
 apt-get -qq install iptables-persistent    # If a GUI prompt shows up asking to set up some configurations, simply choose <NO>.
 
-# The versions provided here are specific for compatibility with our code. Refer to https://bitbucket.org/asolidodev/puppet_infrastructure/wiki/Puppet%20Forge%20Modules
+# The versions provided here are specific for compatibility with our code
 /opt/puppetlabs/bin/puppet module install puppetlabs-stdlib --version 4.25.1
 /opt/puppetlabs/bin/puppet module install puppetlabs-concat --version 4.2.1
 /opt/puppetlabs/bin/puppet module install puppetlabs-apt --version 7.7.1
@@ -269,6 +269,7 @@ sudo /opt/puppet-infrastructure/bin/pp_auth.sh setpwint "testuser"
 ```
 Please refer to:
 
+* [User management with hashman](https://github.com/ghomem/puppet_infrastructure/wiki/User-management-with-hashman)
 * [User management with hashman](User management with hashman)
 * [User management with hashman and encrypted homes](User management with hashman and encrypted homes)
 
