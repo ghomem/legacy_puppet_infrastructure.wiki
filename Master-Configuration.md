@@ -281,8 +281,10 @@ class passwd_base {
 
   # all fields but username will be dummy if the info is not on the database
 
-  # be sure that default AWS user (not managed via hashman) is not usable - will get an ssh dummy key
-  puppet_infrastructure::user_sudoer { 'ubuntu': myname => 'Ubuntu user locked' }
+  if $facts['os']['family'] == 'Ubuntu' {
+    # be sure that default AWS user (not managed via hashman) is not usable - will get an ssh dummy key
+    puppet_infrastructure::user_sudoer { 'ubuntu': myname => 'Ubuntu user locked' }
+  }
 
 }
 
