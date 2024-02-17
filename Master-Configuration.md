@@ -206,7 +206,8 @@ filesystem::bindir:           "%{hiera('filesystem::localdir')}/bin"
 filesystem::etcdir:           "%{hiera('filesystem::localdir')}/etc"
 filesystem::backdir:          "%{hiera('filesystem::localdir')}/backup"
 filesystem::pkgsdir:          "%{hiera('filesystem::localdir')}/pkgsdir"
-filesystem::restricted_group: 'sudo'
+filesystem::restricted_group_ubuntu: 'sudo'
+filesystem::restricted_group_rhel: 'wheel'
 filesystem::restricted_mode:  '0750'
 filesystem::restricted_cmds:
   - /bin/nc
