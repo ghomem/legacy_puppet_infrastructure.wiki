@@ -7,7 +7,8 @@ The other differences are only on default values, the reason for this decision w
 The static servers can be used in conjunction with the frontends.  
 If you do intend to do that, you can use the `nginx_static` class combined with the `nginx_static_domain` and `nginx_frontend_domain` defined types, but not with the `nginx_frontend` class because both classes are responsible for the deletion of the default configuration file that is created by the nginx package, which can only happen once.
 
-## NOTE: ## If the machine to be configured is a REHL, they don't have the /var/www/ or /var/www/html directories by default like Ubuntu machines do. In which case, it will be necessary to add the following lines in the node declaration of the machine in question:
+## NOTE: 
+If the machine to be configured is a REHL, they don't have the /var/www/ or /var/www/html directories by default like Ubuntu machines do. In which case, it will be necessary to add the following lines in the node declaration of the machine in question:
 
 ```puppet
 
