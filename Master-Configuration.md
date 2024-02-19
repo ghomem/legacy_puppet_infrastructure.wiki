@@ -182,6 +182,9 @@ hashman::team:                "[ 'name01@mycompany.com' , 'name01@mycompany.com'
 hashman::customname:          'Hashman'
 hashman::testenv:             'False'
 hashman::companywebsite:      'https://mycompany.com'
+# These variables are optional. If not provided the default hashman logos will be used
+hashman::companylogo:         '/path/to/logo.png'
+hashman::companylogomail:     '/path/to/logo-email.png'
 
 db::organization:             "%{hiera('hashman::company')}"
 db::cname:                    'example.com'
