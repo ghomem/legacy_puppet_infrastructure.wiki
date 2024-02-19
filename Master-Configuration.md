@@ -49,7 +49,7 @@ apt-get -qq install iptables-persistent    # If a GUI prompt shows up asking to 
 /opt/puppetlabs/bin/puppet module install puppet-chrony --version 1.0.0
 ```
 
-If you are running on a small instance review the memory configuration parameters at /etc/default/puppetserver
+If you are running on an instance with less than 3GB of RAM review the memory configuration parameters at /etc/default/puppetserver
 ```
 JAVA_ARGS="-Xms512m -Xmx512m -Djruby.logger.class=com.puppetlabs.jruby_utils.jruby.Slf4jLogger"
 ```
