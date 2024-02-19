@@ -1,4 +1,4 @@
-# ** NGINX Static Server ** #
+#  NGINX Static Server  #
 
 We have a class called `nginx_static` and a defined type called `nginx_static_domain`.  
 They're almost identical, the most important difference is that the class `nginx_static` removes the nginx default configuration, so you'll probably always want to use one class. That means, if you have one server, you'll probably want to use the class. If you want ten servers, you'll probably want use the class one time and the defined type nine times.  
