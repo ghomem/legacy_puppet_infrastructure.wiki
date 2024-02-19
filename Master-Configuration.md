@@ -6,6 +6,8 @@ Make sure that on your /etc/hosts file, the "localhost" name is on the line that
 
 ## Step 1: Install puppet
 
+Firstly run `sudo su -` to be root and then customize the following script and execute it
+
 ```bash
 #!/bin/bash
 
@@ -42,7 +44,7 @@ apt-get -qq install iptables-persistent    # If a GUI prompt shows up asking to 
 /opt/puppetlabs/bin/puppet module install puppetlabs-mysql --version 10.5.0
 /opt/puppetlabs/bin/puppet module install puppet-letsencrypt --version 9.2.0
 
-# install modules, check current master for modules and versions. The versions provided here are the latest supported by puppet 5
+# install modules, check current master for modules and versions. The versions provided here are the latest supported by Puppet 5
 /opt/puppetlabs/bin/puppet module install puppetlabs-ntp --version 8.5.0
 /opt/puppetlabs/bin/puppet module install puppet-rabbitmq --version 11.1.0
 /opt/puppetlabs/bin/puppet module install thias-sysctl --version 1.0.7
@@ -64,11 +66,11 @@ Enable and run the agent with:
 ## Step 2: Add user deployment
 
 ```bash
-sudo adduser --disabled-password deployment
+adduser --disabled-password deployment
 ```
-## Step 3: Initial deploy setup
+## Step 3: Initial deployment setup
 
-The first time a deploy is done we need to move into the modules directory, clone this repository:
+The first time a deployment is done we need to move into the modules directory, clone this repository:
 
 ```bash
 
@@ -98,15 +100,24 @@ chown -R deployment:deployment /etc/puppetlabs/code/environments/production/mani
 su - deployment
 ```
 
-Create the nodes directory, init git repository:
+If you don't need to have a git repository for your nodes, create a local nodes directory :
 ```bash
 # Execute this as user 'deployment'
 cd /etc/puppetlabs/code/environments/production/manifests
 mkdir nodes
 cd nodes
-git init .
 mkdir passwd
-# Create a symlink to the nodes directory in deployment's home directory
+```
+Alternatively, clone your nodes repository, which should already contain a passwd directory 
+```bash
+# Execute this as user 'deployment'
+cd /etc/puppetlabs/code/environments/production/manifests
+git clone <<YOUR_REMOTE_REPO_URL>> nodes
+cd nodes
+```
+
+For convenience create a symlink to the nodes directory in deployment's home directory
+```bash
 ln -s /etc/puppetlabs/code/environments/production/manifests/nodes /home/deployment/nodes
 ```
 
@@ -153,7 +164,7 @@ class passwd_common {}
 ```
 ### Main Hiera file
 
-switch back to root with `exit` or ctrl+D to edit this file
+Logout from the deployment user shell, switching back to root, and edit this file:
 
 /etc/puppetlabs/code/environments/production/data/common.yaml
 ```yaml
