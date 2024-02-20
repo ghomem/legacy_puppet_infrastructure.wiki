@@ -54,7 +54,7 @@ sudo /opt/puppet-infrastructure/bin/pp_auth.sh unexpire USER
 After using creation and unlocking the user is in expired state. It gets automatically unexpired upon the password change, performer by the user, from the temporary password to a final one.
 
 
-## Triggering assword changes
+## Triggering password changes
 
 **DO NOT USE FOR USERS WITH ENCRYPTED HOME.** Refer to [this](User management with hashman and encrypted homes) document instead.
 
