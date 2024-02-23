@@ -1,5 +1,5 @@
 # New Node Configuration  
-This procedure configures a new node. It is the same procedure for Ubuntu server and desktop.  
+This procedure configures a new node. It supports Ubuntu 22.04, RHEL8 and RHEL9. 
 
 ## Pre-Install
 
