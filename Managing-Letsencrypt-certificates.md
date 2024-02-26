@@ -138,7 +138,7 @@ sudo rm -r /etc/letsencrypt/live/$CERT_PATH
 ```
 # Use with Nginx related classes
 
-For Let's Encrypt cerificates to be used with the `nginx_frontend` and `nginx_static` classes, the `letsencrypt_certificate` boolean needs to be made `true` in the class declaration. The same applies do the `hasman_web` class which is includes `nginx_frontend`:
+For Let's Encrypt cerificates to be used with the `nginx_frontend` and `nginx_static` classes, the `letsencrypt_certificate` boolean needs to be made `true` in the class declaration. The same applies do the `hasman_web` class which includes the `nginx_frontend` class:
 
 ```
 class { 'puppet_infrastructure::hashman_web' : letsencrypt_certificate => true }
