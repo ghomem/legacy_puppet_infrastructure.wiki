@@ -68,12 +68,19 @@ class ssl_certificates (
 ){
   # creates a wildcard certificate for '*.solidangle.eu'
   # in the following path: /etc/letsencrypt/live/star.solidangle.eu/
-  puppet_infrastructure::letsencrypt_certificate { 'star.solidangle.eu'  : domain => '*.solidangle.eu', provider = $provider, certificate_path => 'star.solidangle.eu', include_root => true}
+  puppet_infrastructure::letsencrypt_certificate { 'star.solidangle.eu'  : 
+    domain => '*.solidangle.eu',
+    provider = $provider,
+    certificate_path => 'star.solidangle.eu',
+    include_root => true
+  }
 
   # creates a certificate for 'domain.solidangle.eu'
   # in the following path: /etc/letsencrypt/live/domain.solidangle.eu/
-  puppet_infrastructure::letsencrypt_certificate { 'domain.solidangle.eu': domain => 'domain.solidangle.eu', provider => $provider}
-}
+  puppet_infrastructure::letsencrypt_certificate { 'domain.solidangle.eu':
+    domain => 'domain.solidangle.eu',
+    provider => $provider
+  }
 ```
 
 After a certificate is created we must run the following script so the certificate files are copied over to the Puppet `extra_files` directory to be placed in the nodes:
