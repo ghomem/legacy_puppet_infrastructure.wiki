@@ -34,7 +34,6 @@ node 'puppet' {
     dns_api_token       => $dns_api_token,
     domains             => ['solidangle.eu'],
     renew_cron_monthday => [5,10,15,20,25],
-    automate_deployment => true,
     provider            => "your_provider", # We currently support only digitalocean and hetzner
   }
 
@@ -85,21 +84,21 @@ class ssl_certificates ( String $provider )
 }
 ```
 
-After a certificate is created we must run the following script so the certificate files are copied over to the Puppet `extra_files` directory to be placed in the nodes:
-
-<a  id="cert-script"></a>
+After a certificate is created the certificate files must be copied over to the Puppet `extra_files` directory in order to be available to the nodes. In order to perform this copy we need to execute the following script:
 
 ```
-CERT_NAME=domain.solidangle.eu
-sudo cp /etc/letsencrypt/live/$CERT_NAME/privkey.pem /etc/puppetlabs/puppet/extra_files/ssl/$CERT_NAME-key.pem
-sudo cp /etc/letsencrypt/live/$CERT_NAME/cert.pem /etc/puppetlabs/puppet/extra_files/ssl/$CERT_NAME.pem
-sudo cp /etc/letsencrypt/live/$CERT_NAME/chain.pem /etc/puppetlabs/puppet/extra_files/ssl/$CERT_NAME-chain.pem
-sudo chown puppet:puppet /etc/puppetlabs/puppet/extra_files/ssl/${CERT_NAME}*.pem
+/opt/puppet-infrastructure/bin/deploy_maintained_certificates.sh
 ```
+
+Whenever the certificates are (see below) renewed a similar copy is performed automatically.
 
 # Certificate renewal
 
-By default the client is installed with a cronjob that will attempt to renew **all** the Letsencrypt certificates every 5 days and will only renew the ones that need to be renewed.
+## Automated procedure
+
+The Let's Encrypt client is installed along with a cronjob that will attempt to renew **all** the Letsencrypt certificates every 5 days and will only renew the ones that need to be renewed. Another cronjob is in charge of copying the renewed certificated to the puppet `extra_files` directory. Therefore, under normal conditions nothing needs to be done manually and as long as the DNS token remains valid the renewal + redeploy process will be performed automatically.
+
+## Manual procedure
 
 In case we want to manually renew the certificates we can run: `sudo certbot renew`
 
