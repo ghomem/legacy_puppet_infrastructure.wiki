@@ -31,7 +31,7 @@ node 'puppet' {
   # this installs the Letsencrypt client and required dependencies
   class { 'puppet_infrastructure::letsencrypt_base':
     email               => 'email@angulosolido.pt',
-    dns_api_token        => $dns_api_token,
+    dns_api_token       => $dns_api_token,
     domains             => ['solidangle.eu'],
     renew_cron_monthday => [5,10,15,20,25],
     automate_deployment => true,
@@ -40,7 +40,7 @@ node 'puppet' {
 
   # this class will contain all the SSL certificate declarations
   class { 'ssl_certificates':
-    provider = 'your_provider',
+    provider => 'your_provider',
     require  => Class['puppet_infrastructure::letsencrypt_base'],
   }
 }
@@ -69,16 +69,16 @@ class ssl_certificates ( String $provider )
   # creates a wildcard certificate for '*.solidangle.eu'
   # in the following path: /etc/letsencrypt/live/star.solidangle.eu/
   puppet_infrastructure::letsencrypt_certificate { 'star.solidangle.eu'  : 
-    domain => '*.solidangle.eu',
-    provider = $provider,
+    domain           => '*.solidangle.eu',
+    provider         => $provider,
     certificate_path => 'star.solidangle.eu',
-    include_root => true
+    include_root     => true
   }
 
   # creates a certificate for 'domain.solidangle.eu'
   # in the following path: /etc/letsencrypt/live/domain.solidangle.eu/
   puppet_infrastructure::letsencrypt_certificate { 'domain.solidangle.eu':
-    domain => 'domain.solidangle.eu',
+    domain   => 'domain.solidangle.eu',
     provider => $provider
   }
 
