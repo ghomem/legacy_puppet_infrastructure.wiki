@@ -63,9 +63,9 @@ The following parameters are optional:
 Following is an example `ssl_certificates` declaration:
 
 ```puppet
-class ssl_certificates (
-  String $provider,
-){
+class ssl_certificates ( String $provider )
+{
+
   # creates a wildcard certificate for '*.solidangle.eu'
   # in the following path: /etc/letsencrypt/live/star.solidangle.eu/
   puppet_infrastructure::letsencrypt_certificate { 'star.solidangle.eu'  : 
@@ -81,6 +81,8 @@ class ssl_certificates (
     domain => 'domain.solidangle.eu',
     provider => $provider
   }
+
+}
 ```
 
 After a certificate is created we must run the following script so the certificate files are copied over to the Puppet `extra_files` directory to be placed in the nodes:
