@@ -7,7 +7,7 @@ This article documents an example where Let's Encrypt certificates are automatic
 In case you didn't install the `puppet-letsencrypt` module in the Puppet master installation, you can just install it with:
 
 ```
-/opt/puppetlabs/bin/puppet module install puppet-letsencrypt --version 9.2.0
+sudo /opt/puppetlabs/bin/puppet module install puppet-letsencrypt --version 9.2.0
 ```
 
 # Puppet node configuration
@@ -87,7 +87,7 @@ class ssl_certificates ( String $provider )
 After a certificate is created the certificate files must be copied over to the Puppet `extra_files` directory in order to be available to the nodes. In order to perform this copy we need to execute the following script:
 
 ```
-/opt/puppet-infrastructure/bin/deploy_maintained_certificates.sh
+sudo /opt/puppet-infrastructure/bin/deploy_maintained_certificates.sh
 ```
 
 Whenever the certificates are (see below) renewed a similar copy is performed automatically.
