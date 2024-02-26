@@ -136,3 +136,10 @@ After deleting the certificates with `sudo certbot delete` we must manually remo
 CERT_PATH=domain.solidangle.eu
 sudo rm -r /etc/letsencrypt/live/$CERT_PATH
 ```
+# Use with Nginx related classes
+
+For Let's Encrypt cerificates to be used with the `nginx_frontend` and `nginx_static` classes, the `letsencrypt_certificate` boolean needs to be made `true` in the class declaration. The same applies do the `hasman_web` class which is includes `nginx_frontend`:
+
+```
+class { 'puppet_infrastructure::hashman_web' : letsencrypt_certificate => true }
+```
