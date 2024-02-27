@@ -2,7 +2,7 @@
 
 An open VPN server can be easily deployed the puppet_infrastructure in an easy and reproducible way. This is particularly interesting to build multiple VPNs, for redundancy, that allow authentication with the users that are already managed with puppet.
 
-## Creating the necessary SSL material:
+## Creating the necessary SSL material
 
 First, we need to create the SSL related files
 
@@ -57,3 +57,11 @@ node 'vpn' {
 }
 ```
 The `openvpn_client_dns` is optional. If it is not passed to the `network_vpn` class, name resolution will be done using an internal caching nameserver running on the puppet node.
+
+## Configuring a client
+
+In order to connect to the above described server an OpenVPN client will need:
+
+* the ca.crt file
+* one user+password combination that matches an entry of `passwd_common` (i.e. an existing ops user)
+* network access to the node machine at port 1194 UDP
