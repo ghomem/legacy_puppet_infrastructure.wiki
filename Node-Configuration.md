@@ -24,7 +24,7 @@ chmod +x $SNAME
 ./$SNAME $MYHOSTNAME $MYDOMAIN $MYMASTER
 ```
 
-Sign certificate on master:
+After that, the machine certificate needs to be signed on the puppet master:
 ```bash
 sudo puppet cert sign NODENAME
 ```
