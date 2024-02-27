@@ -261,6 +261,9 @@ master-hostname::postfix_smtp_node::relaypass: 'SOSECRET' # This is necessary fo
 sudo::config_file_replace: false
 sudo::purge: false
 
+# OpenVPN compatibility with Ubuntu 22.04
+openvpn::server_directory: '/etc/openvpn/server'
+
 ```
 
 Apply changes:
