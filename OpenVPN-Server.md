@@ -65,3 +65,23 @@ In order to connect to the above described server an OpenVPN client will need:
 * the ca.crt file
 * one user+password combination that matches an entry of `passwd_common` (i.e. an existing ops user)
 * network access to the node machine at port 1194 UDP
+
+The configuration can usually be done using Linux built-in interfaces such as the Network Manager applet. Nevertheless, here is a reference configuration file:
+
+```
+client
+remote vpn.xyz.abc
+ca "/path/to/ca.crt"
+auth-user-pass
+comp-lzo yes
+dev tun
+proto udp
+nobind
+auth-nocache
+script-security 2
+persist-key
+persist-tun
+user nobody
+group nobody
+```
+This file might need fine tuning depending on the OS and version.
