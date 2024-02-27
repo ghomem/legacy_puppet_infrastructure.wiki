@@ -56,3 +56,4 @@ node 'vpn' {
 
 }
 ```
+The `openvpn_client_dns` is optional. If it is not passed to the `network_vpn` class, name resolution will be done using an internal caching nameserver running on the puppet node.
