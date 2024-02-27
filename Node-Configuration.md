@@ -3,10 +3,7 @@ This procedure configures a new node. It supports Ubuntu 22.04, RHEL8 and RHEL9.
 
 ## Pre-Install
 
-In the machine you want to configure:
-
-* Firewall: permit ports 8140, 61614(mcollective) outbound.
-* Run the code bellow adapting the variables:
+In the machine you want to configure the following code must be executed, adapting the variables as needed:
 
 ```bash
 sudo su -
