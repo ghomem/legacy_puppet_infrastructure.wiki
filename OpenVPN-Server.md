@@ -1,0 +1,58 @@
+# OpenVPN Server
+
+An open VPN server can be easily deployed the puppet_infrastructure in an easy and reproducible way. This is particularly interesting to build multiple VPNs, for redundancy, that allow authentication with the users that are already managed with puppet.
+
+## Creating the necessary SSL material:
+
+First, we need to create the SSL related files
+
+```
+MYDIR=openvpn-ssl
+CADIR=$MYDIR/demoCA
+mkdir $MYDIR
+mkdir -p $CADIR/newcerts
+touch $CADIR/index.txt
+echo 01 > $CADIR/serial
+cd  $MYDIR
+openssl req -new -x509 -nodes -keyout ca.key -out ca.crt -days 18250
+openssl req -new -nodes -keyout server.key -out server.csr
+openssl ca -cert ca.crt -keyfile ca.key -in server.csr -batch -out server.crt -days 18250
+openssl dhparam -out dh2048.pem 2048
+```
+
+and store them at:
+
+```
+/etc/puppetlabs/puppet/extra_files/openvpn/keys/ca.crt
+/etc/puppetlabs/puppet/extra_files/openvpn/keys/server.crt
+/etc/puppetlabs/puppet/extra_files/openvpn/keys/server.key
+/etc/puppetlabs/puppet/extra_files/openvpn/keys/dh2048.pem
+```
+
+We need to ensure that the puppet user can read those files by running:
+
+```
+sudo chown puppet:puppet /etc/puppetlabs/puppet/extra_files/openvpn/keys/*
+```
+
+## Creating the node declaration
+
+The typical node declaration for an instance the receives the IP via DHCP would look like this
+
+```
+node 'vpn' {
+
+  $client_dns_server = '8.8.8.8'
+
+  include puppet_infrastructure::node_base
+  include passwd_common
+
+  $public_interface = $::networking['primary']
+
+  class { 'puppet_infrastructure::network_dhcp': iface     => $public_interface }
+  class { 'puppet_infrastructure::network_vpn' : wan_iface => $public_interface, openvpn_client_dns => $client_dns_server }
+
+  firewall { '200 accept openvpn': proto => 'udp', dport => 1194, action => 'accept' }
+
+}
+```
