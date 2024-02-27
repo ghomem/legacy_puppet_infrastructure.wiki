@@ -29,7 +29,8 @@ After that, the machine certificate needs to be signed on the puppet master:
 sudo puppet cert sign NODENAME
 ```
 
-With the `deployment` user, define an **Hello World** config for the new node on puppet master on `/etc/puppetlabs/code/environments/production/manifests/nodes/<NODENAME>.pp"`:
+With the `deployment` user, define an **Hello World** config for the new node on puppet master at `/etc/puppetlabs/code/environments/production/manifests/nodes/<NODENAME>.pp"`:
+
 ```puppet
 node 'NODENAME' {
 }
