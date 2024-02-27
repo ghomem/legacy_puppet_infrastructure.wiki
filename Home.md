@@ -30,7 +30,7 @@ Use of the module classes:
 * [[NGINX Frontend]]
 * [[NGINX Frontend and Static Server with same SSL]]
 * [[MySQL Server configuration]]
-* [[Managing Letsencrypt certificates]]
+* [[Let's Encrypt certificates]]
 * [[Docker container behind nginx frontend]]
 * [[Synchronization of local and remote directories]]
 
