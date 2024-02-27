@@ -40,7 +40,8 @@ apt-get -qq install iptables-persistent    # If a GUI prompt shows up asking to 
 /opt/puppetlabs/bin/puppet module install saz-ssh --version 4.0.0
 /opt/puppetlabs/bin/puppet module install puppetlabs-firewall --version 1.9.0
 /opt/puppetlabs/bin/puppet module install puppet-nginx --version 0.15.0
-/opt/puppetlabs/bin/puppet module install puppet-openvpn --version 8.1.0
+/opt/puppetlabs/bin/puppet puppet module install puppet-openvpn --version 8.3.0
+/opt/puppetlabs/bin/puppet puppet module install puppet-network --version 0.10.1
 /opt/puppetlabs/bin/puppet module install puppetlabs-mysql --version 10.5.0
 /opt/puppetlabs/bin/puppet module install puppet-letsencrypt --version 9.2.0
 
