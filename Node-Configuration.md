@@ -41,7 +41,7 @@ and apply the catalog on the node:
 sudo /opt/puppetlabs/puppet/bin/puppet agent --test
 ```
 
-You should then reboot the node and again apply the catalog to ensure everything is working as expected.
+You should then reboot the node and apply the catalog again, to ensure everything is working as expected.
 
 One typical initial configuration for the node would be:
 ```puppet
