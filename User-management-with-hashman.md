@@ -1,6 +1,6 @@
 ## Adding a user
 
-**DO NOT USE FOR USERS WITH ENCRYPTED HOME.** Refer to [this](User management with hashman and encrypted homes) document instead.
+**DO NOT USE FOR USERS WITH ENCRYPTED HOME.** Refer to [this document](https://github.com/ghomem/puppet_infrastructure/wiki/User-management-with-hashman-and-encrypted-homes) instead.
 
 1.add the user
 ```
