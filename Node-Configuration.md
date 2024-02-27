@@ -45,7 +45,7 @@ sudo /opt/puppetlabs/puppet/bin/puppet agent --test
 
 You should then reboot the node and again apply the catalog to ensure everything is working as expected.
 
-On typical initial configuration for the node would be:
+One typical initial configuration for the node would be:
 ```puppet
 node 'NODENAME' {
   include puppet_infrastructure::node_base
