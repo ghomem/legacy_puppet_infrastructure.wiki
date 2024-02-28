@@ -74,7 +74,7 @@ remote vpn.xyz.abc
 ca "/path/to/ca.crt"
 auth-user-pass
 comp-lzo yes
-dev tun
+dev tap
 proto udp
 nobind
 auth-nocache
