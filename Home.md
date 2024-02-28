@@ -32,7 +32,7 @@ Use of the module classes:
 * [[MySQL Server configuration]]
 * [[Let's Encrypt certificates]]
 * [[OpenVPN Server]]
-* [[Docker container behind nginx frontend]]
+* [[Docker container behind NGINX Frontend]]
 * [[Synchronization of local and remote directories]]
 
 Development information:
