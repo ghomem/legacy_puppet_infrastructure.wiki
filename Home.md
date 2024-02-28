@@ -31,6 +31,7 @@ Use of the module classes:
 * [[NGINX Frontend and Static Server with same SSL]]
 * [[MySQL Server configuration]]
 * [[Let's Encrypt certificates]]
+* [[OpenVPN Server]]
 * [[Docker container behind nginx frontend]]
 * [[Synchronization of local and remote directories]]
 
