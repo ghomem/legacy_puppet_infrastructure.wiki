@@ -11,3 +11,4 @@ This puppet module includes support for:
 * configuration of jail-based SFTP servers
 * configuration of of MariaDB servers
 * provisioning of Docker containers
+* configuration of OpenVPN servers
