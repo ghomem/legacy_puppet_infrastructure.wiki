@@ -23,7 +23,7 @@ NODE_NAME=$1
 REMOTE_HOST=$NODE_NAME.$DOMAIN
 NODE_LIST=$(sudo puppetserver ca list --all | tail -n +2 | awk '{ print $1 }' | tr '\n' ' ' )
 
-if [[ "$NODE_LIST" =~ ( |^)"$NODE_NAME"( |$|\\n) ]]; then
+if [[ "$NODE_LIST" =~ ( |^)"$NODE_NAME"( |$) ]]; then
   sudo -u $REMOTE_USER ssh -o "StrictHostKeyChecking no" $REMOTE_HOST sudo puppet agent -t
 else
   echo Node $NODE_NAME not found
