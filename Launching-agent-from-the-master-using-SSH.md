@@ -1,4 +1,4 @@
-One simple way to for the execution of the puppet agent in a node directly from the puppet master is executing a script such as:
+One simple way to force the execution of the puppet agent in a node directly from the puppet master is executing a script such as:
 
 ```bash
 #!/bin/bash
@@ -28,7 +28,13 @@ else
   echo Node $NODE_NAME not found
 fi
 ```
-This script assumes that user `remcmd` can execute sudo commands without password in every remote host. That can be achieved by adding to the `passwd_devops` [local class](https://github.com/ghomem/puppet_infrastructure/wiki/Master-Configuration#step-42-add-local-classes) something like:
+This makes it very easy to synchronize the node with the master, simply by executing
+
+```bash
+./run-puppet-agent.sh NODE
+```
+
+The script above assumes that user `remcmd` can execute sudo commands without password in every remote host. That can be achieved by adding to the `passwd_devops` [local class](https://github.com/ghomem/puppet_infrastructure/wiki/Master-Configuration#step-42-add-local-classes) something like:
 
 ```
 # particular configuration for the remcmd user
