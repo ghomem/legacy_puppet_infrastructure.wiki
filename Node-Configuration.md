@@ -76,7 +76,7 @@ node 'ubuntuserver01' {
 ```
 
 /etc/puppetlabs/code/environments/production/manifests/nodes/desktop/ubuntudesktop01.pp
-```
+```puppet
 # desktop node
 node 'ubuntudesktop01' {
 
