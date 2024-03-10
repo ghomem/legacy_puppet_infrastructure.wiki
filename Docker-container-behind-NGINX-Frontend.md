@@ -1,135 +1,136 @@
-### Direct container build ###
-```puppet
-class viral_web_docker ( $revision = 'master', $myorigin = '', $myport = '' )
-{ 
-    
-  $deploydir = '/home/deployment/viral'
-    
-  # the repo is always up to date 
-  vcsrepo { $deploydir:
-    ensure   => latest,           
-    revision => $revision,        
-    provider => git,              
-    source   => 'git://github.com/ghomem/viraly.git',
-    require  => User['deployment'],
-  } 
+## Installing the docker module ##
 
-  # for the image to synchronize we need to delete it manually, after stopping the container
-  # sudo service docker-viraly stop && sudo docker image rm viraly && sudo puppet agent --test
-  docker::image { 'viraly':
-    ensure      => present,
-    docker_file => "${deploydir}/Dockerfile",
-    docker_dir  => $deploydir,
-    subscribe   => Vcsrepo[ $deploydir ],
-  }
+The first step would be installing the docker module. Because of a [bug in the offical docker module](https://github.com/puppetlabs/puppetlabs-docker/issues/627) that makes containers with the `latest` tag redownload after every agent run, we forked the project and added a fix for that.
+So to install this version, please do the following:
 
-  # runs the container and creates service docker-viraly
-  docker::run { 'viraly':
-    image     => 'viraly',
-    env       => [ "MYORIGIN=${myorigin}", "MYPORT=${myport}" ],
-    ports     => [ "${myport}:${myport}" ],
-    subscribe => Docker::Image[ 'viraly' ]
-  }
+on the puppet master, switch to root with `sudo su -`
 
-}
+if you already have the docker module installed, remove it with
+
+`sudo puppet module uninstall puppetlabs-docker`
+
+Clone our fork of the repository to a folder named docker:
+
 ```
-## Import from registry ##
-
-```puppet
-class viral_web_docker_bin ( $revision = 'master', $myorigin = '', $myport = '', $username='', $token='' )
-{
-
-  $img_name = 'registry.gitlab.com/MYREPO/it/viral/master'
-
-  docker::registry { 'registry.gitlab.com':
-    username => $username,
-    password => $token,
-  }
-
-  docker::image { $img_name:
-    ensure    => present,
-    image_tag => $revision,
-  }
-
-  # runs the container and creates service docker-viraly
-  docker::run { 'viraly':
-    ensure    => present,
-    image     => $img_name,
-    env       => [ "MYORIGIN=${myorigin}", "MYPORT=${myport}" ],
-    ports     => [ "${myport}:${myport}" ],
-    subscribe => Docker::Image[ $img_name ],
-  }
-
-}
+cd /etc/puppetlabs/code/environment/production/modules
+git clone https://github.com/ghomem/puppetlabs-docker-compat.git docker
+chown -R deployment:deployment docker
 ```
 
-## Node declaration example ##
+and create a link pointing to it in the deployment home directory:
+
+```
+sudo ln -s /etc/puppetlabs/code/environments/production/modules/docker /home/deployment/docker
+git config --global --add safe.directory /etc/puppetlabs/code/environments/production/modules/docker
+```
+After this is done, we need to switch the branch of the repository to the one with our fix:
+
+```
+su - deployment
+cd docker
+git checkout puppetlabs_docker_issue_627_compat
+# Exit from the deployment user
+exit
+# restart the puppet service as root
+systemctl restart puppetserver.service
+```
+With that done, you can check that the module is indeed installed with the correct version, which sould be `3.14.0`:
+
+`sudo puppet module list | grep docker`
+
+## Node declaration example for hello world docker ##
+
+The node declaration of a simple docker-based hello world could be written as:
 
 ```puppet
-node 'viral2-staging' {
+node 'hello-world-node' {
 
   # this declaration allows for docker to manage its own firewall rules
-  class { 'is_puppet_base::node_base' : firewall_strict_purge => false, firewall_ignore_patterns => ['docker'] }
+  class { 'puppet_infrastructure::node_base' : firewall_strict_purge => false, firewall_ignore_patterns => ['docker'] }
   include passwd_common
-  include passwd_guests
 
-  # previously created via hashman on puppet master
-  is_puppet_base::user { 'deployment': myname => $::deployment_cname, myhash => $::deployment_pwd_hash, mykey => $::deployment_ssh_key }
-    
-  $app_domain = 'viral2.mydomain.net'
+  $app_domain = 'helloworld.staging.mdops.es'
   $app_port   = '5007'
   $nameserver = '8.8.8.8'
- 
-  # we need to control the docker version
-  $docker_ver = '5:20.10.3~3-0~ubuntu-focal'
 
-  # the module uses firewall rules
-  class { 'docker_install': nameserver => $nameserver, version => $docker_ver }
-  
-  # the application itself    
-  class { 'viral_web_docker' : revision => '1.0.3', myorigin => $app_domain, myport => $app_port }
-  
+  class {'docker':
+    use_upstream_package_source => false,
+    service_overrides_template  => false,
+    docker_ce_package_name      => 'docker.io',
+    dns                         => $nameserver,
+  }
+
+  # the application itself
+  class { 'puppet_infrastructure::hello_world_docker': 
+    myport   => $app_port,
+    require  => Class['docker'],
+  }
+
   # nginx reverse proxy frontend
-    
-  # bokeh uses websockets so we need extra configurations
-  # http://nginx.org/en/docs/http/websocket.html
-    
-  $adhoc_config = [ "proxy_http_version 1.1;",
-                    "proxy_set_header Upgrade \$http_upgrade;",
-                    "proxy_set_header Connection \"upgrade\";" ]
+  include puppet_infrastructure::nginx_base
 
-  include is_puppet_base::nginx_base
+  class { 'puppet_infrastructure::nginx_frontend':
+    domain                  => $app_domain,
+    frontend_sslprefix      => 'star.domain.eu',
+    backend_hosts_and_ports => ["localhost:${app_port}", ],
+    backend_protocol        => 'http',
+    letsencrypt_certificate => true,
+  }
 
-  class {'is_puppet_base::nginx_frontend':
-    domain                        => $app_domain,
-    frontend_sslprefix            => 'star.staging.mydomain.net',
-    backend_hosts_and_ports       => ["localhost:${app_port}", ],
-    backend_protocol              => 'http',
-    domain_backend_set_headers    => [ 'X-Real-IP $remote_addr', 'X-Forwarded-For $proxy_add_x_forwarded_for', 'Host $host' ],
-    redirect_default              => false,
-    decorate_naked                => false,
-    security_headers              => true,
-    proxy_locations_adhoc_config  => $adhoc_config,
-  } 
-  
-  # firewall
-  firewall { '200 HTTPS     ' : proto  => 'tcp', dport  => 443,   action => 'accept', }
-  firewall { '200 HTTP redir' : proto  => 'tcp', dport  => 80,    action => 'accept', }
-  
-} 
+  # Allow HTTP/HTTPS connections
+  include puppet_infrastructure::firewall_addon_web
+
+}
 ```
-## Docker install wrapper ##
+
+## Node declaration from registry Imported Image ##
+
+
+If you wish to import an image from registry, your node declaration would be written as:
+
 ```puppet
-class docker_install ( $version = 'latest', $nameserver = '8.8.8.8' )
-{
+node 'docker-node' {
 
-  # these are the packages not controlled by the module
-  $docker_pkgs = [ 'docker-ce-cli', 'docker-ce-rootless-extras' ]
+  # this declaration allows for docker to manage its own firewall rules
+  class { 'puppet_infrastructure::node_base' : firewall_strict_purge => false, firewall_ignore_patterns => ['docker'] }
+  include passwd_common
 
-  package { $docker_pkgs: ensure => $docker_ver, require => Exec[ 'apt_update'] }
+  $app_domain = 'helloworld.staging.mdops.es'
+  $app_port   = '5007'
+  $image      = 'registry.gitlab.com/myrepo/app1'
+  $username   = 'user1'
+  $token      = 'secret1'
+  $nameserver = '8.8.8.8'
 
-  # the module uses firewall rules
-  class { 'docker': dns => $nameserver, version => $version }
+  class {'docker':
+    use_upstream_package_source => false,
+    service_overrides_template  => false,
+    docker_ce_package_name      => 'docker.io',
+    dns                         => $nameserver,
+  }
+
+  puppet_infrastructure::docker_container { 'my_app_1':
+    image    => 'registry.gitlab.com/myrepo/app1',
+    revision => '1.0',
+    myport   => $app_port,
+    myorigin => $app_domain,
+    username => $username,
+    token    => $token,
+  }
+
+  # nginx reverse proxy frontend
+  include puppet_infrastructure::nginx_base
+
+  class { 'puppet_infrastructure::nginx_frontend':
+    domain                  => $app_domain,
+    frontend_sslprefix      => 'star.domain.eu',
+    backend_hosts_and_ports => ["localhost:${app_port}", ],
+    backend_protocol        => 'http',
+    letsencrypt_certificate => true,
+  }
+
+  # Allow HTTP/HTTPS connections
+  include puppet_infrastructure::firewall_addon_web
 
 }
 ```
