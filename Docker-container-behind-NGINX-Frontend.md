@@ -11,7 +11,7 @@ On the puppet master, switch to root with `sudo su -` . If you already have the 
 Clone our fork of the repository to a folder named docker:
 
 ```
-cd /etc/puppetlabs/code/environment/production/modules
+cd /etc/puppetlabs/code/environments/production/modules
 git clone https://github.com/ghomem/puppetlabs-docker-compat.git docker
 chown -R deployment:deployment docker
 ```
