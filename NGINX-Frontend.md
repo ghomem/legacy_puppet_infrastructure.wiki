@@ -1,7 +1,6 @@
 # ** NGINX Frontend ** #
 
-The frontends can be used in conjunction with the static servers.  
-If you do intend to do that, you can use the `nginx_frontend` class combined with the `nginx_frontend_domain` and `nginx_static_domain` defined types, but not with the `nginx_static` class because both classes are responsible for the deletion of the default configuration file that is created by the nginx package, which can only happen once.
+The frontends can be used in conjunction with the static servers. If you intend to do that, you can use the `nginx_frontend` class combined with the `nginx_frontend_domain` and `nginx_static_domain` defined types, but not with the `nginx_static` class because both classes are responsible for the deletion of the default configuration file that is created by the nginx package, which can only happen once.
 
 ## Frontend for a Single App ##
 This is the simplest use case:
