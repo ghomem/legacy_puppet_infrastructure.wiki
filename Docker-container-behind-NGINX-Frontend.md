@@ -21,6 +21,8 @@ and create a link pointing to it in the deployment home directory:
 ```
 sudo ln -s /etc/puppetlabs/code/environments/production/modules/docker /home/deployment/docker
 git config --global --add safe.directory /etc/puppetlabs/code/environments/production/modules/docker
+# upgrade the version of puppetlabs-powershell
+sudo puppet module upgrade puppetlabs-powershell --version 4.0.0
 ```
 After this is done, we need to switch the branch of the repository to the one with our fix:
 
