@@ -1,11 +1,10 @@
 ## Installing the docker module ##
 
 The first step would be installing the docker module. Because of a [bug in the offical docker module](https://github.com/puppetlabs/puppetlabs-docker/issues/627) that makes containers with the `latest` tag redownload after every agent run, we forked the project and added a fix for that.
-So to install this version, please do the following:
 
-on the puppet master, switch to root with `sudo su -`
+To install this version, please do the following:
 
-if you already have the docker module installed, remove it with
+On the puppet master, switch to root with `sudo su -` . If you already have the docker module installed, remove it with
 
 `sudo puppet module uninstall puppetlabs-docker`
 
@@ -34,7 +33,7 @@ exit
 # restart the puppet service as root
 systemctl restart puppetserver.service
 ```
-With that done, you can check that the module is indeed installed with the correct version, which sould be `3.14.0`:
+With that done, you can check that the module is indeed installed with the correct version, which should be `3.14.0`:
 
 `sudo puppet module list | grep docker`
 
@@ -49,7 +48,7 @@ node 'hello-world-node' {
   class { 'puppet_infrastructure::node_base' : firewall_strict_purge => false, firewall_ignore_patterns => ['docker'] }
   include passwd_common
 
-  $app_domain = 'helloworld.staging.mdops.es'
+  $app_domain = 'helloworld.domain.eu'
   $app_port   = '5007'
   $nameserver = '8.8.8.8'
 
@@ -83,8 +82,7 @@ node 'hello-world-node' {
 }
 ```
 
-## Node declaration from registry Imported Image ##
-
+## Node declaration for a registry imported image ##
 
 If you wish to import an image from registry, your node declaration would be written as:
 
@@ -95,7 +93,7 @@ node 'docker-node' {
   class { 'puppet_infrastructure::node_base' : firewall_strict_purge => false, firewall_ignore_patterns => ['docker'] }
   include passwd_common
 
-  $app_domain = 'helloworld.staging.mdops.es'
+  $app_domain = 'myservice.domain.eu'
   $app_port   = '5007'
   $image      = 'registry.gitlab.com/myrepo/app1'
   $username   = 'user1'
