@@ -51,6 +51,7 @@ apt-get -qq install iptables-persistent    # If a GUI prompt shows up asking to 
 /opt/puppetlabs/bin/puppet module install puppet-rabbitmq --version 11.1.0
 /opt/puppetlabs/bin/puppet module install thias-sysctl --version 1.0.7
 /opt/puppetlabs/bin/puppet module install puppet-chrony --version 1.0.0
+/opt/puppetlabs/bin/puppet module install puppetlabs-docker --version 3.14.0
 ```
 
 If you are running on an instance with less than 3GB of RAM review the memory configuration parameters at /etc/default/puppetserver
