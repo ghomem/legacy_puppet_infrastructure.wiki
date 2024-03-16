@@ -84,53 +84,103 @@ node 'hello-world-node' {
 }
 ```
 
-## Node declaration for a registry imported image ##
+## Node declaration for registry imported images ##
 
-If you wish to import an image from registry, your node declaration would be written as:
+If you wish to import images from one or more private or public registries, your node declaration would be written as:
 
 ```puppet
-node 'docker-node' {
+node 'ubuntu-node' {
 
   # this declaration allows for docker to manage its own firewall rules
   class { 'puppet_infrastructure::node_base' : firewall_strict_purge => false, firewall_ignore_patterns => ['docker'] }
   include passwd_common
 
-  $app_domain = 'myservice.domain.eu'
-  $app_port   = '5007'
-  $image      = 'registry.gitlab.com/myrepo/app1'
-  $username   = 'user1'
-  $token      = 'secret1'
   $nameserver = '8.8.8.8'
+  $domain = 'domain.eu'
+  $priv_registry = 'ghcr.io'
+  $username = 'exampleuser'
+  $token = 'MYPRIVATETOKEN'
+  $custom_network = 'my-net'
 
   class {'docker':
     use_upstream_package_source => false,
     service_overrides_template  => false,
     docker_ce_package_name      => 'docker.io',
     dns                         => $nameserver,
+    require  => Class['puppet_infrastructure::node_base'],
   }
 
-  puppet_infrastructure::docker_container { 'my_app_1':
-    image    => 'registry.gitlab.com/myrepo/app1',
-    revision => '1.0',
-    myport   => $app_port,
-    myorigin => $app_domain,
+  # setup a custom network
+  docker_network { $custom_network:
+    ensure   => present,
+  }
+  
+  # a container pulled from a private registry
+  puppet_infrastructure::docker_container { 'app-name':
+    image    => "${priv_registry}/${username}/app-name/",
+    digest   => 'sha256:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+    myport   => '3000',
     username => $username,
     token    => $token,
+    network  => $custom_network,
+  }
+
+  # another container pulled from the same private registry
+  puppet_infrastructure::docker_container { 'other-app-name':
+    image    => "${priv_registry}/${username}/app-name/",
+    tag      => 'latest',
+    myport   => '4000',
+    username => $username,
+    token    => $token,
+    network  => $custom_network,
+  }
+
+  # a container pulled from a public registry
+  puppet_infrastructure::docker_container { 'hello-world':
+    image    => 'infrastructureascode/hello-world',
+    myport   => '8080',
+    network  => $custom_network,
   }
 
   # nginx reverse proxy frontend
   include puppet_infrastructure::nginx_base
 
-  class { 'puppet_infrastructure::nginx_frontend':
-    domain                  => $app_domain,
-    frontend_sslprefix      => 'star.domain.eu',
-    backend_hosts_and_ports => ["localhost:${app_port}", ],
-    backend_protocol        => 'http',
+  puppet_infrastructure::ssl_nginx_domain { "star.${domain}":
+    sslprefix               =>  "star.${domain}",
     letsencrypt_certificate => true,
+  }
+
+  # the reverse proxy for the first container
+  puppet_infrastructure::nginx_frontend_domain { 'myservice.${domain}':
+    domain                                => 'myservice.${domain}',
+    frontend_sslprefix                    => 'star.${domain}',
+    backend_hosts_and_ports               => ['localhost:3000', ],
+    backend_protocol                      => 'http',
+    manage_ssl                            => false,
+    letsencrypt_certificate               => true,
+  }
+
+  # the reverse proxy for the second container
+  puppet_infrastructure::nginx_frontend_domain { 'myservice2.${domain}':
+    domain                                => 'myservice2.${domain}',
+    frontend_sslprefix                    => 'star.${domain}',
+    backend_hosts_and_ports               => ['localhost:4000', ],
+    backend_protocol                      => 'http',
+    manage_ssl                            => false,
+    letsencrypt_certificate               => true,
+  }
+
+  # the reverse proxy for the third container
+  puppet_infrastructure::nginx_frontend_domain { 'myservice3.${domain}':
+    domain                                => 'myservice3.${domain}',
+    frontend_sslprefix                    => 'star.${domain}',
+    backend_hosts_and_ports               => ['localhost:8080', ],
+    backend_protocol                      => 'http',
+    manage_ssl                            => false,
+    letsencrypt_certificate               => true,
   }
 
   # Allow HTTP/HTTPS connections
   include puppet_infrastructure::firewall_addon_web
-
 }
 ```
