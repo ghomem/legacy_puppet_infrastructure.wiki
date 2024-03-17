@@ -119,7 +119,7 @@ node 'ubuntu-node' {
   puppet_infrastructure::docker_container { 'app-name':
     image    => "${priv_registry}/${username}/app-name/",
     digest   => 'sha256:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
-    myport   => '3000',
+    port   => '3000',
     username => $username,
     token    => $token,
     network  => $custom_network,
@@ -129,7 +129,7 @@ node 'ubuntu-node' {
   puppet_infrastructure::docker_container { 'other-app-name':
     image    => "${priv_registry}/${username}/app-name/",
     tag      => 'latest',
-    myport   => '4000',
+    port   => '4000',
     username => $username,
     token    => $token,
     network  => $custom_network,
@@ -138,7 +138,7 @@ node 'ubuntu-node' {
   # a container pulled from a public registry
   puppet_infrastructure::docker_container { 'hello-world':
     image    => 'infrastructureascode/hello-world',
-    myport   => '8080',
+    port   => '8080',
     network  => $custom_network,
   }
 
