@@ -110,7 +110,7 @@ node 'ubuntu-node' {
     require  => Class['puppet_infrastructure::node_base'],
   }
 
-  # setup a custom network
+  # setup a custom network so that the containers communicate between each other
   docker_network { $custom_network:
     ensure   => present,
   }
@@ -184,3 +184,7 @@ node 'ubuntu-node' {
   include puppet_infrastructure::firewall_addon_web
 }
 ```
+
+Creating custom networks is not mandatory for running individual containers or multiple containers that do not require intercommunication. However, for scenarios where containers need to communicate with each other, setting up one or more custom networks is essential. Containers on the same network can communicate with each other using their container names. To verify this inter-container communication, after deploying and running the agent with the provided code, execute the following command to test if two containers within the same network can successfully ping each other:
+
+`sudo docker exec -it app-name ping other-app-name`
