@@ -133,6 +133,7 @@ node 'ubuntu-node' {
     username   => $username,
     token      => $token,
     network    => $custom_network,
+    env        => ['FOO=BAR', 'FOO2=BAR2'],
   }
 
   # a container pulled from a public registry
