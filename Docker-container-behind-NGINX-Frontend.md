@@ -60,11 +60,11 @@ node 'hello-world-node' {
     docker_ce_package_name      => 'docker.io',
     dns                         => $nameserver,
   }
-
-  # the application itself
-  class { 'puppet_infrastructure::hello_world_docker': 
-    myport   => $app_port,
-    require  => Class['docker'],
+  
+  puppet_infrastructure::docker_container { 'flask-helloworld':
+    image     => 'digitalocean/flask-helloworld',
+    app_port  => '5000',
+    host_port => $app_port,
   }
 
   # nginx reverse proxy frontend
@@ -117,29 +117,29 @@ node 'ubuntu-node' {
   
   # a container pulled from a private registry
   puppet_infrastructure::docker_container { 'app-name':
-    image    => "${priv_registry}/${username}/app-name/",
-    digest   => 'sha256:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
-    port   => '3000',
-    username => $username,
-    token    => $token,
-    network  => $custom_network,
+    image      => "${priv_registry}/${username}/app-name/",
+    digest     => 'sha256:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+    app_port   => '3000',
+    username   => $username,
+    token      => $token,
+    network    => $custom_network,
   }
 
   # another container pulled from the same private registry
   puppet_infrastructure::docker_container { 'other-app-name':
-    image    => "${priv_registry}/${username}/app-name/",
-    tag      => 'latest',
-    port   => '4000',
-    username => $username,
-    token    => $token,
-    network  => $custom_network,
+    image      => "${priv_registry}/${username}/app-name/",
+    tag        => 'latest',
+    app_port   => '4000',
+    username   => $username,
+    token      => $token,
+    network    => $custom_network,
   }
 
   # a container pulled from a public registry
   puppet_infrastructure::docker_container { 'hello-world':
-    image    => 'infrastructureascode/hello-world',
-    port   => '8080',
-    network  => $custom_network,
+    image      => 'infrastructureascode/hello-world',
+    app_port   => '8080',
+    network    => $custom_network,
   }
 
   # nginx reverse proxy frontend
