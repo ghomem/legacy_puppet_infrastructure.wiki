@@ -7,9 +7,9 @@ We have support in puppet_infrastructure to help with two kinds of security upda
 
 # Surface security updates #
 
-You can execute the surface security updates by executing as root `/usr/local/PREFIX/bin/apt-update-surface.sh`, example output:
+You can execute the surface security updates by executing as root `/opt/puppet-infrastructure/bin/apt-update-surface.sh`, example output:
 ```
-user@node01:~$ sudo /usr/local/PI/bin/apt-update-surface.sh
+user@node01:~$ sudo /opt/puppet-infrastructure/bin/apt-update-surface.sh
 package openssh-server 1:8.9p1-3ubuntu0.1 has no update available (or was already updated)
 package openssh-client 1:8.9p1-3ubuntu0.1 has no update available (or was already updated)
 package openssh-sftp-server 1:8.9p1-3ubuntu0.1 has no update available (or was already updated)
