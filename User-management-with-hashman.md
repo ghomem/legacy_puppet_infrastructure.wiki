@@ -6,7 +6,7 @@
 ```
 sudo /opt/puppet-infrastructure/bin/pp_auth.sh useradd USER EMAIL NAME COMPANY DEVOPSEMAIL|SILENT
 ```
-**Result:** the user receives e-mail at EMAIL given.
+**Result:** the user created with this command receives e-mail at EMAIL given.
 
 **Note:** For the last parameter, you must provide your email that will be linked in the message sent to the user.
 Upon confirmation by the user, an email will be sent to you (via *DEVOPSMAIL*) confirming the reception of the message.
