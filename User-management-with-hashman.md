@@ -56,7 +56,7 @@ After using creation and unlocking the user is in expired state. It gets automat
 
 ## Triggering password changes
 
-**DO NOT USE FOR USERS WITH ENCRYPTED HOME.** Refer to [this](User management with hashman and encrypted homes) document instead.
+**DO NOT USE FOR USERS WITH ENCRYPTED HOME.** Refer to [this document](https://github.com/ghomem/puppet_infrastructure/wiki/User-management-with-hashman-and-encrypted-homes) instead.
 
 A user can be allowed to change password by means of the reset command:
 
