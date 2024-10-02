@@ -19,7 +19,6 @@ Routine operations:
 * [[User management with hashman]]
 * [[User management with hashman and encrypted homes]]
 * [[Launching agent runs from the puppet master using-SSH]]
-* [[MCO command execution]]
 * [[Security Updates: surface and relevant|Security Updates]]
 * [[Regenerate the Puppet CA]]
 
