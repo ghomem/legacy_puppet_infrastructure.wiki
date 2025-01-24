@@ -38,5 +38,4 @@ Use of the module classes:
 Development information:
 
 * [[Tested Puppet Classes]]
-* [[Puppet Forge Modules]]
 * [[Filesystem Hierarchy Standard (FHS)|https://en.wikipedia.org/wiki/Filesystem_Hierarchy_Standard]]
