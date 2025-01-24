@@ -1,17 +1,19 @@
 | File | Tested | Comment |
 | -----|--------|---------|
-| backup_base.pp | NO | |
-| backup_base_rsync.pp | NO | |
-| backup_base_rsync_pre.pp | NO | |
+| backup.pp | NO | |
+| backup_rsnapshot.pp | NO | |
+| backup_rsnapshot_pre.pp | NO | |
 | build_firewall_geoip_db.pp | NO | |
 | build_firewall_geoip_dbip.pp | NO | |
 | caching_nameserver.pp | NO | |
 | cloudmin_scripts.pp | NO | |
 | create_firewall_geoip_db.pp | NO | |
 | dns_client.pp | NO | |
+| docker_container.pp | NO | |
 | drbd.pp | NO | |
 | elk_client.pp | NO | |
 | elk_server.pp | NO | |
+| extra_packages_el.pp | NO | |
 | filesystem_apt.pp | NO | |
 | filesystem_base.pp | NO | |
 | filesystem_base_desktop.pp | NO | |
@@ -30,6 +32,8 @@
 | firewall_secure_extra.pp | NO | |
 | hashman_base.pp | NO | |
 | hashman_web.pp | NO | |
+| hello_world_flask.pp | NO | |
+| hello_world_flask_common.pp | NO | |
 | ld_auto_patching.pp | NO | |
 | letsencrypt_base.pp | NO | |
 | letsencrypt_certificate.pp | NO | |
@@ -39,7 +43,12 @@
 | mcollective_master.pp | NO | |
 | mcollective_node.pp | NO | |
 | mount_shares_desktop.pp | NO | |
+| mysql_server.pp | NO | |
+| network_dhcp.pp | NO | |
+| network_static.pp | NO | |
+| network_vpn.pp | NO | |
 | nginx_base.pp | NO | |
+| nginx_default_removal.pp | NO | |
 | nginx_frontend.pp | NO | |
 | nginx_frontend_domain.pp | NO | |
 | nginx_frontend_mail.pp | NO | |
@@ -61,7 +70,6 @@
 | puppet_boot_run.pp | NO | |
 | puppet_commush.pp | NO | |
 | puppet_reports_cleanup.pp | NO | |
-| server_ppa.pp | NO | |
 | sftp_only.pp | NO | |
 | ssh_secure.pp | NO | |
 | ssl_base.pp | NO | |
