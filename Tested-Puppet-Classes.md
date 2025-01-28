@@ -1,98 +1,98 @@
 | File | Tested for 22.04 | Tested for 24.04 | Comment |
 | -----|------------------|------------------|---------|
-| backup.pp | NO | | |
-| backup_rsnapshot.pp | NO | | |
-| backup_rsnapshot_pre.pp | NO | | |
-| build_firewall_geoip_db.pp | NO | | |
-| build_firewall_geoip_dbip.pp | NO | | |
-| caching_nameserver.pp | NO | | |
-| cloudmin_scripts.pp | NO | | |
-| create_firewall_geoip_db.pp | NO | | |
-| dns_client.pp | YES | | |
-| docker_container.pp | YES | | |
-| drbd.pp | NO | | |
-| elk_client.pp | NO | | |
-| elk_server.pp | NO | | |
-| extra_packages_el.pp | YES | | |
-| filesystem_apt.pp | YES | | |
-| filesystem_base.pp | YES | | |
-| filesystem_base_desktop.pp | NO | | |
-| filesystem_lib64.pp | YES | | |
-| filesystem_sec.pp | YES | | |
-| filesystem_yum.pp | YES | | |
-| firewall.pp | YES | | |
-| firewall_addon_caching_nameserver.pp | NO | | |
-| firewall_addon_hosting.pp | NO | | |
-| firewall_addon_openvpn_server.pp | NO | | |
-| firewall_addon_web.pp | NO | | |
-| firewall_addon_xrdp.pp | NO | | |
-| firewall_ipv6_drop.pp | NO | | |
-| firewall_ipv6_drop_policy.pp | NO | | |
-| firewall_secure.pp | YES | | |
-| firewall_secure_extra.pp | YES | | |
-| hashman_base.pp | YES | | |
-| hashman_web.pp | YES | | |
-| hello_world_flask.pp | YES | | |
-| hello_world_flask_common.pp | YES | | |
-| ld_auto_patching.pp | NO | | |
-| letsencrypt_base.pp | YES | | |
-| letsencrypt_certificate.pp | YES | | |
-| linux_policies_common.pp | YES | | |
-| linux_policies_user.pp | YES | | |
-| logfiles.pp | NO | | |
-| mount_shares_desktop.pp | NO | | |
-| mysql_server.pp | NO | | |
-| network_dhcp.pp | NO | | |
-| network_static.pp | NO | | |
-| network_vpn.pp | YES | | |
-| nginx_base.pp | YES | | |
-| nginx_default_removal.pp | NO | | |
-| nginx_frontend.pp | YES | | |
-| nginx_frontend_domain.pp | YES | | |
-| nginx_frontend_mail.pp | NO | | |
-| nginx_proxy_smtp_auth_ppa.pp | NO | | |
-| nginx_static.pp | YES | | |
-| nginx_static_domain.pp | YES | | |
-| node_base.pp | YES | | |
-| node_base_desktop.pp | NO | | |
-| node_base_domain_desktop.pp | NO | | |
-| openvpn_domain.pp | YES | | |
-| openvpn_nm_connection.pp | NO | | |
-| openvpn_server.pp | YES | | |
-| openvpn_set_vpn_passwd_file.pp | NO | | |
-| packages_base.pp | YES | | |
-| postfix_smtp_base.pp | YES | | |
-| postfix_smtp_base_config_file.pp | YES | | |
-| postfix_smtp_node.pp | YES | | |
-| puppet_backup.pp | NO | | |
-| puppet_boot_run.pp | NO | | |
-| puppet_commush.pp | YES | | |
-| puppet_reports_cleanup.pp | NO | | |
-| sftp_only.pp | NO | | |
-| ssh_secure.pp | YES | | |
-| ssl_base.pp | YES | | |
-| ssl_nginx.pp | YES | | |
-| ssl_nginx_domain.pp | YES | | |
-| ssl_postfix.pp | YES | | |
-| sync.pp | NO | | |
-| sysmon_backup.pp | NO | | |
-| sysmon_base.pp | YES | | |
-| sysmon_fs_health.pp | NO | | |
-| sysmon_integrity_master.pp | NO | | |
-| sysmon_integrity_node.pp | NO | | |
-| sysmon_mysqldump_health.pp | NO | | |
-| sysmon_puppet_cert_status.pp | YES | | |
-| systemd_daemon_reload.pp | NO | | |
-| timezone_syslog.pp | NO | | |
-| user.pp | YES | | |
-| user_base.pp | YES | | |
-| user_desktop.pp | NO | | |
-| user_desktop_sudoer.pp | NO | | |
-| user_kde_lock_screen.pp | NO | | |
-| user_kde_lock_screen_common.pp | NO | | |
-| user_lock.pp | NO | | |
-| user_samba.pp | NO | | |
-| user_set_skel.pp | NO | | |
-| user_sudoer.pp | YES | | |
-| user_sysmon.pp | YES | | |
-| users_sudoers.pp | YES | | |
+| backup.pp | NO | NO | |
+| backup_rsnapshot.pp | NO | NO | |
+| backup_rsnapshot_pre.pp | NO | NO | |
+| build_firewall_geoip_db.pp | NO | NO | |
+| build_firewall_geoip_dbip.pp | NO | NO | |
+| caching_nameserver.pp | NO | NO | |
+| cloudmin_scripts.pp | NO | NO | |
+| create_firewall_geoip_db.pp | NO | NO | |
+| dns_client.pp | YES | NO | |
+| docker_container.pp | YES | NO | |
+| drbd.pp | NO | NO | |
+| elk_client.pp | NO | NO | |
+| elk_server.pp | NO | NO | |
+| extra_packages_el.pp | YES | NO | |
+| filesystem_apt.pp | YES | NO | |
+| filesystem_base.pp | YES | NO | |
+| filesystem_base_desktop.pp | NO | NO | |
+| filesystem_lib64.pp | YES | NO | |
+| filesystem_sec.pp | YES | NO | |
+| filesystem_yum.pp | YES | NO | |
+| firewall.pp | YES | NO | |
+| firewall_addon_caching_nameserver.pp | NO | NO | |
+| firewall_addon_hosting.pp | NO | NO | |
+| firewall_addon_openvpn_server.pp | NO | NO | |
+| firewall_addon_web.pp | NO | NO | |
+| firewall_addon_xrdp.pp | NO | NO | |
+| firewall_ipv6_drop.pp | NO | NO | |
+| firewall_ipv6_drop_policy.pp | NO | NO | |
+| firewall_secure.pp | YES | NO | |
+| firewall_secure_extra.pp | YES | NO | |
+| hashman_base.pp | YES | NO | |
+| hashman_web.pp | YES | NO | |
+| hello_world_flask.pp | YES | NO | |
+| hello_world_flask_common.pp | YES | NO | |
+| ld_auto_patching.pp | NO | NO | |
+| letsencrypt_base.pp | YES | NO | |
+| letsencrypt_certificate.pp | YES | NO | |
+| linux_policies_common.pp | YES | NO | |
+| linux_policies_user.pp | YES | NO | |
+| logfiles.pp | NO | NO | |
+| mount_shares_desktop.pp | NO | NO | |
+| mysql_server.pp | NO | NO | |
+| network_dhcp.pp | NO | NO | |
+| network_static.pp | NO | NO | |
+| network_vpn.pp | YES | NO | |
+| nginx_base.pp | YES | NO | |
+| nginx_default_removal.pp | NO | NO | |
+| nginx_frontend.pp | YES | NO | |
+| nginx_frontend_domain.pp | YES | NO | |
+| nginx_frontend_mail.pp | NO | NO | |
+| nginx_proxy_smtp_auth_ppa.pp | NO | NO | |
+| nginx_static.pp | YES | NO | |
+| nginx_static_domain.pp | YES | NO | |
+| node_base.pp | YES | NO | |
+| node_base_desktop.pp | NO | NO | |
+| node_base_domain_desktop.pp | NO | NO | |
+| openvpn_domain.pp | YES | NO | |
+| openvpn_nm_connection.pp | NO | NO | |
+| openvpn_server.pp | YES | NO | |
+| openvpn_set_vpn_passwd_file.pp | NO | NO | |
+| packages_base.pp | YES | NO | |
+| postfix_smtp_base.pp | YES | NO | |
+| postfix_smtp_base_config_file.pp | YES | NO | |
+| postfix_smtp_node.pp | YES | NO | |
+| puppet_backup.pp | NO | NO | |
+| puppet_boot_run.pp | NO | NO | |
+| puppet_commush.pp | YES | NO | |
+| puppet_reports_cleanup.pp | NO | NO | |
+| sftp_only.pp | NO | NO | |
+| ssh_secure.pp | YES | NO | |
+| ssl_base.pp | YES | NO | |
+| ssl_nginx.pp | YES | NO | |
+| ssl_nginx_domain.pp | YES | NO | |
+| ssl_postfix.pp | YES | NO | |
+| sync.pp | NO | NO | |
+| sysmon_backup.pp | NO | NO | |
+| sysmon_base.pp | YES | NO | |
+| sysmon_fs_health.pp | NO | NO | |
+| sysmon_integrity_master.pp | NO | NO | |
+| sysmon_integrity_node.pp | NO | NO | |
+| sysmon_mysqldump_health.pp | NO | NO | |
+| sysmon_puppet_cert_status.pp | YES | NO | |
+| systemd_daemon_reload.pp | NO | NO | |
+| timezone_syslog.pp | NO | NO | |
+| user.pp | YES | NO | |
+| user_base.pp | YES | NO | |
+| user_desktop.pp | NO | NO | |
+| user_desktop_sudoer.pp | NO | NO | |
+| user_kde_lock_screen.pp | NO | NO | |
+| user_kde_lock_screen_common.pp | NO | NO | |
+| user_lock.pp | NO | NO | |
+| user_samba.pp | NO | NO | |
+| user_set_skel.pp | NO | NO | |
+| user_sudoer.pp | YES | NO | |
+| user_sysmon.pp | YES | NO | |
+| users_sudoers.pp | YES | NO | |
