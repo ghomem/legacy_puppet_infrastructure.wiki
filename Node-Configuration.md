@@ -91,13 +91,6 @@ node 'ubuntudesktop01' {
 ### User Management
 User management is done with the **/opt/puppet_infrastructure/bin/pp_auth.sh** command on the puppet-master.
 
-## MCO
-
-At this point to do `sudo mco ping` from master after installing `puppet_infrastructure::node_base` we need to restart the MCO service:
-```
-systemctl restart mcollective.service
-```
-
 ## Remove node from puppet
 
 Run the following command in the puppet master:
