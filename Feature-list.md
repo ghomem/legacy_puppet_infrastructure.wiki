@@ -2,7 +2,6 @@ This puppet module includes support for:
 
 * baseline secure Ubuntu node configuration
 * centralized user management with Hashman and Hashman Web
-* wrappers for safely performing security updates using MCollective or similar tools
 * configuration of static web servers with NGINX, including SSL support
 * configuration of reverse proxies with NGINX, including SSL support
 * traditional + Let's Encrypt SSL certificate management
