@@ -400,25 +400,3 @@ sudo systemctl restart puppetserver.service
 ### Node Configuration
 
 After all the previous steps, you can now do the usual [node configurations](https://github.com/ghomem/puppet_infrastructure/wiki/Node-Configuration) for your node machines.
-
-### MCollective and rabbitmq Troubleshooting
-
-The rabbitmq exchanges are configured as durable. That means that on a service restart of rabbitmq they stay the same. If there is a need to clean the exchanges, this is the suggested procedure:
-
-1.List exchanges:
-
-```bash
-
-rabbitmqadmin list exchanges -u $MCOUSER -p $MCOPASSWORD
-```
-
-2.Delete the exchanges you see fit for deletion:
-
-```bash
-
-rabbitmqadmin delete exchange name='exchange_name' -u $MCOUSER -p $MCOPASSWORD
-```
-
-3.Run `sudo puppet agent -t` to form the new exchanges.
-
-4.Run `sudo systemctl restart rabbitmq-server.service` to have the changes be recognized.
