@@ -1,49 +1,16 @@
 # New Node Configuration  
-This procedure configures a new node. It supports Ubuntu 22.04, RHEL8 and RHEL9. 
+This procedure configures a new node. It supports Ubuntu 22.04, Ubuntu 24.04, RHEL8 and RHEL9. 
 
 ## Pre-Install
 
-In the machine you want to configure the following code must be executed, adapting the variables as needed:
+In order to connect a new node, login into the puppet master, switch to the `deployment` user
 
 ```bash
-sudo su -
-
-# IN CASE YOU NEED TO HAVE A HOSTNAME DIFFERENT FROM THE ONE SET ON THE NODE CURRENTLY YOU CAN EDIT THIS
-MYHOSTNAME=$HOSTNAME 
-# EDIT WITH THE DOMAIN NAME THE LINE BELOW
-MYDOMAIN=mydomain.com 
-# EDIT WITH THE MASTER HOSTNAME (FQDN)
-MYMASTER=puppet-master.mydomain.com 
-
-SCRIPT=https://raw.githubusercontent.com/ghomem/puppet_infrastructure/main/util/install-puppet-node.sh
-
-cd /tmp
-wget $SCRIPT
-SNAME=`basename $SCRIPT`
-chmod +x $SNAME
-./$SNAME $MYHOSTNAME $MYDOMAIN $MYMASTER
+sudo su - deployment
 ```
 
-After that, the machine certificate needs to be signed on the puppet master:
-```bash
-sudo puppet cert sign NODENAME
-```
+and define a basic configuration for the new node at `/home/deployment/nodes/PROJNAME/NODENAME.pp"`:
 
-With the `deployment` user, define an **Hello World** config for the new node on puppet master at `/etc/puppetlabs/code/environments/production/manifests/nodes/<NODENAME>.pp"`:
-
-```puppet
-node 'NODENAME' {
-}
-```
-
-and apply the catalog on the node:
-```bash
-sudo /opt/puppetlabs/puppet/bin/puppet agent --test
-```
-
-You should then reboot the node and apply the catalog again, to ensure everything is working as expected.
-
-One typical initial configuration for the node would be:
 ```puppet
 node 'NODENAME' {
   include puppet_infrastructure::node_base
@@ -51,10 +18,32 @@ node 'NODENAME' {
 }
 ```
 
-**We should activate the puppet agent daemon unless we have a monitoring system such as Adagios configured to automatically execute it and monitor the return code:**
+Please login as root in the node machine
+
+```
+ssh root@NODENAME.example.com
+```
+
+and execute:
+
 ```bash
-systemctl enable puppet.service
-systemctl start puppet.service
+SCRIPT=https://raw.githubusercontent.com/ghomem/puppet_infrastructure/main/util/install-puppet-node.sh
+curl -s $SCRIPT | bash -s $HOSTNAME test.example.com puppet.example.com 0
+```
+
+The configuration will start and at some point wait for the node certificate to be signed at the puppet master. That can be done with:
+
+```bash
+sudo puppet cert sign NODENAME
+```
+
+after which the configuration will automatically run until the end.
+
+As a safety measure, you should then reboot the node machine and apply the configuration again, from the node machine, to ensure everything is working as expected:
+
+```
+ssh YOURUSER@NODENAME.example.com
+sudo puppet agent -t
 ```
 
 ## Node definition on puppet master
