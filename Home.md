@@ -16,7 +16,7 @@ Installation:
 Routine operations:
 
 * [[User management with hashman]]
-* [[Launching agent runs from the puppet master using-SSH]]
+* [[Launching agent runs from the puppet master using SSH]]
 * [[Security Updates: surface and relevant|Security Updates]]
 * [[Regenerate the Puppet CA]]
 
