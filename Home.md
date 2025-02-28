@@ -12,7 +12,6 @@ Installation:
 * [[Master Configuration]]
 * [[Hashman web configuration]]
 * [[Node Configuration]]
-* [[Demo environment with LXD - local domain setup]]
 
 Routine operations:
 
