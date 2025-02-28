@@ -28,8 +28,10 @@ and execute:
 
 ```bash
 SCRIPT=https://raw.githubusercontent.com/ghomem/puppet_infrastructure/main/util/install-puppet-node.sh
-curl -s $SCRIPT | bash -s $HOSTNAME test.example.com puppet.example.com 0
+curl -s $SCRIPT | bash -s $HOSTNAME example.com puppet.example.com 0
 ```
+
+where example.com is your operations domain and puppet.example.com is your puppet master.
 
 The configuration will start and at some point wait for the node certificate to be signed at the puppet master. That can be done with:
 
