@@ -64,10 +64,10 @@
 | postfix_smtp_base.pp | YES | NO | |
 | postfix_smtp_base_config_file.pp | YES | NO | |
 | postfix_smtp_node.pp | YES | NO | |
-| puppet_backup.pp | NO | NO | |
+| puppet_backup.pp | YES | NO | |
 | puppet_boot_run.pp | NO | NO | |
 | puppet_commush.pp | YES | NO | |
-| puppet_reports_cleanup.pp | NO | NO | |
+| puppet_reports_cleanup.pp | YES | NO | |
 | sftp_only.pp | NO | NO | |
 | ssh_secure.pp | YES | NO | |
 | ssl_base.pp | YES | NO | |
@@ -75,7 +75,7 @@
 | ssl_nginx_domain.pp | YES | NO | |
 | ssl_postfix.pp | YES | NO | |
 | sync.pp | NO | NO | |
-| sysmon_backup.pp | NO | NO | |
+| sysmon_backup.pp | YES | NO | |
 | sysmon_base.pp | YES | NO | |
 | sysmon_fs_health.pp | NO | NO | |
 | sysmon_integrity_master.pp | NO | NO | |
