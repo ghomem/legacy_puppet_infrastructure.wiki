@@ -41,7 +41,7 @@
 | linux_policies_user.pp | YES | NO | |
 | logfiles.pp | NO | NO | |
 | mount_shares_desktop.pp | NO | NO | |
-| mysql_server.pp | NO | NO | |
+| mysql_server.pp | YES | YES | |
 | network_dhcp.pp | NO | NO | |
 | network_static.pp | NO | NO | |
 | network_vpn.pp | YES | NO | |
@@ -58,7 +58,7 @@
 | node_base_domain_desktop.pp | NO | NO | |
 | openvpn_domain.pp | YES | NO | |
 | openvpn_nm_connection.pp | NO | NO | |
-| openvpn_server.pp | YES | NO | |
+| openvpn_server.pp | YES | YES | |
 | openvpn_set_vpn_passwd_file.pp | NO | NO | |
 | packages_base.pp | YES | NO | |
 | postfix_smtp_base.pp | YES | NO | |
