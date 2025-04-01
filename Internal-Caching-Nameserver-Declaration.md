@@ -1,4 +1,4 @@
-To **only** perform requests from the server itself, just include the class in your node declaration:
+To **only** allow requests from the node itself simply include the class in your node declaration:
 
 ```puppet
 
