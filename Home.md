@@ -9,7 +9,7 @@ Introduction:
 
 Installation:
 
-* [[Master Configuration]]
+* [[Puppet Master Configuration]]
 * [[Hashman web configuration]]
 * [[Node Configuration]]
 
