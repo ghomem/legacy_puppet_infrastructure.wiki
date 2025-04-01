@@ -133,8 +133,6 @@ node 'puppet' {
   include puppet_infrastructure::node_base
   include puppet_infrastructure::puppet_reports_cleanup
   include puppet_infrastructure::hashman_base
-  # Right now mcollective is experiencing some issues. Keep it commented out
-  #include puppet_infrastructure::mcollective_master
 
   # uncomment only after SSL cert and key are deployed
   #include puppet_infrastructure::hashman_web
