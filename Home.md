@@ -13,13 +13,6 @@ Installation:
 * [[Hashman web configuration]]
 * [[Node Configuration]]
 
-Routine operations:
-
-* [[User management with hashman]]
-* [[Launching agent runs from the puppet master using SSH]]
-* [[Security Updates: surface and relevant|Security Updates]]
-* [[Regenerate the Puppet CA]]
-
 Use of the module classes:
 
 * [[Basic secure configuration]]
@@ -32,6 +25,13 @@ Use of the module classes:
 * [[OpenVPN Server]]
 * [[Docker container behind NGINX Frontend]]
 * [[Synchronization of local and remote directories]]
+
+Routine operations:
+
+* [[User management with hashman]]
+* [[Launching agent runs from the puppet master using SSH]]
+* [[Security Updates: surface and relevant|Security Updates]]
+* [[Regenerate the Puppet CA]]
 
 Development information:
 
