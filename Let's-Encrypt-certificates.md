@@ -1,6 +1,6 @@
 # Introduction
 
-This article documents an example where Let's Encrypt certificates are automatically managed via Puppet. Currently only two providers are supporter: Digital Ocean and Hetzner.
+This article documents an example where Let's Encrypt certificates are automatically managed via Puppet. This requires automatic management of DNS records for proof of domain ownership. Currently two providers are supported: Digital Ocean and Hetzner.
 
 # Module installation
 
