@@ -55,6 +55,11 @@ apt-get -qq install iptables-persistent    # If a GUI prompt shows up asking to 
 /opt/puppetlabs/bin/puppet module install puppetlabs-postgresql --version 6.10.2
 ```
 
+This module uses the latest version available at 05/2025
+```
+/opt/puppetlabs/bin/puppet module install npwalker-recursive_file_permissions --version 0.6.2
+```
+
 If you are running on an instance with less than 3GB of RAM review the memory configuration parameters at /etc/default/puppetserver
 ```
 JAVA_ARGS="-Xms512m -Xmx512m -Djruby.logger.class=com.puppetlabs.jruby_utils.jruby.Slf4jLogger"
