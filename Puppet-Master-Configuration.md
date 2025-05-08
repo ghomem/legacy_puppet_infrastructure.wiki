@@ -53,10 +53,8 @@ apt-get -qq install iptables-persistent    # If a GUI prompt shows up asking to 
 /opt/puppetlabs/bin/puppet module install puppet-chrony --version 1.0.0
 /opt/puppetlabs/bin/puppet module install puppetlabs-docker --version 3.14.0
 /opt/puppetlabs/bin/puppet module install puppetlabs-postgresql --version 6.10.2
-```
 
-This module uses the latest version available at 05/2025
-```
+# this module uses the latest version available at 05/2025
 /opt/puppetlabs/bin/puppet module install npwalker-recursive_file_permissions --version 0.6.2
 ```
 
