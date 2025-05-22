@@ -152,10 +152,7 @@ When running the following commands have in mind that the puppet master is a nod
 ```
 NODE_HOSTNAME="puppet" # EDIT if needed
 sudo puppet cert clean ${NODE_HOSTNAME} # master role
-sudo find /var/lib/puppet/ssl -name ${NODE_HOSTNAME}.pem -delete # node role
 sudo systemctl restart puppetserver.service # master role
-sudo puppet agent -t # node role
-sudo puppet cert sign puppet # master role
 sudo puppet agent -t # node role
 ```
 
