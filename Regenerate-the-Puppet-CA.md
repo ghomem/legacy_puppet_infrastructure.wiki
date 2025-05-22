@@ -169,8 +169,9 @@ In the puppet master copy the ca and crl files to your home:
 ``` 
 PUPPET_MASTER="puppet.domain.tld" # EDIT
 ssh ${PUPPET_MASTER}
-sudo cp /var/lib/puppet/ssl/ca/ca_crt.pem ~
-sudo cp /var/lib/puppet/ssl/ca/ca_crl.pem ~
+
+sudo cp /etc/puppetlabs/puppet/ssl/ca/ca_crt.pem ~
+sudo cp /etc/puppetlabs/puppet/ssl/ca/ca_crl.pem ~
 ```
 
 Download them in your computer:
